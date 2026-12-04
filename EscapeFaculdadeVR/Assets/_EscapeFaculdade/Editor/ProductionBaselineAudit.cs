@@ -50,6 +50,11 @@ namespace EscapeFaculdade.EditorTools
             RunScenes(new[] { "Assets/_EscapeFaculdade/Scenes/Escape_Cardboard_Prototype.unity" }, "03");
         }
 
+        public static void RunCampus()
+        {
+            RunScenes(new[] { CampusGrayboxBuilder.ScenePath }, "04");
+        }
+
         private static void RunScenes(string[] paths, string prefix)
         {
             var report = new Report

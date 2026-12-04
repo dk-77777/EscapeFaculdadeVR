@@ -8,10 +8,13 @@ public class VRTeleportPoint : VRInteractable
     [SerializeField] private float eyeHeight = 1.6f;
     [SerializeField] private float clearanceRadius = 0.18f;
     [SerializeField] private LayerMask blockingLayers = Physics.DefaultRaycastLayers;
+    [SerializeField] private TeleportNetwork network;
+    [SerializeField] private string nodeId;
 
     public Transform Destination => destination;
+    public string NodeId => nodeId;
     public override bool IsAvailable => base.IsAvailable && unlocked && destination != null &&
-        (requiredDoor == null || requiredDoor.IsOpen);
+        (requiredDoor == null || requiredDoor.IsOpen) && (network == null || network.CanTravelTo(nodeId));
 
     public void Unlock()
     {
@@ -38,6 +41,8 @@ public class VRTeleportPoint : VRInteractable
         if (Physics.Linecast(player.position, target, blockingLayers, QueryTriggerInteraction.Ignore))
             return false;
         player.position = target;
+        if (network != null)
+            network.EnterNode(nodeId);
         return true;
     }
 }

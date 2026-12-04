@@ -6,9 +6,14 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 // Predefined Assembly-CSharp cannot be referenced by an asmdef. Reflection keeps
 // these black-box tests separate without moving or renaming existing scripts/GUIDs.
+[PrebuildSetup(typeof(ProductionTestScenes))]
+[PostBuildCleanup(typeof(ProductionTestScenes))]
 public class VerticalSliceTests
 {
     private MonoBehaviour gaze;
@@ -28,6 +33,7 @@ public class VerticalSliceTests
         manager = Find("GameManager");
         player = (Transform)Field(gaze, "player");
     }
+
 
     [UnityTest]
     public IEnumerator FocusEmptyClickAndClosedDoorDoNotAct()
@@ -253,7 +259,7 @@ public class VerticalSliceTests
         return target.GetType().GetMethod(name).Invoke(target, args);
     }
 
-    private static void Capture(string name, Vector3 position, Vector3 lookAt)
+    public static void Capture(string name, Vector3 position, Vector3 lookAt)
     {
         if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
             return;

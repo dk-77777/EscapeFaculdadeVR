@@ -49,3 +49,9 @@ Execução real em Play Mode pelo Unity Test Framework, Direct3D11: 4 testes apr
 | FullRouteClearanceCollectionAndRestart | Destino ocupado/rota obstruída bloqueiam; orientação preservada; porta abre; teleporte único; cartão soma 1; repetição não soma; texto 1/3; retorno e reset | APROVADO |
 
 Capturas reais de Play Mode `03_door_open.png` e `03_card_collected.png` inspecionadas. Não são teste estéreo nem medição de conforto. Input é confirmado pelo método usado pelo controlador; sensor/botão físico continua NÃO VALIDADO. APK atualizado gerado: Succeeded, zero erros, ARMv7+ARM64 e assinatura v2 verificados; ver 03_build_result.json, 03_apk_manifest.json e 03_apk_signature.txt.
+
+## Graybox — etapa 04
+
+Cinco testes Play Mode aprovados, zero falhas, saída 0: Evidence/04_navigation_tests.xml e log privado unity-campus-tests.log. Quatro regressões anteriores aprovadas, mais EveryAreaHasVisibleSafeRoutesAndReturn: bloqueio inicial, senha 4362, confirmação real por raycast, todos os 16 nós, retorno de todos os ramos, orientação preservada, proxies sem progresso. Mudança de lista de cenas foi movida para IPrebuildSetup; IPostBuildCleanup restaura a lista. A falha inicial de preparação está preservada em 04_navigation_initial_failure.xml.
+
+Auditoria: 161 objetos, uma câmera, 99 colliders, zero scripts/referências/materiais inválidos detectados. Planta JSON conectada com 15 arestas, capturas de cinco ambientes e planta inspecionadas. Placa duplicada da saída corrigida e suíte repetida com aprovação. Nenhum novo APK ou medição de smartphone nesta etapa.
