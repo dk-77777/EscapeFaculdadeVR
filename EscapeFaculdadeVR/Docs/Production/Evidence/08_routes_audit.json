@@ -1,0 +1,11 @@
+{
+    "nodes": 16,
+    "links": 15,
+    "floorChecks": 16,
+    "clearanceChecks": 16,
+    "initialDoorPhysicallyClosed": true,
+    "finalDoorPhysicallyClosed": true,
+    "lateralWindowSolid": true,
+    "sealedRoof": true,
+    "scene": "Assets/_EscapeFaculdade/Scenes/Game.unity"
+}

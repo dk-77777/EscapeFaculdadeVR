@@ -70,6 +70,11 @@ namespace EscapeFaculdade.EditorTools
             RunScenes(new[] { ArchitecturePilotSetup.ScenePath }, "07");
         }
 
+        public static void RunGame()
+        {
+            RunScenes(new[] { CampusIntegrationSetup.ScenePath }, "08");
+        }
+
         private static void RunScenes(string[] paths, string prefix)
         {
             var report = new Report

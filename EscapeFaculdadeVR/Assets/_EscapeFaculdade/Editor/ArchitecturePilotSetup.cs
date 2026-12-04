@@ -270,7 +270,7 @@ namespace EscapeFaculdade.EditorTools
             }
         }
 
-        private static void Segments(Transform parent, string module, Vector3 center, float length, float rotation)
+        internal static void Segments(Transform parent, string module, Vector3 center, float length, float rotation)
         {
             int count = Mathf.CeilToInt(length/3f);
             float segment = length/count;
@@ -281,13 +281,19 @@ namespace EscapeFaculdade.EditorTools
             }
         }
 
-        private static void Surface(Transform parent, Vector2 center, float width, float depth)
+        internal static void Surface(Transform parent, Vector2 center, float width, float depth, Material floorFinish = null)
         {
             for (float x=0; x<width-.001f; x+=3f)
                 for (float z=0; z<depth-.001f; z+=3f)
                 {
                     float w=Mathf.Min(3,width-x), d=Mathf.Min(3,depth-z);
-                    Place("Floor_3m",parent,new Vector3(center.x-width*.5f+x+w*.5f,0,center.y-depth*.5f+z+d*.5f),0,new Vector3(w/3f,1,d/3f));
+                    var tile = Place("Floor_3m",parent,new Vector3(center.x-width*.5f+x+w*.5f,0,center.y-depth*.5f+z+d*.5f),0,new Vector3(w/3f,1,d/3f));
+                    if (floorFinish != null)
+                    {
+                        var visible = tile.GetComponentInChildren<MeshRenderer>();
+                        visible.sharedMaterial = floorFinish;
+                        PrefabUtility.RecordPrefabInstancePropertyModifications(visible);
+                    }
                 }
             for (float x=0; x<width-.001f; x+=.6f)
                 for (float z=0; z<depth-.001f; z+=.6f)
@@ -300,7 +306,7 @@ namespace EscapeFaculdade.EditorTools
                     Place("Luminaire_1_2m",parent,new Vector3(center.x-width*.5f+x,3.08f,center.y-depth*.5f+z));
         }
 
-        private static GameObject Place(string module, Transform parent, Vector3 position, float rotation=0f, Vector3? scale=null, bool isStatic=true)
+        internal static GameObject Place(string module, Transform parent, Vector3 position, float rotation=0f, Vector3? scale=null, bool isStatic=true)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs+"/"+module+".prefab");
             if (prefab == null) throw new InvalidOperationException("Missing module "+module);

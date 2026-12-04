@@ -69,3 +69,7 @@ Calibração FBX assimétrica de eixos/escala aprovada, 16 prefabs com UV0/UV1 e
 ## Materiais PBR — etapa 07
 
 Importadores ETC2, mipmaps, sRGB e Normal Map conferidos para 19 mapas. O raycast no piloto acertou o collider da folha fechada. A inspeção de 22 materiais e a auditoria da cena não detectaram materiais inválidos. Cinco testes Play Mode passaram, incluindo a rota dos 16 nós e as quatro regressões da vertical slice. Após ajuste somente nos pixels de três mapas de cor, o Editor reimportou e refez as capturas com saída 0. Evidence/07_material_audit.json, 07_editor_audit.json e 07_playmode_results.xml.
+
+## Mapa integrado — etapa 08
+
+O Editor validou 16/16 pisos e 16/16 espaços livres, collider das duas portas fechadas, barreira na janela interna e teto do refeitório. Cinco testes Play Mode passaram com saída 0. O teste do campus resolveu a primeira porta, atravessou cada aresta nos dois sentidos e retornou ao início. Auditoria de 7.140 objetos, uma câmera, 313 colliders e zero referências, scripts ou materiais inválidos. Capturas por área e comparação privada conferidas. Evidence/08_routes_audit.json, 08_editor_audit.json e 08_playmode_results.xml.
