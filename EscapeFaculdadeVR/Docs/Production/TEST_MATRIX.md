@@ -55,3 +55,9 @@ Capturas reais de Play Mode `03_door_open.png` e `03_card_collected.png` inspeci
 Cinco testes Play Mode aprovados, zero falhas, saída 0: Evidence/04_navigation_tests.xml e log privado unity-campus-tests.log. Quatro regressões anteriores aprovadas, mais EveryAreaHasVisibleSafeRoutesAndReturn: bloqueio inicial, senha 4362, confirmação real por raycast, todos os 16 nós, retorno de todos os ramos, orientação preservada, proxies sem progresso. Mudança de lista de cenas foi movida para IPrebuildSetup; IPostBuildCleanup restaura a lista. A falha inicial de preparação está preservada em 04_navigation_initial_failure.xml.
 
 Auditoria: 161 objetos, uma câmera, 99 colliders, zero scripts/referências/materiais inválidos detectados. Planta JSON conectada com 15 arestas, capturas de cinco ambientes e planta inspecionadas. Placa duplicada da saída corrigida e suíte repetida com aprovação. Nenhum novo APK ou medição de smartphone nesta etapa.
+
+## Arquitetura piloto — etapa 05
+
+Cinco testes Play Mode aprovados, zero falhas, saída 0 após os ajustes finais (Evidence/05_playmode_results.xml; log privado unity-architecture-tests.log). CampusNavigationTests carrega Game_ArtPilot e visita todos os 16 nós com retorno; quatro regressões da vertical slice continuam aprovadas. Capturas usam prefixo próprio, sem sobrescrever evidências da etapa 04.
+
+Calibração FBX assimétrica de eixos/escala aprovada, 16 prefabs com UV0/UV1 e contagem de triângulos conferidas, 13.100 triângulos no kit de produção. Auditoria final do piloto: 2.755 objetos, uma câmera, 157 colliders, zero scripts/referências/materiais inválidos detectados. Render neutro, capturas reais e comparação privada inspecionados. Cinco cenas anteriores sem diferenças. Sem novo APK ou teste físico nesta etapa.

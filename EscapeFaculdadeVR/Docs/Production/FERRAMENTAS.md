@@ -30,3 +30,9 @@ UI: impeccable, emil-design-eng e frontend-design, sob `C:/Users/ohtas/.agents/s
 Na raiz Git, executar `Tools/Production/audit_repository.py` com Python 3. Ele gera inventário estático e hashes; não testa runtime.
 
 Na raiz Unity, executar o Editor com `-batchmode -quit -projectPath <raiz-Unity> -executeMethod EscapeFaculdade.EditorTools.ProductionBaselineAudit.Run -logFile <log-local>`. Sem `-nographics` para permitir captura. O utilitário abre as três cenas sem salvá-las, registra componentes/referências/material e tenta capturar o protótipo com câmera temporária. Captura monoscópica não valida estéreo nem conforto no aparelho. A lista de métodos de eventos é inventário, não prova de execução dos listeners.
+
+## Atualizações das etapas 02–05
+
+Os módulos Android SDK/NDK/OpenJDK ausentes no inventário inicial foram instalados pelo Unity Hub na etapa 02 e usados nos APKs reais. Ver 02_RELATORIO.md; não continuam ausentes. `adb` não encontrou aparelho conectado; o usuário definiu compatibilidade ampla sem smartphone obrigatório.
+
+Etapa 05: Blender CLI efetivamente executado, versão 5.2.2 LTS; bpy para malhas, bevel, UV, FBX e render Cycles neutro. Unity CLI importou/exportou prefabs e mediu eixos/escala/UV/triângulos. Unity MCP continua não exposto e Blender MCP estava sem conexão; nenhuma operação de modelagem foi atribuída a esses MCPs. Skill BrainHot permanece inaplicável por sua restrição a outro projeto. Não há skill genérica de modelagem Unity/VR no catálogo; não foram instaladas skills indiscriminadamente.

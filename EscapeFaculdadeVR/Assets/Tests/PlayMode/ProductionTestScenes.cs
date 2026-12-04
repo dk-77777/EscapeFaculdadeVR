@@ -25,10 +25,11 @@ public class ProductionTestScenes : IPrebuildSetup, IPostBuildCleanup
             lines.Add((scene.enabled ? "1" : "0") + scene.path);
         SessionState.SetString(Key, string.Join("\n", lines));
         const string final = "Assets/_EscapeFaculdade/Scenes/Game.unity";
+        const string pilot = "Assets/_EscapeFaculdade/Scenes/Game_ArtPilot.unity";
         EditorBuildSettings.scenes = new[]
         {
             new EditorBuildSettingsScene("Assets/_EscapeFaculdade/Scenes/Escape_Cardboard_Prototype.unity", true),
-            new EditorBuildSettingsScene(File.Exists(final) ? final : "Assets/_EscapeFaculdade/Scenes/Game_Graybox.unity", true)
+            new EditorBuildSettingsScene(File.Exists(final) ? final : File.Exists(pilot) ? pilot : "Assets/_EscapeFaculdade/Scenes/Game_Graybox.unity", true)
         };
 #endif
     }

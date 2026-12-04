@@ -55,6 +55,11 @@ namespace EscapeFaculdade.EditorTools
             RunScenes(new[] { CampusGrayboxBuilder.ScenePath }, "04");
         }
 
+        public static void RunPilot()
+        {
+            RunScenes(new[] { ArchitecturePilotSetup.ScenePath }, "05");
+        }
+
         private static void RunScenes(string[] paths, string prefix)
         {
             var report = new Report
@@ -112,19 +117,33 @@ namespace EscapeFaculdade.EditorTools
 
         private static void Capture(string output, string filename)
         {
+            CaptureAt(output, filename, new Vector3(0f,1.6f,-1.5f), new Vector3(0f,1.5f,3f));
+        }
+
+        public static void CaptureView(string filename, Vector3 position, Vector3 lookAt)
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
+            CaptureAt(Path.GetFullPath("Docs/Production/Evidence"), filename, position, lookAt);
+        }
+
+        private static void CaptureAt(string output, string filename, Vector3 position, Vector3 lookAt)
+        {
             // Temporary review camera; production rig and scene files remain untouched.
             var review = new GameObject("Baseline review camera");
             var camera = review.AddComponent<Camera>();
-            camera.transform.position = new Vector3(0f, 1.6f, -1.5f);
-            camera.transform.LookAt(new Vector3(0f, 1.5f, 3f));
+            camera.transform.position = position;
+            camera.transform.LookAt(lookAt);
             camera.nearClipPlane = 0.05f;
             camera.stereoTargetEye = StereoTargetEyeMask.None;
             var target = new RenderTexture(1280, 720, 24);
+            target.antiAliasing = 4;
             var previous = RenderTexture.active;
             var texture = new Texture2D(1280, 720, TextureFormat.RGB24, false);
             try
             {
                 camera.targetTexture = target;
+                camera.Render();
+                // Warm the SRP camera/material state before reading the texture.
                 camera.Render();
                 RenderTexture.active = target;
                 texture.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);

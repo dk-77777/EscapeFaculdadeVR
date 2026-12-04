@@ -261,6 +261,8 @@ public class VerticalSliceTests
 
     public static void Capture(string name, Vector3 position, Vector3 lookAt)
     {
+        string prefix = System.Environment.GetEnvironmentVariable("ESCAPE_TEST_EVIDENCE_PREFIX");
+        if (!string.IsNullOrEmpty(prefix) && name.StartsWith("03_")) name = prefix + "_regression_" + name;
         if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
             return;
         var obj = new GameObject("Temporary validation camera");

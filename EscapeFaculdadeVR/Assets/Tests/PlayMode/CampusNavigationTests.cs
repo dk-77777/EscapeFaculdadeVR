@@ -18,12 +18,15 @@ public class CampusNavigationTests
     private MonoBehaviour gaze;
     private MonoBehaviour network;
     private Transform player;
+    private string evidencePrefix;
 
     [UnitySetUp]
     public IEnumerator SetUp()
     {
         const string final = "Assets/_EscapeFaculdade/Scenes/Game.unity";
-        string path = File.Exists(final) ? final : "Assets/_EscapeFaculdade/Scenes/Game_Graybox.unity";
+        const string pilot = "Assets/_EscapeFaculdade/Scenes/Game_ArtPilot.unity";
+        string path = File.Exists(final) ? final : File.Exists(pilot) ? pilot : "Assets/_EscapeFaculdade/Scenes/Game_Graybox.unity";
+        evidencePrefix = System.Environment.GetEnvironmentVariable("ESCAPE_TEST_EVIDENCE_PREFIX") ?? (path == final ? "08" : path == pilot ? "05" : "04");
         yield return SceneManager.LoadSceneAsync(Path.GetFileNameWithoutExtension(path));
         yield return null;
         gaze = Find("VRGazeInteractor");
@@ -65,11 +68,11 @@ public class CampusNavigationTests
         {
             yield return Travel(id);
             visited.Add(id);
-            if (id == "lab_puzzle") VerticalSliceTests.Capture("04_laboratorio.png", new Vector3(-3f, 1.6f, 9f), new Vector3(-7.5f, 1.2f, 9f));
-            if (id == "biblioteca_puzzle") VerticalSliceTests.Capture("04_biblioteca.png", new Vector3(3f, 1.6f, 14f), new Vector3(7.5f, 1.2f, 15.5f));
-            if (id == "professor_puzzle") VerticalSliceTests.Capture("04_professor.png", new Vector3(-3f, 1.6f, 20.5f), new Vector3(-6f, 1.2f, 22f));
-            if (id == "refeitorio_meio") VerticalSliceTests.Capture("04_refeitorio.png", new Vector3(3f, 1.6f, 22.5f), new Vector3(10f, 1.2f, 22.5f));
-            if (id == "hall") VerticalSliceTests.Capture("04_saida.png", player.position, new Vector3(0f, 1.5f, 30f));
+            if (id == "lab_puzzle") VerticalSliceTests.Capture(evidencePrefix+"_laboratorio.png", new Vector3(-3f, 1.6f, 9f), new Vector3(-7.5f, 1.2f, 9f));
+            if (id == "biblioteca_puzzle") VerticalSliceTests.Capture(evidencePrefix+"_biblioteca.png", new Vector3(3f, 1.6f, 14f), new Vector3(7.5f, 1.2f, 15.5f));
+            if (id == "professor_puzzle") VerticalSliceTests.Capture(evidencePrefix+"_professor.png", new Vector3(-3f, 1.6f, 20.5f), new Vector3(-6f, 1.2f, 22f));
+            if (id == "refeitorio_meio") VerticalSliceTests.Capture(evidencePrefix+"_refeitorio.png", new Vector3(3f, 1.6f, 22.5f), new Vector3(10f, 1.2f, 22.5f));
+            if (id == "hall") VerticalSliceTests.Capture(evidencePrefix+"_saida.png", player.position, new Vector3(0f, 1.5f, 30f));
         }
         Assert.AreEqual(Points().Length, visited.Count, "Every defined node must be visited.");
         Assert.AreEqual("start", Property(network, "CurrentNode"));
