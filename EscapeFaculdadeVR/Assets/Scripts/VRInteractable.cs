@@ -5,6 +5,7 @@ public abstract class VRInteractable : VRPointerMessageReceiver
     [SerializeField] private float maxDistance = 3f;
     [SerializeField] private string prompt = "Confirmar";
     [SerializeField] private Renderer focusRenderer;
+    [SerializeField] private bool allowAfterCampaignEnd;
 
     private MaterialPropertyBlock properties;
     private Color originalColor;
@@ -12,7 +13,8 @@ public abstract class VRInteractable : VRPointerMessageReceiver
 
     public float MaxDistance => maxDistance;
     public string Prompt => prompt;
-    public virtual bool IsAvailable => isActiveAndEnabled;
+    public virtual bool IsAvailable => isActiveAndEnabled &&
+        (allowAfterCampaignEnd || GameManager.Instance == null || !GameManager.Instance.IsFinished);
 
     protected virtual void Awake()
     {

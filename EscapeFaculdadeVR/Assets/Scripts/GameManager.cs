@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -9,6 +11,7 @@ public class GameManager : MonoBehaviour
     [Header("Cartoes")]
     [SerializeField] private int totalCardsRequired = 3;
     [SerializeField] private int collectedCards = 0;
+    [SerializeField] private string[] requiredCardIds = Array.Empty<string>();
 
     [Header("Eventos")]
     public UnityEvent onCardCollected;
@@ -18,7 +21,15 @@ public class GameManager : MonoBehaviour
 
     public int CollectedCards => collectedCards;
     public int TotalCardsRequired => totalCardsRequired;
-    public bool HasAllCards => collectedCards >= totalCardsRequired;
+    public bool HasAllCards => UsesCardIds
+        ? Array.TrueForAll(requiredCardIds, cardIds.Contains)
+        : collectedCards >= totalCardsRequired;
+    public bool IsFinished { get; private set; }
+    public bool HasWon { get; private set; }
+    private bool UsesCardIds => requiredCardIds.Length > 0;
+    private readonly HashSet<string> cardIds = new HashSet<string>(StringComparer.Ordinal);
+
+    public bool HasCard(string cardId) => cardIds.Contains(cardId);
 
     private void Awake()
     {
@@ -33,10 +44,25 @@ public class GameManager : MonoBehaviour
 
     public void CollectCard()
     {
-        if (collectedCards >= totalCardsRequired)
+        if (UsesCardIds || IsFinished || collectedCards >= totalCardsRequired)
             return;
 
         collectedCards++;
+        NotifyCollection();
+    }
+
+    public bool TryCollectCard(string cardId)
+    {
+        if (IsFinished || !UsesCardIds || string.IsNullOrEmpty(cardId) ||
+            Array.IndexOf(requiredCardIds, cardId) < 0 || !cardIds.Add(cardId))
+            return false;
+        collectedCards = cardIds.Count;
+        NotifyCollection();
+        return true;
+    }
+
+    private void NotifyCollection()
+    {
         onCardCollected?.Invoke();
 
         if (HasAllCards)
@@ -45,11 +71,22 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        if (UsesCardIds)
+        {
+            if (IsFinished) return;
+            IsFinished = true;
+        }
         onGameOver?.Invoke();
     }
 
     public void Victory()
     {
+        if (UsesCardIds)
+        {
+            if (IsFinished || !HasAllCards) return;
+            IsFinished = true;
+            HasWon = true;
+        }
         onVictory?.Invoke();
     }
 

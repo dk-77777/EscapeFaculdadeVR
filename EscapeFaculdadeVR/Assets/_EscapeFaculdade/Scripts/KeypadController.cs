@@ -7,6 +7,7 @@ public class KeypadController : MonoBehaviour
     [Header("Codigo")]
     [SerializeField] private string correctCode = "4362";
     [SerializeField] private int maxDigits = 4;
+    [SerializeField] private string requiredCardId;
 
     [Header("Tela")]
     [SerializeField] private TMP_Text displayText;
@@ -15,9 +16,21 @@ public class KeypadController : MonoBehaviour
     [Header("Eventos")]
     public UnityEvent onCorrectCode;
     public UnityEvent onWrongCode;
+    public UnityEvent onPrerequisiteMissing;
 
     private string currentInput = "";
     private bool solved = false;
+    public bool IsSolved => solved;
+
+    private bool CheckPrerequisite()
+    {
+        var manager = GameManager.Instance;
+        if (manager != null && manager.IsFinished) return false;
+        if (string.IsNullOrEmpty(requiredCardId) || (manager != null && manager.HasCard(requiredCardId)))
+            return true;
+        onPrerequisiteMissing?.Invoke();
+        return false;
+    }
 
     private void Start()
     {
@@ -26,7 +39,7 @@ public class KeypadController : MonoBehaviour
 
     public void PressDigit(string digit)
     {
-        if (solved || string.IsNullOrEmpty(digit))
+        if (solved || string.IsNullOrEmpty(digit) || !CheckPrerequisite())
             return;
 
         if (currentInput.Length >= maxDigits)
@@ -38,7 +51,7 @@ public class KeypadController : MonoBehaviour
 
     public void Submit()
     {
-        if (solved)
+        if (solved || !CheckPrerequisite())
             return;
 
         if (currentInput == correctCode)
@@ -57,7 +70,7 @@ public class KeypadController : MonoBehaviour
 
     public void Clear()
     {
-        if (solved)
+        if (solved || !CheckPrerequisite())
             return;
 
         currentInput = "";

@@ -73,3 +73,7 @@ Importadores ETC2, mipmaps, sRGB e Normal Map conferidos para 19 mapas. O raycas
 ## Mapa integrado — etapa 08
 
 O Editor validou 16/16 pisos e 16/16 espaços livres, collider das duas portas fechadas, barreira na janela interna e teto do refeitório. Cinco testes Play Mode passaram com saída 0. O teste do campus resolveu a primeira porta, atravessou cada aresta nos dois sentidos e retornou ao início. Auditoria de 7.140 objetos, uma câmera, 313 colliders e zero referências, scripts ou materiais inválidos. Capturas por área e comparação privada conferidas. Evidence/08_routes_audit.json, 08_editor_audit.json e 08_playmode_results.xml.
+
+## Campanha — etapa 09
+
+Sete testes Play Mode passaram. Dois novos casos confirmam campanha completa por olhar e confirmação, travas de progressão, identidade dos cartões, mensagens locais, derrota e reinícios. Regressões do mapa e da vertical slice continuam aprovadas. A auditoria da cena registrou 7.326 objetos, uma câmera, 371 colliders e zero referências, scripts ou materiais inválidos detectados. Capturas de pistas, arquivo, porta aberta e vitória. Evidence/09_playmode_results.xml e 09_editor_audit.json. Sem APK novo ou teste físico nesta etapa.

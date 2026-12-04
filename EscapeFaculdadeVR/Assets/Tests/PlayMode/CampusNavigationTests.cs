@@ -43,7 +43,7 @@ public class CampusNavigationTests
         yield return Travel("painel");
         var entry = Points().Single(x => (string)Property(x, "NodeId") == "entrada");
         Assert.IsFalse((bool)Call(entry, "Confirm", player), "The first closed door must still gate the map.");
-        var keypad = Find("KeypadController");
+        var keypad = GameObject.Find("Keypad_01").GetComponents<MonoBehaviour>().Single(x=>x.GetType().Name=="KeypadController");
         foreach (char digit in "4362")
         {
             var key = keypad.GetComponentsInChildren<MonoBehaviour>().Single(x =>
