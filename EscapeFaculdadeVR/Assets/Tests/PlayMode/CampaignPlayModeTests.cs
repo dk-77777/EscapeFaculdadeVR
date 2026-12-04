@@ -31,6 +31,8 @@ public class CampaignPlayModeTests
     [UnityTest]
     public IEnumerator CampaignRequiresDistinctCardsAndCompletesThroughGaze()
     {
+        var professor = FindComponent("CampusProfessor");
+        Call(professor,"SetHuntEnabled",false);
         Assert.AreEqual(0,Get(manager,"CollectedCards"));
         Call(manager,"CollectCard");
         Assert.AreEqual(0,Get(manager,"CollectedCards"),"Anonymous legacy calls must not grant campaign cards.");
@@ -112,6 +114,7 @@ public class CampaignPlayModeTests
         Assert.IsTrue((bool)Get(manager,"IsFinished"));
         Assert.IsTrue((bool)Get(manager,"HasWon"));
         Assert.IsFalse((bool)Get(FindComponent("CampusSound"),"LoopsRunning"));
+        Assert.AreEqual("Finished",Get(professor,"CurrentPhase").ToString());
         Assert.IsFalse((bool)Get(Component("Node_refeitorio_hub","VRTeleportPoint"),"IsAvailable"));
         var panel=GameObject.Find("CampaignOutcome");
         Assert.NotNull(panel);
@@ -180,6 +183,85 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
         Assert.IsFalse((bool)Get(Component("Door_Exit_Proxy","DoorController"),"IsOpen"));
         Assert.IsFalse(Solved("Keypad_Lab"));
+        Assert.AreEqual("Inactive",Get(FindComponent("CampusProfessor"),"CurrentPhase").ToString());
+    }
+
+    [UnityTest]
+    public IEnumerator ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace()
+    {
+        var professor = FindComponent("CampusProfessor");
+        Assert.AreEqual("Inactive",Get(professor,"CurrentPhase").ToString());
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.8f);
+        yield return Travel("entrada","lab_hub","lab_entrada","lab_puzzle");
+        Assert.IsTrue((bool)Call(manager,"TryCollectCard","LAB"));
+        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
+        Assert.IsFalse((bool)Get(professor,"SeesPlayer"),"The puzzle room must be a safe area.");
+        yield return Travel("lab_entrada","lab_hub","biblioteca_hub","professor_hub","refeitorio_hub");
+        professor.transform.position = new Vector3(0,0,24f);
+        yield return null;
+        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
+        Assert.IsFalse((bool)Get(manager,"IsFinished"),"A nearby professor cannot defeat the player on arrival.");
+
+        var menus = FindComponent("CampusMenus");
+        Call(menus,"OpenPause");
+        Vector3 pausedAt = professor.transform.position;
+        yield return new WaitForSecondsRealtime(.3f);
+        Assert.AreEqual(pausedAt,professor.transform.position);
+        Call(menus,"Resume");
+        yield return WaitForProfessor(professor,"Alert",5f);
+        Capture("09_professor_proxy_alert.png",new Vector3(.25f,1.62f,21.1f),
+            professor.transform.position + Vector3.up * 1.1f);
+        yield return Travel("refeitorio_entrada");
+        yield return WaitForProfessor(professor,"Return",1f);
+        Assert.IsFalse((bool)Get(manager,"IsFinished"));
+        yield return Travel("refeitorio_hub");
+        yield return WaitForProfessor(professor,"Alert",13f);
+        yield return WaitForProfessor(professor,"Pursuit",5f);
+        yield return WaitForProfessor(professor,"Finished",8f);
+        Assert.IsTrue((bool)Get(manager,"IsFinished"));
+        Assert.IsFalse((bool)Get(manager,"HasWon"));
+        Assert.IsFalse(professor.transform.Find("ModeloSubstituivel").gameObject.activeSelf);
+        yield return Click(GameObject.Find("Reiniciar"));
+        yield return null;
+        AssertReset();
+    }
+
+    [UnityTest]
+    public IEnumerator ProfessorSightIsBlockedByClosedDoorAndDynamicWall()
+    {
+        var professor = FindComponent("CampusProfessor");
+        var door = Component("Door_Exit_Proxy","DoorController");
+        professor.transform.position = new Vector3(0,0,28f);
+        var beyondDoor = new Vector3(0,1.45f,31.25f);
+        Physics.SyncTransforms();
+        Assert.IsFalse((bool)Call(professor,"HasClearSight",beyondDoor));
+        Call(door,"Open");
+        yield return new WaitForSeconds(.85f);
+        Physics.SyncTransforms();
+        Assert.IsTrue((bool)Call(professor,"HasClearSight",beyondDoor));
+        var obstacle = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        try
+        {
+            obstacle.transform.position = new Vector3(0,1.4f,29.2f);
+            obstacle.transform.localScale = new Vector3(2f,2.6f,.12f);
+            Physics.SyncTransforms();
+            Assert.IsFalse((bool)Call(professor,"HasClearSight",beyondDoor));
+        }
+        finally
+        {
+            Object.Destroy(obstacle);
+        }
+    }
+
+    private static IEnumerator WaitForProfessor(MonoBehaviour professor,string phase,float seconds)
+    {
+        float deadline = Time.realtimeSinceStartup + seconds;
+        while (Get(professor,"CurrentPhase").ToString() != phase && Time.realtimeSinceStartup < deadline)
+            yield return null;
+        Assert.AreEqual(phase,Get(professor,"CurrentPhase").ToString(),
+            "Professor stopped at "+professor.transform.position);
     }
 
     [UnityTest]

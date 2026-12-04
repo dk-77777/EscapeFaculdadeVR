@@ -122,7 +122,8 @@ public class CampusMenusTests
     private static void Capture(MonoBehaviour gaze,string file)
     {
         var board=GameObject.Find("CampusMenuSurface").transform;
-        VerticalSliceTests.Capture(file,gaze.transform.position,board.position);
+        string prefix = System.Environment.GetEnvironmentVariable("ESCAPE_TEST_EVIDENCE_PREFIX") ?? "11";
+        VerticalSliceTests.Capture(file.Replace("11_",prefix+"_"),gaze.transform.position,board.position);
     }
 
     private static void AssertPage(MonoBehaviour menu,string expected) =>

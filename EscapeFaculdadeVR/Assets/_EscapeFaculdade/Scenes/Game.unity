@@ -119076,7 +119076,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1308243169
 Transform:
   m_ObjectHideFlags: 0
@@ -139122,6 +139122,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1831576488}
+        m_TargetAssemblyTypeName: CampusProfessor, Assembly-CSharp
+        m_MethodName: StartAfterFirstCard
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onAllCardsCollected:
     m_PersistentCalls:
       m_Calls: []
@@ -139164,6 +139176,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1831576488}
+        m_TargetAssemblyTypeName: CampusProfessor, Assembly-CSharp
+        m_MethodName: Finish
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onVictory:
     m_PersistentCalls:
       m_Calls:
@@ -139194,6 +139218,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1958943962}
         m_TargetAssemblyTypeName: AudioOneShot, Assembly-CSharp
         m_MethodName: Play
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1831576488}
+        m_TargetAssemblyTypeName: CampusProfessor, Assembly-CSharp
+        m_MethodName: Finish
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -140693,6 +140729,7 @@ Transform:
   - {fileID: 282705909}
   - {fileID: 754676433}
   - {fileID: 1438307665}
+  - {fileID: 1831576489}
   m_Father: {fileID: 456943515}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1567736555
@@ -150441,6 +150478,18 @@ MonoBehaviour:
       - m_Target: {fileID: 840021449}
         m_TargetAssemblyTypeName: CampusSound, Assembly-CSharp
         m_MethodName: EnterNode
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1831576488}
+        m_TargetAssemblyTypeName: CampusProfessor, Assembly-CSharp
+        m_MethodName: OnNodeChanged
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -168009,6 +168058,127 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8436446234800475872, guid: fc0eeff5789d994488fdf277c6aa52aa, type: 3}
   m_PrefabInstance: {fileID: 1831122109}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1831576487
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1565589270}
+    m_Modifications:
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1796949038117018872, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: m_Name
+      value: ProfessorProvisorio
+      objectReference: {fileID: 0}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: gaze
+      value: 
+      objectReference: {fileID: 539220629}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 539220624}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: manager
+      value: 
+      objectReference: {fileID: 1540863675}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: network
+      value: 
+      objectReference: {fileID: 1656570822}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: lighting
+      value: 
+      objectReference: {fileID: 1294042422}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: route.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: 'route.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1189613379}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: 'route.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1068325079}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: 'route.Array.data[2]'
+      value: 
+      objectReference: {fileID: 957879454}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: 'route.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1841318497}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: 'route.Array.data[4]'
+      value: 
+      objectReference: {fileID: 509336668}
+    - target: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+      propertyPath: 'route.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1273827808}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+--- !u!114 &1831576488 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4342852447320171558, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+  m_PrefabInstance: {fileID: 1831576487}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b542e5cb70a1941ba61709036cf164, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampusProfessor
+--- !u!4 &1831576489 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 515969419914068854, guid: 8f71db7926f2dc144967bf0e4ecbacc7, type: 3}
+  m_PrefabInstance: {fileID: 1831576487}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1832668780
 PrefabInstance:
