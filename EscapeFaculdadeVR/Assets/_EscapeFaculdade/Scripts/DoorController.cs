@@ -13,6 +13,7 @@ public class DoorController : MonoBehaviour
     [Header("Eventos")]
     public UnityEvent onOpened;
     public UnityEvent onClosed;
+    public UnityEvent onMovementStarted;
 
     private Quaternion closedRotation;
     private Quaternion openRotation;
@@ -59,6 +60,8 @@ public class DoorController : MonoBehaviour
     {
         Quaternion start = doorPivot.localRotation;
         Quaternion target = open ? openRotation : closedRotation;
+        if (Quaternion.Angle(start, target) > .01f)
+            onMovementStarted?.Invoke();
         float elapsed = 0f;
 
         while (elapsed < duration)

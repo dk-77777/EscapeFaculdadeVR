@@ -90,6 +90,11 @@ namespace EscapeFaculdade.EditorTools
             RunScenes(new[] { CampusIntegrationSetup.ScenePath }, "11");
         }
 
+        public static void RunAudio()
+        {
+            RunScenes(new[] { CampusIntegrationSetup.ScenePath }, "12");
+        }
+
         private static void RunScenes(string[] paths, string prefix)
         {
             var report = new Report

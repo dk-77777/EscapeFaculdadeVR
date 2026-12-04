@@ -80,6 +80,9 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(exit,"IsOpen"));
         Assert.That(LabelText("FeedbackTerminal","Text"),Is.EqualTo("Faltam cartões."));
         Assert.IsFalse((bool)Get(manager,"IsFinished"));
+        yield return new WaitForSeconds(.35f);
+        Assert.That(ReaderColor().r,Is.GreaterThan(ReaderColor().g));
+        Capture("09_reader_denied.png",new Vector3(.1f,1.5f,28.1f),new Vector3(1.48f,1.14f,29.37f));
         yield return Click(GameObject.Find("Confirmar_Fuga"),false);
         yield return Travel("refeitorio_hub","professor_hub","professor_entrada","professor_puzzle");
 
@@ -102,10 +105,13 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(.85f);
         Assert.IsTrue((bool)Get(exit,"IsOpen"));
         Assert.IsFalse((bool)Get(manager,"IsFinished"),"Opening the terminal is not yet victory.");
+        Assert.That(ReaderColor().g,Is.GreaterThan(ReaderColor().r));
+        Capture("09_reader_granted.png",new Vector3(.1f,1.5f,28.1f),new Vector3(1.48f,1.14f,29.37f));
         Capture("09_exit_open.png",new Vector3(0,1.6f,28f),new Vector3(.18f,1.54f,31.2f));
         yield return Click(GameObject.Find("Confirmar_Fuga"));
         Assert.IsTrue((bool)Get(manager,"IsFinished"));
         Assert.IsTrue((bool)Get(manager,"HasWon"));
+        Assert.IsFalse((bool)Get(FindComponent("CampusSound"),"LoopsRunning"));
         Assert.IsFalse((bool)Get(Component("Node_refeitorio_hub","VRTeleportPoint"),"IsAvailable"));
         var panel=GameObject.Find("CampaignOutcome");
         Assert.NotNull(panel);
@@ -113,6 +119,40 @@ public class CampaignPlayModeTests
         yield return Click(GameObject.Find("Reiniciar"));
         yield return null;
         AssertReset();
+    }
+
+    [UnityTest]
+    public IEnumerator AmbienceFollowsTravelAndStopsForPause()
+    {
+        var sound = FindComponent("CampusSound");
+        var effects = sound.transform;
+        Assert.AreEqual("Lab",Get(sound,"CurrentArea").ToString());
+        Assert.IsTrue((bool)Get(sound,"LoopsRunning"));
+        Assert.AreEqual("VentilacaoLab",effects.Find("AmbienceA").GetComponent<AudioSource>().clip.name);
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.8f);
+        yield return Travel("entrada","lab_hub","biblioteca_hub","biblioteca_entrada");
+        Assert.AreEqual("Library",Get(sound,"CurrentArea").ToString());
+        Assert.That(effects.GetComponentsInChildren<AudioSource>().Any(x=> x.clip?.name=="Biblioteca"),Is.True);
+        var menu = FindComponent("CampusMenus");
+        Call(menu,"OpenPause");
+        yield return null;
+        Assert.IsFalse((bool)Get(sound,"LoopsRunning"));
+        Assert.That(effects.GetComponentsInChildren<AudioSource>().Where(x=>x.loop).All(x=>x.volume==0f),Is.True);
+        Call(menu,"Resume");
+        yield return null;
+        Assert.IsTrue((bool)Get(sound,"LoopsRunning"));
+        Assert.AreEqual("Library",Get(sound,"CurrentArea").ToString());
+    }
+
+    private static Color ReaderColor()
+    {
+        var terminal = GameObject.Find("TerminalSaida");
+        var renderer = terminal.transform.Find("TerminalCardSlot").GetComponentInChildren<Renderer>();
+        var properties = new MaterialPropertyBlock();
+        renderer.GetPropertyBlock(properties);
+        return properties.GetColor("_BaseColor");
     }
 
     [UnityTest]

@@ -17,6 +17,7 @@ public class KeypadController : MonoBehaviour
     public UnityEvent onCorrectCode;
     public UnityEvent onWrongCode;
     public UnityEvent onPrerequisiteMissing;
+    public UnityEvent onDigitAccepted;
 
     private string currentInput = "";
     private bool solved = false;
@@ -47,6 +48,7 @@ public class KeypadController : MonoBehaviour
 
         currentInput += digit;
         RefreshDisplay();
+        onDigitAccepted?.Invoke();
     }
 
     public void Submit()

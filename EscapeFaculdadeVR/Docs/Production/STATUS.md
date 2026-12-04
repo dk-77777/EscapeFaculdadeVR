@@ -17,7 +17,8 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | 09 — Gameplay da campanha | VALIDADO EDITOR | Quatro enigmas, três cartões distintos, terminal, vitória e reinício, com sete testes aprovados. Derrota testada sem IA. |
 | 10 — Iluminação | VALIDADO EDITOR | Três lightmaps, estados normal/suspense/alerta, controle de conforto, comparação visual e oito testes aprovados. |
 | 11 — Interface e narrativa | VALIDADO EDITOR | Menu inicial, controles, opções, pausa e reinício por retículo. Nove testes aprovados e revisão direcionada de pausa aprovada. |
-| 12–15 | PENDENTE | Próxima: áudio e efeitos, etapa 12. |
+| 12 — Áudio e efeitos | VALIDADO EDITOR | 20 clipes originais, troca de ambiente, trilha por estado, volume persistente e leitores auditados em dez testes Play Mode. Áudio físico pendente. |
+| 13–15 | PENDENTE | Próxima: professor provisório e perseguição. |
 | 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
 
 ## Continuidade

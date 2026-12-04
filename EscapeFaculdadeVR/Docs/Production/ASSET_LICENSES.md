@@ -9,5 +9,6 @@
 | Mobiliário, fonte Blender, FBX, prefabs e capturas | Autoria original deste projeto, gerada localmente com bpy | Geometria original sob a licença geral do repositório | 25 modelos e 26 prefabs. Referências privadas consultadas para silhueta, proporção e paleta. Fonte SourceArt/Environment/FurnitureKit.blend. |
 | Mapas PBR e materiais da etapa 07 | Autoria original, gerada localmente pelo script Tools/Production/build_surface_textures.py | Mapas originais sob a licença geral do repositório | 19 mapas de ruído periódico e relevo, sem uso de pixels das referências. Paleta e grau de acabamento interpretados a partir dos vídeos. |
 | Tons temporários da etapa 09 | Autoria original, sintetizada localmente por Tools/Production/build_placeholder_tones.py | Áudio original sob a licença geral do repositório | Três WAVs mono para erro, abertura e coleta. |
+| Sons e loops da etapa 12 | Autoria original, sintetizada localmente por Tools/Production/build_campus_audio.py | Áudio original sob a licença geral do repositório | 20 WAVs mono. Sem música de terceiros, voz clonada ou áudio das gravações acadêmicas. |
 
 Pacotes Unity herdados e assets do template não tiveram licença reclassificada. Bibliotecas Android transitivas mantêm suas licenças próprias; esta tabela não substitui os avisos dos distribuidores. Não foi comprado ou gerado asset pago.
