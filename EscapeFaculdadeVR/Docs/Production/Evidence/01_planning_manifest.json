@@ -1,0 +1,137 @@
+[
+  {
+    "path": "00_LEIA_PRIMEIRO.md",
+    "bytes": 3821,
+    "sha256": "b9325ba555bbd9da8ec83d9d2775a599a4b5ac866e4066c4d5189adb3dbc65f1"
+  },
+  {
+    "path": "01_REGRAS_GLOBAIS.md",
+    "bytes": 6410,
+    "sha256": "0201ec2fef124d03278b287dc9b39aa9f93acca597700261f80e05ff88d0a38a"
+  },
+  {
+    "path": "02_GUIA_DE_REFERENCIAS.md",
+    "bytes": 6413,
+    "sha256": "4c7fbd57d8d96c977c2a3397dc3856b831edd1399d3fdf50248e990000510006"
+  },
+  {
+    "path": "Futuro/16_MODELO_PROFESSOR_ADIADO.md",
+    "bytes": 1867,
+    "sha256": "b5782129bc2bfa23e80423b3602ab7d649992b8f1aa0fc7b0aeef7d2561a2252"
+  },
+  {
+    "path": "Prompts/01_AUDITORIA_E_BACKUP.md",
+    "bytes": 1944,
+    "sha256": "6b9ba45ab5f28942ac504f851d551a436d058dc99b4e8cfda9b786edac5a26f5"
+  },
+  {
+    "path": "Prompts/02_CARDBOARD_ANDROID.md",
+    "bytes": 2582,
+    "sha256": "6c2057c3885f030a28e92c56ca07f0999d404bbfe7df3bdf07e5665b25e7299e"
+  },
+  {
+    "path": "Prompts/03_RETICULO_TELEPORTE_VERTICAL_SLICE.md",
+    "bytes": 2439,
+    "sha256": "25a408018175f3c3eb8673f6e6f13cff38759fe86e8ad844789a00889dcf9d39"
+  },
+  {
+    "path": "Prompts/04_REFERENCIAS_E_LEVEL_DESIGN.md",
+    "bytes": 2537,
+    "sha256": "5b6e27cf56e47c93fcd1bc89b3e8227f2d8f1415cd8e834ac1c52097899e4e7d"
+  },
+  {
+    "path": "Prompts/05_ARQUITETURA_MODULAR.md",
+    "bytes": 2232,
+    "sha256": "81d1e17e62563628e06879fc8caa11b794524ec9fb31bf4e71e43ce2f9f0bf50"
+  },
+  {
+    "path": "Prompts/06_MOBILIARIO_E_PROPS.md",
+    "bytes": 2198,
+    "sha256": "4d9b0a39b14d4b5ad9189109bc455f327fff54f0162b0b35dfc1beb216d1b5ee"
+  },
+  {
+    "path": "Prompts/07_TEXTURAS_MATERIAIS_PBR.md",
+    "bytes": 2172,
+    "sha256": "8a6cd1598d67572175970c838fe74b1873de1d19b213cf8e4f2e3688466e7572"
+  },
+  {
+    "path": "Prompts/08_MAPA_COMPLETO_INTEGRACAO.md",
+    "bytes": 2090,
+    "sha256": "6278f420cf51777eaf79312ae03f5dfce7815f918d526c4aa2e12cc7e1d5c7d3"
+  },
+  {
+    "path": "Prompts/09_PUZZLES_CARTOES_E_PROGRESSAO.md",
+    "bytes": 2334,
+    "sha256": "9bddd83c95781ccfba54627d67cb9cc540564d4059dedd3b526f64b3d1582f6a"
+  },
+  {
+    "path": "Prompts/10_ILUMINACAO_DIRECAO_ARTISTICA.md",
+    "bytes": 1913,
+    "sha256": "2bd5efa5008fed8c9eb4899494a1d5b024670f86f60be9adf95cec04f2e55c63"
+  },
+  {
+    "path": "Prompts/11_UI_NARRATIVA_ACESSIBILIDADE.md",
+    "bytes": 2136,
+    "sha256": "079ebf02f8e7339805355ac6ac68e52ee5446fdbbd860ef7c2ca4ddccfcf5d68"
+  },
+  {
+    "path": "Prompts/12_SOUND_DESIGN_VFX.md",
+    "bytes": 2164,
+    "sha256": "8cdc166d5c782c3474c71fd7015e0935f443ecff1c4ed94fd7eb5e04d4e9255a"
+  },
+  {
+    "path": "Prompts/13_PROFESSOR_PROXY_E_IA.md",
+    "bytes": 2396,
+    "sha256": "6ec6f6fdb31fff5b5785f16d18f73a317b86f476f466ac94dea546c19c3c3763"
+  },
+  {
+    "path": "Prompts/14_OTIMIZACAO_TESTES_QA.md",
+    "bytes": 2234,
+    "sha256": "91b9ffc03669e1373dd64999da396c9c57c374eb40999bba42e1b0973f4f50a8"
+  },
+  {
+    "path": "Prompts/15_BUILD_FINAL_E_ENTREGA.md",
+    "bytes": 2399,
+    "sha256": "d81a0159fef78714c8e78aa655031872741b208f198896209b6d06e4ff724882"
+  },
+  {
+    "path": "PROMPTS_CONSOLIDADOS.md",
+    "bytes": 46928,
+    "sha256": "6ea1d32eac39788697127a5e849efa5609b8e0205f205463f55710fc82f50272"
+  },
+  {
+    "path": "Referencias/Aulas/Aula 06 - Google Cardboard XR Plugin.pdf",
+    "bytes": 248131,
+    "sha256": "1de36a6f31d76619b75e58de3d037a25eddf31eef9c9f39452cffc6326663836"
+  },
+  {
+    "path": "Referencias/Aulas/Aula 07 - AR Foundation e Google ARCore XR Plugin (1).pdf",
+    "bytes": 256705,
+    "sha256": "d178d66714e84040cbce4d55817453bc4215b66d3c27e50dd257ccb66b6abbf7"
+  },
+  {
+    "path": "Referencias/Aulas/Aula 08 - Teleporte e Coleta por Reticulo em RV.docx",
+    "bytes": 45775,
+    "sha256": "aae32df398f9d47bdca9f0455fe8fbfe4acac762f3703f69765b8cf50b25d7ff"
+  },
+  {
+    "path": "Referencias/Aulas/Aula 09 - Interação com Objetos e Disparo de Projéteis em RV.docx",
+    "bytes": 44239,
+    "sha256": "14ce1e1053137baf19ea744110fc99eab0575668a640b930955374dd2c1891bd"
+  },
+  {
+    "path": "Referencias/Videos/WhatsApp Video 2026-12-03 at 21.21.48.mp4",
+    "bytes": 2573899,
+    "sha256": "ad5a00bb3e5af35422ed390e402000e9eecbbe95c6736cdcf23ca0c3937aa7d8"
+  },
+  {
+    "path": "Referencias/Videos/WhatsApp Video 2026-12-03 at 21.21.50.mp4",
+    "bytes": 940777,
+    "sha256": "695ba49a228242b7ff8d0c7ad812328c6ad340327549f4d2b84270086fe9deea"
+  },
+  {
+    "path": "Referencias/Videos/WhatsApp Video 2026-12-03 at 21.21.55.mp4",
+    "bytes": 2887355,
+    "sha256": "95d90c9ba7f29ba8b8ad8a2f3bea94e391637fbb942f216ee587427573a495d2"
+  }
+]

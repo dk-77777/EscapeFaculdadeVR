@@ -1,0 +1,30 @@
+# Ferramentas, skills e limites reais
+
+Inventário em 2026-12-04. Ferramentas disponíveis não significam conectividade validada.
+
+| Recurso | Capacidade e resultado | Etapas |
+|---|---|---|
+| Git  / GitHub MCP | Repositório existente localizado pelo conector; fetch real por Git. Branch local `codex/auditoria-backup-20261204`. Sem push automático conforme Planning/00_LEIA_PRIMEIRO.md. | Todas |
+| Unity Editor CLI | `C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Unity.exe`; importação e auditoria batch executadas, resultados em Evidence e relatório. | 01 e seguintes |
+| Unity MCP | Nenhuma ferramenta Unity exposta nesta sessão. Alternativa real: Editor script + CLI. | Conforme necessidade |
+| Unity Hub | Instalado em `C:/Program Files/Unity Hub/`. Android Build Support existe, SDK/NDK/OpenJDK não presentes nos caminhos padrão; modules.json os lista como não selecionados. | 01–02 |
+| Blender MCP | get_addon_status executado: sem conexão em localhost:9876; addon em disco desatualizado, protocolo esperado 17. Nenhuma cena modificada. | Modelagem 05–07; não necessária em 01 |
+| Blender CLI | Executável em `C:/Program Files/Blender Foundation/Blender 5.2/blender.exe`. Pode substituir MCP com bpy quando chegar a modelagem. | 05–07 |
+| FFmpeg | 9.0.2 em pasta privada tools/imageio_ffmpeg/binaries; decodificação e frames locais. ffprobe não localizado. Metadados lidos com FFmpeg. | Referências, 04 |
+| Python / Pillow / pypdf / python-docx / PyMuPDF | Runtime empacotado Codex 26.1204.10027. Extração de conteúdo acadêmico, hashes e revisão visual. Dependências adicionais isoladas fora do repositório. | 01 e referências |
+| PowerShell / execução local / apply_patch | Inventário, backups e escrita verificável. Sem exclusões destrutivas. | Todas |
+
+## Skills efetivamente utilizadas
+
+- `pdf:pdf`: `C:/Users/ohtas/.codex/plugins/cache/openai-primary-runtime/pdf/26.1204.10027/skills/pdf/SKILL.md`. Extração integral dos dois PDFs e inspeção visual de páginas relevantes renderizadas. Caminho 26.1130.11929 do catálogo estava desatualizado; instalação atual localizada antes de usar.
+- `documents:documents`: `C:/Users/ohtas/.codex/plugins/cache/openai-primary-runtime/documents/26.1204.10027/skills/documents/SKILL.md`, mais `tasks/read_review.md`. Leitura dos quatro DOCX (duas aulas e dois guias do repositório), incluindo tabelas. Nenhum DOCX editado ou entregue.
+
+## Skills catalogadas para etapas futuras
+
+UI: impeccable, emil-design-eng e frontend-design, sob `C:/Users/ohtas/.agents/skills/` ou `C:/Users/ohtas/.codex/skills/` conforme catálogo, a selecionar/ler apenas na etapa de interface. Não foram utilizadas para afirmar uma revisão do jogo que ainda não ocorreu. A skill brainhot-3d-efficient-production restringe-se a BrainHot/Roblox e não se aplica a este projeto. imagegen não é necessário para auditoria nem substitui os vídeos oficiais. Não há skill Unity/C#/VR específica listada. Não instalar skills indiscriminadamente.
+
+## Como repetir a auditoria
+
+Na raiz Git, executar `Tools/Production/audit_repository.py` com Python 3. Ele gera inventário estático e hashes; não testa runtime.
+
+Na raiz Unity, executar o Editor com `-batchmode -quit -projectPath <raiz-Unity> -executeMethod EscapeFaculdade.EditorTools.ProductionBaselineAudit.Run -logFile <log-local>`. Sem `-nographics` para permitir captura. O utilitário abre as três cenas sem salvá-las, registra componentes/referências/material e tenta capturar o protótipo com câmera temporária. Captura monoscópica não valida estéreo nem conforto no aparelho. A lista de métodos de eventos é inventário, não prova de execução dos listeners.

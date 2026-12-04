@@ -1,0 +1,9 @@
+{
+  "zipEntriesVerified": 27,
+  "baselineFilesVerifiedAgainstGitBlobs": 1472,
+  "sha256": {
+    "EscapeFaculdadeVR_Prompts_Em_Ordem (1).zip": "d42eb3426af3ff85583ca424ebc1f9902c574e9781f062b069ab0dab6497962f",
+    "baseline.bundle": "7079ed4b455f6692b87bce64dff1ff9f0f6c7bc9a63923bb12519db4cdd683e1",
+    "baseline-files.zip": "5e8095207d9f6f4515d34e0516150b3132bc1bb0383d14d30a8f30cb1ed1d967"
+  }
+}
