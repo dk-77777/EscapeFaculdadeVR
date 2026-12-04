@@ -36,3 +36,16 @@ Ambiente: Windows local, Unity 6000.6.7f1, Direct3D11, target ativo StandaloneWi
 | A10 | Sensores, estéreo, visor, confirmação física, performance | NÃO VALIDADO; não bloquear trabalho de Editor por modelo indefinido | DECISOES.md, orientação do usuário |
 
 Nenhum teste funcional foi substituído por leitura de código. A auditoria não limpa referências ou corrige gameplay fora do escopo do Prompt 01.
+
+## Vertical slice — etapa 03
+
+Execução real em Play Mode pelo Unity Test Framework, Direct3D11: 4 testes aprovados, 0 falhas, processo encerrado com código 0. Evidências atuais em `03_playmode_results.xml` e `03_playmode.log`. XMLs com falhas anteriores estão identificados como failure e registram defeitos corrigidos, não aprovação.
+
+| Caso UTF | Verificações efetivas | Resultado |
+|---|---|---|
+| FocusEmptyClickAndClosedDoorDoNotAct | Foco sem ação; clique no vazio/teto; porta fechada impede rota; contador inalterado | APROVADO |
+| KeypadWrongClearCorrectAndRepeat | Mesmo quadro não duplica confirmação; senha errada limpa; LIM limpa; 4362 abre; repetição não desfaz solução | APROVADO |
+| RangeLayerSolidBlockerAndTriggerVolume | Alcance próprio, layer incorreta, collider sólido invisível, trigger de evento e coleta válida | APROVADO após correção de ciclo de vida do receiver |
+| FullRouteClearanceCollectionAndRestart | Destino ocupado/rota obstruída bloqueiam; orientação preservada; porta abre; teleporte único; cartão soma 1; repetição não soma; texto 1/3; retorno e reset | APROVADO |
+
+Capturas reais de Play Mode `03_door_open.png` e `03_card_collected.png` inspecionadas. Não são teste estéreo nem medição de conforto. Input é confirmado pelo método usado pelo controlador; sensor/botão físico continua NÃO VALIDADO. APK atualizado gerado: Succeeded, zero erros, ARMv7+ARM64 e assinatura v2 verificados; ver 03_build_result.json, 03_apk_manifest.json e 03_apk_signature.txt.

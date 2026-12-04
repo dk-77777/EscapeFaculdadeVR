@@ -112,6 +112,14 @@ namespace EscapeFaculdade.EditorTools
             Build(scene, "EscapeFaculdadeVR-Cardboard-prototype.apk", "02_prototype_build_result.json");
         }
 
+        public static void BuildVerticalSlice()
+        {
+            const string scene = "Assets/_EscapeFaculdade/Scenes/Escape_Cardboard_Prototype.unity";
+            ProductionBaselineAudit.RunVerticalSlice();
+            Validate("03_project_validation.json");
+            Build(scene, "EscapeFaculdadeVR-VerticalSlice.apk", "03_build_result.json");
+        }
+
         private static void Build(string scene, string filename, string reportName)
         {
             string output = Path.GetFullPath("Builds/Android/" + filename);
@@ -189,6 +197,11 @@ namespace EscapeFaculdade.EditorTools
 
         public static void ValidatePrototype()
         {
+            Validate("02_project_validation.json");
+        }
+
+        private static void Validate(string reportName)
+        {
             var report = new ValidationReport
             {
                 activeCameras = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Count(c => c.isActiveAndEnabled),
@@ -209,7 +222,7 @@ namespace EscapeFaculdade.EditorTools
             if (report.activeCameras != 1) report.errors.Add("Expected exactly one active camera.");
             if (report.activeAudioListeners != 1) report.errors.Add("Expected exactly one active audio listener.");
             Directory.CreateDirectory("Docs/Production/Evidence");
-            File.WriteAllText("Docs/Production/Evidence/02_project_validation.json", JsonUtility.ToJson(report, true));
+            File.WriteAllText("Docs/Production/Evidence/" + reportName, JsonUtility.ToJson(report, true));
             if (report.errors.Count != 0) throw new InvalidOperationException("Project Validation has errors; inspect report.");
         }
     }

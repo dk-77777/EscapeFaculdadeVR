@@ -45,6 +45,11 @@ namespace EscapeFaculdade.EditorTools
             RunScenes(new[] { "Assets/_EscapeFaculdade/Scenes/Escape_Cardboard_Prototype.unity" }, "02");
         }
 
+        public static void RunVerticalSlice()
+        {
+            RunScenes(new[] { "Assets/_EscapeFaculdade/Scenes/Escape_Cardboard_Prototype.unity" }, "03");
+        }
+
         private static void RunScenes(string[] paths, string prefix)
         {
             var report = new Report

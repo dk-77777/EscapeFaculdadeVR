@@ -19,6 +19,8 @@ public class DoorController : MonoBehaviour
     private Coroutine movementRoutine;
     private bool isOpen;
 
+    public bool IsOpen => isOpen;
+
     private void Awake()
     {
         if (doorPivot == null)

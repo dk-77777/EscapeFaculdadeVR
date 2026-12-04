@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Generic;
+using Google.XR.Cardboard;
+using TMPro;
+using UnityEngine;
+#if UNITY_EDITOR
+using UnityEngine.InputSystem;
+#endif
+
+[RequireComponent(typeof(Camera))]
+public class VRGazeInteractor : MonoBehaviour
+{
+    [SerializeField] private Transform player;
+    [SerializeField] private float maxDistance = 8f;
+    [SerializeField] private LayerMask raycastLayers = Physics.DefaultRaycastLayers;
+    [SerializeField] private LayerMask interactiveLayers = 1 << 8;
+    [SerializeField] private TMP_Text feedbackText;
+
+    private readonly RaycastHit[] hits = new RaycastHit[32];
+    private VRInteractable focused;
+    private bool focusAvailable;
+    private int lastConfirmationFrame = -1;
+    private static readonly HitComparer Comparer = new HitComparer();
+
+    private sealed class HitComparer : IComparer<RaycastHit>
+    {
+        public int Compare(RaycastHit a, RaycastHit b)
+        {
+            return a.distance.CompareTo(b.distance);
+        }
+    }
+
+    public VRInteractable Focused => focused;
+
+    private void Awake()
+    {
+        if (player == null)
+            player = transform.parent;
+    }
+
+    private void Update()
+    {
+        RefreshFocus();
+        bool confirm = false;
+#if UNITY_ANDROID && !UNITY_EDITOR
+        confirm = Api.IsTriggerPressed;
+#elif UNITY_EDITOR
+        confirm = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+#endif
+        if (confirm)
+            TryConfirm();
+    }
+
+    public void RefreshFocus()
+    {
+        VRInteractable next = FindTarget(out bool available);
+        if (next == focused && available == focusAvailable)
+            return;
+        if (focused != null)
+            focused.SetFocused(false, false);
+        focused = next;
+        focusAvailable = available;
+        if (focused != null)
+        {
+            focused.SetFocused(true, available);
+            SetFeedback(available ? focused.Prompt : "Bloqueado ou fora de alcance");
+        }
+    }
+
+    private VRInteractable FindTarget(out bool available)
+    {
+        available = false;
+        int count = Physics.RaycastNonAlloc(transform.position, transform.forward, hits,
+            maxDistance, raycastLayers, QueryTriggerInteraction.Collide);
+        // A full buffer may omit the nearest blocker: fail closed instead of reaching through it.
+        if (count == hits.Length)
+            return null;
+        Array.Sort(hits, 0, count, Comparer);
+        for (int i = 0; i < count; i++)
+        {
+            var target = hits[i].collider.GetComponentInParent<VRInteractable>();
+            if (target != null)
+            {
+                available = (interactiveLayers.value & (1 << hits[i].collider.gameObject.layer)) != 0 &&
+                    target.IsAvailable && hits[i].distance <= target.MaxDistance;
+                return target;
+            }
+            if (!hits[i].collider.isTrigger)
+                return null;
+        }
+        return null;
+    }
+
+    public bool TryConfirm()
+    {
+        if (lastConfirmationFrame == Time.frameCount)
+            return false;
+        lastConfirmationFrame = Time.frameCount;
+        // Recheck physics on confirmation; a cached focus never authorizes an action.
+        RefreshFocus();
+        if (focused == null || !focusAvailable || player == null)
+            return false;
+        bool collectingCard = focused is VRKeycardTarget;
+        bool result = focused.Confirm(player);
+        if (!result)
+            SetFeedback("Acao bloqueada: confira o caminho e o destino.");
+        if (result && collectingCard && GameManager.Instance != null)
+            SetFeedback("Cartoes: " + GameManager.Instance.CollectedCards + "/" + GameManager.Instance.TotalCardsRequired);
+        return result;
+    }
+
+    public void SetFeedback(string message)
+    {
+        if (feedbackText != null)
+            feedbackText.text = message;
+    }
+
+    private void OnDisable()
+    {
+        if (focused != null)
+            focused.SetFocused(false, false);
+        focused = null;
+    }
+}
