@@ -63,6 +63,7 @@ public class CampaignPlayModeTests
         yield return Click(GameObject.Find("Cartao_LAB"));
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
         Assert.AreEqual("Suspense",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
+        Assert.That(ProfessorCaption(),Does.Contain("Você não deveria"));
         Assert.IsFalse((bool)Call(manager,"TryCollectCard","LAB"));
         Assert.IsFalse((bool)Call(Component("Cartao_LAB","KeycardCollectible"),"TryCollect"));
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
@@ -75,6 +76,7 @@ public class CampaignPlayModeTests
         Capture("09_library_reward.png",new Vector3(6.3f,1.6f,14f),new Vector3(7.35f,1.40f,15.7f));
         yield return Click(GameObject.Find("Cartao_BIB"));
         Assert.AreEqual(2,Get(manager,"CollectedCards"));
+        Assert.That(ProfessorCaption(),Is.Empty,"The first-card message must not cover the exit later.");
 
         yield return Travel("biblioteca_entrada","biblioteca_hub","professor_hub","refeitorio_hub","hall");
         yield return Click(GameObject.Find("TerminalSaida"));
@@ -156,6 +158,13 @@ public class CampaignPlayModeTests
         var properties = new MaterialPropertyBlock();
         renderer.GetPropertyBlock(properties);
         return properties.GetColor("_BaseColor");
+    }
+
+    private static string ProfessorCaption()
+    {
+        return GameObject.Find("LegendaProfessor").GetComponentsInChildren<Component>()
+            .Where(x=>x.GetType().FullName=="TMPro.TextMeshPro")
+            .Select(x=>(string)Get(x,"text")).Single();
     }
 
     [UnityTest]

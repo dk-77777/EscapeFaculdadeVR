@@ -1,0 +1,29 @@
+{
+    "scene": "Assets/_EscapeFaculdade/Scenes/Game.unity",
+    "unity": "6000.6.7f1",
+    "nodes": 16,
+    "refreshesPerSample": 400,
+    "allocatedBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    "elapsedMilliseconds": [
+        5.172,
+        5.1859,
+        5.1786,
+        5.1765,
+        5.2582,
+        7.484,
+        5.3146
+    ],
+    "audioSources": 22,
+    "audioClips": 20,
+    "editorAudioClipBytes": 14200,
+    "enabledRenderers": 3544,
+    "lightmaps": 3
+}

@@ -1,0 +1,17 @@
+{
+  "file": "EscapeFaculdadeVR-QA.apk",
+  "bytes": 113668099,
+  "sha256": "74698d7816cb0680bc080453a92fa22e45eaa5cf74ebaf523bab129d9a088e4e",
+  "nativeEntries": [
+    "lib/arm64-v8a/libGfxPluginCardboard.so",
+    "lib/arm64-v8a/libUnityARFoundationAndroidXR.so",
+    "lib/armeabi-v7a/libGfxPluginCardboard.so",
+    "lib/arm64-v8a/libil2cpp.so",
+    "lib/arm64-v8a/libunity.so",
+    "lib/armeabi-v7a/libil2cpp.so",
+    "lib/armeabi-v7a/libunity.so"
+  ],
+  "matchedRestrictedEntries": [],
+  "zipEntryCount": 1193,
+  "devices": []
+}

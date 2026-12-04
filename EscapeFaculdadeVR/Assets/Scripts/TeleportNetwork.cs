@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -15,6 +16,8 @@ public class TeleportNetwork : MonoBehaviour
     [SerializeField] private Edge[] edges = Array.Empty<Edge>();
     [SerializeField] private VRTeleportPoint[] points = Array.Empty<VRTeleportPoint>();
     public UnityEvent<string> onNodeChanged = new UnityEvent<string>();
+    private readonly List<Renderer> markerRenderers = new List<Renderer>();
+    private readonly List<Collider> markerColliders = new List<Collider>();
 
     public string CurrentNode => currentNode;
     public VRTeleportPoint[] Points => points;
@@ -51,10 +54,14 @@ public class TeleportNetwork : MonoBehaviour
                 continue;
             bool visible = point.IsAvailable;
             // Keep receiver roots alive for the stock reticle's required OnPointerExit.
-            foreach (var targetRenderer in point.GetComponentsInChildren<Renderer>(true))
+            point.GetComponentsInChildren(true, markerRenderers);
+            foreach (var targetRenderer in markerRenderers)
                 targetRenderer.enabled = visible;
-            foreach (var targetCollider in point.GetComponentsInChildren<Collider>(true))
+            point.GetComponentsInChildren(true, markerColliders);
+            foreach (var targetCollider in markerColliders)
                 targetCollider.enabled = visible;
         }
+        markerRenderers.Clear();
+        markerColliders.Clear();
     }
 }

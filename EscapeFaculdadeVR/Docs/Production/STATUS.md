@@ -19,7 +19,8 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | 11 — Interface e narrativa | VALIDADO EDITOR | Menu inicial, controles, opções, pausa e reinício por retículo. Nove testes aprovados e revisão direcionada de pausa aprovada. |
 | 12 — Áudio e efeitos | VALIDADO EDITOR | 20 clipes originais, troca de ambiente, trilha por estado, volume persistente e leitores auditados em dez testes Play Mode. Áudio físico pendente. |
 | 13 — Professor provisório | VALIDADO EDITOR | Patrulha, alerta, perseguição, salas seguras e retorno, com 12 testes Play Mode aprovados. Balanceamento físico pendente. |
-| 14–15 | PENDENTE | Próxima: otimização e QA. |
+| 14 — Otimização e QA | VALIDADO EDITOR e APK de QA gerado | 12 testes aprovados após correção de legenda, benchmark local, dupla ABI e assinatura verificada. QA físico NÃO VALIDADO. |
+| 15 — Entrega | PENDENTE | Próxima: APK beta da campanha com a correção de legenda e documentação de entrega. |
 | 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
 
 ## Continuidade

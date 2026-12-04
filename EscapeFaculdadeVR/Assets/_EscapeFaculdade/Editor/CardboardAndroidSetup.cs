@@ -120,6 +120,17 @@ namespace EscapeFaculdade.EditorTools
             Build(scene, "EscapeFaculdadeVR-VerticalSlice.apk", "03_build_result.json");
         }
 
+        public static void BuildCampaignQA()
+        {
+            const string scene = CampusIntegrationSetup.ScenePath;
+            var enabledScenes = EditorBuildSettings.scenes.Where(x => x.enabled).Select(x => x.path);
+            if (!enabledScenes.SequenceEqual(new[] { scene }))
+                throw new InvalidOperationException("The Android campaign must contain Game.unity as its only enabled scene.");
+            EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
+            Validate("14_project_validation.json");
+            Build(scene, "EscapeFaculdadeVR-QA.apk", "14_build_result.json");
+        }
+
         private static void Build(string scene, string filename, string reportName)
         {
             string output = Path.GetFullPath("Builds/Android/" + filename);

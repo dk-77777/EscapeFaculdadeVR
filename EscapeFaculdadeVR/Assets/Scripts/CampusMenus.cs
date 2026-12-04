@@ -89,6 +89,8 @@ public class CampusMenus : MonoBehaviour
         RefreshObjective();
         if (manager.CollectedCards==1)
             ShowCaption("Você não deveria estar aqui.\nEu sei onde vocês estão.",7f);
+        else
+            HideCaption();
     }
 
     public void OnInitialDoorOpened()
@@ -103,6 +105,7 @@ public class CampusMenus : MonoBehaviour
         for (int i=0;i<pages.Length;i++) SetVisible(pages[i],false);
         SetVisible(pauseControl.gameObject,false);
         SetVisible(guidance.gameObject,false);
+        HideCaption();
         manager.SetGameplaySuspended(false);
         network.RefreshMarkers();
     }
@@ -110,10 +113,7 @@ public class CampusMenus : MonoBehaviour
     private void Update()
     {
         if (showCaptionUntil>0f && Time.unscaledTime>=showCaptionUntil)
-        {
-            showCaptionUntil=0f;
-            caption.text="";
-        }
+            HideCaption();
     }
 
     private void Show(Page page,bool reposition)
@@ -195,6 +195,12 @@ public class CampusMenus : MonoBehaviour
     {
         caption.text=text;
         showCaptionUntil=Time.unscaledTime+seconds;
+    }
+
+    private void HideCaption()
+    {
+        showCaptionUntil=0f;
+        caption.text="";
     }
 
     private void MoveWorldControls()

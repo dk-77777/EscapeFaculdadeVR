@@ -85,3 +85,24 @@ Bake concluído com três lightmaps, 48 probes de luz e dois probes de reflexão
 ## Interface — etapa 11
 
 Nove testes passaram. A suíte de menu percorreu ajuda, opções, créditos, introdução, pausa, retomada e reinício. Os testes anteriores iniciaram a campanha pelo próprio menu. A revisão direcionada passou após ajuste de espaço nas laterais da pausa. As capturas e os XMLs ficam em Evidence/11_*. O teste não mede legibilidade estereoscópica em aparelho.
+
+## Áudio e feedback — etapa 12
+
+Dez testes passaram no Editor. A suíte verificou troca de ambiente, pausa, retomada e desligamento dos loops no encerramento. Nas tentativas de saída, confirmou mudança de cor, texto e contagem 2/3 e 3/3 no leitor. As capturas foram conferidas. A escuta em fones e alto-falante de smartphone segue pendente. [Play Mode](Evidence/12_playmode_results.xml)
+
+## Professor provisório — etapa 13
+
+Doze testes passaram no Editor. A suíte verificou alerta, tolerância após teleporte, pausa, retorno a partir de sala segura, captura, finalização e reinício. Porta fechada e obstáculo dinâmico bloquearam a linha de visão. Os cinco trechos da patrulha passaram na varredura de cápsula. [Play Mode](Evidence/13_playmode_results.xml) · [Auditoria](Evidence/13_editor_audit.json)
+
+## QA da campanha em Android — etapa 14
+
+| Caso | Resultado | Ambiente e evidência |
+|---|---|---|
+| Progressão, retículo, todas as rotas, menus, áudio, perseguição e finais | 12 testes APROVADOS, repetidos após correção de legenda | Editor Direct3D11; [Play Mode](Evidence/14_playmode_results.xml) |
+| Legenda em percurso rápido e placa de saída | APROVADO após correção; legenda inicial encerra no segundo cartão | Editor Direct3D11; [captura](Evidence/14_exit_open.png) |
+| Cena inicial, configuração XR, câmera e áudio | APROVADO, zero erros de validação | Unity 6000.6.7f1, target Android; [Project Validation](Evidence/14_project_validation.json) |
+| CPU da atualização de navegação | 5,59 → 5,19 ms por 400 alternâncias, mediana | Editor Direct3D11; [antes](Evidence/14_navigation_before.json) e [depois](Evidence/14_navigation_after.json) |
+| APK, SDK, arquiteturas, assinatura e entradas privadas conhecidas | APROVADO, zero erros de build, assinatura debug v2 verificada | [Resultado](Evidence/14_build_result.json), [manifesto SHA-256](Evidence/14_apk_manifest.json) e [assinatura](Evidence/14_apk_signature.txt) |
+| Instalação, estéreo, orientação, acionamento e modo offline | NÃO VALIDADO | ADB sem aparelho |
+| CPU/GPU, FPS, térmica, memória e mistura de áudio no smartphone | NÃO VALIDADO | ADB sem aparelho |
+| Legibilidade no visor, conforto, duração e primeira partida de um novo usuário | NÃO VALIDADO | Sem sessão física de usuário |
