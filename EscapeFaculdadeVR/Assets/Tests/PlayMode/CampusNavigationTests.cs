@@ -32,6 +32,7 @@ public class CampusNavigationTests
         gaze = Find("VRGazeInteractor");
         network = Find("TeleportNetwork");
         player = (Transform)gaze.GetType().GetField("player", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(gaze);
+        yield return MenuTestAccess.DismissIntro(gaze);
     }
 
 

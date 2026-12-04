@@ -16,7 +16,8 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | 08 — Mapa completo | VALIDADO EDITOR | Game.unity com sete áreas, pátio e navegação aprovada em cinco testes. Colisores, destinos e capturas conferidos. Progressão dos cartões ainda provisória. |
 | 09 — Gameplay da campanha | VALIDADO EDITOR | Quatro enigmas, três cartões distintos, terminal, vitória e reinício, com sete testes aprovados. Derrota testada sem IA. |
 | 10 — Iluminação | VALIDADO EDITOR | Três lightmaps, estados normal/suspense/alerta, controle de conforto, comparação visual e oito testes aprovados. |
-| 11–15 | PENDENTE | Próxima: interface, narrativa e acessibilidade, etapa 11. |
+| 11 — Interface e narrativa | VALIDADO EDITOR | Menu inicial, controles, opções, pausa e reinício por retículo. Nove testes aprovados e revisão direcionada de pausa aprovada. |
+| 12–15 | PENDENTE | Próxima: áudio e efeitos, etapa 12. |
 | 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
 
 ## Continuidade

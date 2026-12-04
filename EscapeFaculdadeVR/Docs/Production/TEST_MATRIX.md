@@ -81,3 +81,7 @@ Sete testes Play Mode passaram. Dois novos casos confirmam campanha completa por
 ## Iluminação — etapa 10
 
 Bake concluído com três lightmaps, 48 probes de luz e dois probes de reflexão. Revisão de sete áreas em luz normal e suspense, mais alerta no hall. O teste novo acionou conforto por raycast, confirmou carregamento de lightmaps e verificou alerta estável sem girar a câmera. A campanha verificou suspense após o cartão inicial. Oito testes passaram com saída 0. Evidence/10_playmode_results.xml e 10_cost_*.json. Tempo comparativo é de render e leitura no Editor, sem FPS de smartphone.
+
+## Interface — etapa 11
+
+Nove testes passaram. A suíte de menu percorreu ajuda, opções, créditos, introdução, pausa, retomada e reinício. Os testes anteriores iniciaram a campanha pelo próprio menu. A revisão direcionada passou após ajuste de espaço nas laterais da pausa. As capturas e os XMLs ficam em Evidence/11_*. O teste não mede legibilidade estereoscópica em aparelho.

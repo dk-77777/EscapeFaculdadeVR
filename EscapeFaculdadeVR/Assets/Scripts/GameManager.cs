@@ -26,10 +26,16 @@ public class GameManager : MonoBehaviour
         : collectedCards >= totalCardsRequired;
     public bool IsFinished { get; private set; }
     public bool HasWon { get; private set; }
+    public bool IsGameplaySuspended { get; private set; }
     private bool UsesCardIds => requiredCardIds.Length > 0;
     private readonly HashSet<string> cardIds = new HashSet<string>(StringComparer.Ordinal);
 
     public bool HasCard(string cardId) => cardIds.Contains(cardId);
+
+    public void SetGameplaySuspended(bool value)
+    {
+        IsGameplaySuspended = value;
+    }
 
     private void Awake()
     {
@@ -73,7 +79,7 @@ public class GameManager : MonoBehaviour
     {
         if (UsesCardIds)
         {
-            if (IsFinished) return;
+            if (IsFinished || IsGameplaySuspended) return;
             IsFinished = true;
         }
         onGameOver?.Invoke();

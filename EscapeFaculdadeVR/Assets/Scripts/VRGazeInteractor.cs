@@ -31,6 +31,8 @@ public class VRGazeInteractor : MonoBehaviour
     }
 
     public VRInteractable Focused => focused;
+    public bool FocusAvailable => focusAvailable;
+    public float LastSuccessfulConfirmation { get; private set; } = float.NegativeInfinity;
 
     private void Awake()
     {
@@ -102,6 +104,8 @@ public class VRGazeInteractor : MonoBehaviour
             return false;
         bool collectingCard = focused is VRKeycardTarget;
         bool result = focused.Confirm(player);
+        if (result)
+            LastSuccessfulConfirmation=Time.unscaledTime;
         if (!result)
             SetFeedback("Acao bloqueada: confira o caminho e o destino.");
         if (result && collectingCard && GameManager.Instance != null)

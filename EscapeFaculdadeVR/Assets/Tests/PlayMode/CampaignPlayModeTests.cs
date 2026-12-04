@@ -25,6 +25,7 @@ public class CampaignPlayModeTests
         gaze=FindComponent("VRGazeInteractor");
         manager=FindComponent("GameManager");
         network=FindComponent("TeleportNetwork");
+        yield return MenuTestAccess.DismissIntro(gaze);
     }
 
     [UnityTest]
