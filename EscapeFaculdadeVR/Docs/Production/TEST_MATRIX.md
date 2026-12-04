@@ -61,3 +61,7 @@ Auditoria: 161 objetos, uma câmera, 99 colliders, zero scripts/referências/mat
 Cinco testes Play Mode aprovados, zero falhas, saída 0 após os ajustes finais (Evidence/05_playmode_results.xml; log privado unity-architecture-tests.log). CampusNavigationTests carrega Game_ArtPilot e visita todos os 16 nós com retorno; quatro regressões da vertical slice continuam aprovadas. Capturas usam prefixo próprio, sem sobrescrever evidências da etapa 04.
 
 Calibração FBX assimétrica de eixos/escala aprovada, 16 prefabs com UV0/UV1 e contagem de triângulos conferidas, 13.100 triângulos no kit de produção. Auditoria final do piloto: 2.755 objetos, uma câmera, 157 colliders, zero scripts/referências/materiais inválidos detectados. Render neutro, capturas reais e comparação privada inspecionados. Cinco cenas anteriores sem diferenças. Sem novo APK ou teste físico nesta etapa.
+
+## Mobiliário — etapa 06
+
+25 modelos e 26 prefabs auditados com UV0/UV1, dimensões, triângulos e colisores. Piloto com 3.253 objetos, uma câmera, 198 colliders e zero scripts, referências ou materiais inválidos detectados. Comparação visual privada conferida. Cinco testes Play Mode passaram com saída 0, incluindo o percurso dos 16 nós com o mobiliário instalado. Evidence/06_playmode_results.xml, 06_editor_audit.json e 06_unity_inventory.json.

@@ -11,7 +11,8 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | 03 — Retículo/teleporte/porta/cartão | VALIDADO EDITOR e APK gerado | Quatro testes Play Mode aprovados, capturas inspecionadas, APK ARMv7+ARM64 com zero erros e assinatura verificada. Dispositivo não testado. |
 | 04 — Referências e graybox | VALIDADO EDITOR | Catálogo privado, planta conceitual, sete áreas e 16 nós; cinco testes Play Mode aprovados; auditoria sem referências/scripts/materiais inválidos. Sem teste de dispositivo. |
 | 05 — Arquitetura modular | VALIDADO EDITOR | 16 prefabs + calibração, fonte Blender, FBX com escala/eixos/UV/triângulos conferidos; piloto real e comparação privada; cinco testes aprovados. Materiais provisórios. |
-| 06–15 | PENDENTE | Próxima: mobiliário e props, etapa 06. |
+| 06 — Mobiliário e props | VALIDADO EDITOR | 25 modelos, 26 prefabs e piloto mobiliado. Kit de refeitório revisado em montagem temporária. Cinco testes aprovados. |
+| 07–15 | PENDENTE | Próxima: texturas e materiais PBR, etapa 07. |
 | 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
 
 ## Continuidade
