@@ -1,0 +1,24 @@
+{
+  "file": "EscapeFaculdadeVR-1.0.0-beta.1.zip",
+  "bytes": 87042649,
+  "sha256": "d500d2ce1a5469cd0505769a1a89171031e92718b8513746929d8f65324e0008",
+  "apkSha256": "e61c8ea7da8da7c09e507a306f7724316eb669dd9820efae0e7c7306e2628589",
+  "entries": [
+    "EscapeFaculdadeVR-1.0.0-beta.1.apk",
+    "LEIA_PRIMEIRO.txt",
+    "SHA256.txt",
+    "Capturas/biblioteca.png",
+    "Capturas/exit_open.png",
+    "Capturas/laboratorio.png",
+    "Capturas/refeitorio.png",
+    "Documentacao/15_apk_manifest.json",
+    "Documentacao/15_apk_signature.txt",
+    "Documentacao/15_build_result.json",
+    "Documentacao/15_project_validation.json",
+    "Documentacao/Cardboard_LICENSE.md",
+    "Documentacao/CHANGELOG.md",
+    "Documentacao/CREDITOS.txt",
+    "Documentacao/LiberationSans - OFL.txt",
+    "Documentacao/ROTEIRO_DEMONSTRACAO.md"
+  ]
+}

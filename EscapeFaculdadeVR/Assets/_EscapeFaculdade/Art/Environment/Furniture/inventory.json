@@ -1,0 +1,301 @@
+{
+  "blender": "5.2.2 LTS",
+  "author": "Original project geometry, generated locally",
+  "units": "metres, Unity Y up",
+  "modules": [
+    {
+      "name": "LabBench",
+      "triangles": 1084,
+      "meshCount": 2,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.742,
+            0
+          ],
+          "size": [
+            3,
+            0.047,
+            0.75
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CanteenTable",
+      "triangles": 976,
+      "meshCount": 3,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.742,
+            0
+          ],
+          "size": [
+            2,
+            0.047,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StudyTable",
+      "triangles": 976,
+      "meshCount": 2,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.742,
+            0
+          ],
+          "size": [
+            2.4,
+            0.047,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OfficeDesk",
+      "triangles": 1084,
+      "meshCount": 2,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.742,
+            0
+          ],
+          "size": [
+            2.3,
+            0.047,
+            0.78
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BlueLabChair",
+      "triangles": 320,
+      "meshCount": 3,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.43,
+            0
+          ],
+          "size": [
+            0.42,
+            0.08,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SwivelChair",
+      "triangles": 532,
+      "meshCount": 2,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.43,
+            0
+          ],
+          "size": [
+            0.42,
+            0.08,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MetalCanteenChair",
+      "triangles": 472,
+      "meshCount": 1,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.43,
+            0
+          ],
+          "size": [
+            0.42,
+            0.08,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LabMonitor",
+      "triangles": 508,
+      "meshCount": 4,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.29,
+            0
+          ],
+          "size": [
+            0.54,
+            0.34,
+            0.07
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Keyboard",
+      "triangles": 1008,
+      "meshCount": 1,
+      "colliders": []
+    },
+    {
+      "name": "Mouse",
+      "triangles": 212,
+      "meshCount": 2,
+      "colliders": []
+    },
+    {
+      "name": "ComputerTower",
+      "triangles": 1080,
+      "meshCount": 3,
+      "colliders": []
+    },
+    {
+      "name": "CableLoop",
+      "triangles": 240,
+      "meshCount": 1,
+      "colliders": []
+    },
+    {
+      "name": "WallAC",
+      "triangles": 648,
+      "meshCount": 4,
+      "colliders": []
+    },
+    {
+      "name": "Whiteboard",
+      "triangles": 380,
+      "meshCount": 4,
+      "colliders": []
+    },
+    {
+      "name": "Projector",
+      "triangles": 1076,
+      "meshCount": 3,
+      "colliders": []
+    },
+    {
+      "name": "WallFan",
+      "triangles": 2066,
+      "meshCount": 2,
+      "colliders": []
+    },
+    {
+      "name": "PlantPot",
+      "triangles": 340,
+      "meshCount": 2,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.19,
+            0
+          ],
+          "size": [
+            0.33,
+            0.38,
+            0.33
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BookShelf",
+      "triangles": 972,
+      "meshCount": 1,
+      "colliders": [
+        {
+          "center": [
+            0,
+            1.04,
+            0
+          ],
+          "size": [
+            1.28,
+            2.08,
+            0.32
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BookRed",
+      "triangles": 432,
+      "meshCount": 2,
+      "colliders": []
+    },
+    {
+      "name": "BookBlue",
+      "triangles": 432,
+      "meshCount": 2,
+      "colliders": []
+    },
+    {
+      "name": "BookGreen",
+      "triangles": 432,
+      "meshCount": 2,
+      "colliders": []
+    },
+    {
+      "name": "OfficeCabinet",
+      "triangles": 756,
+      "meshCount": 2,
+      "colliders": [
+        {
+          "center": [
+            0,
+            0.454,
+            0
+          ],
+          "size": [
+            0.61,
+            0.908,
+            0.54
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StickyNote",
+      "triangles": 108,
+      "meshCount": 1,
+      "colliders": []
+    },
+    {
+      "name": "AccessCard",
+      "triangles": 88,
+      "meshCount": 2,
+      "colliders": []
+    },
+    {
+      "name": "SignBlank",
+      "triangles": 108,
+      "meshCount": 1,
+      "colliders": []
+    }
+  ],
+  "totalTriangles": 16330
+}

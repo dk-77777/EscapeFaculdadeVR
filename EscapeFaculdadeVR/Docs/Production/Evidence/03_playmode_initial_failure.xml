@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 11:32:35Z" end-time="2026-12-04 11:32:36Z" duration="0,6148545">
+  <test-suite type="TestSuite" id="1010" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-04 11:32:35Z" end-time="2026-12-04 11:32:36Z" duration="0.614855" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1006" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-04 11:32:35Z" end-time="2026-12-04 11:32:36Z" duration="0.599697" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="15072" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="VerticalSliceTests" fullname="VerticalSliceTests" classname="VerticalSliceTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-04 11:32:35Z" end-time="2026-12-04 11:32:36Z" duration="0.597501" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1002" name="FocusEmptyClickAndClosedDoorDoNotAct" fullname="VerticalSliceTests.FocusEmptyClickAndClosedDoorDoNotAct" methodname="FocusEmptyClickAndClosedDoorDoNotAct" classname="VerticalSliceTests" runstate="Runnable" seed="361094124" result="Failed" start-time="2026-12-04 11:32:35Z" end-time="2026-12-04 11:32:36Z" duration="0.273129" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Error] SendMessage OnPointerEnter has no receiver!'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[UnityEngine.GameObject:SendMessage (string)
+CardboardReticlePointer:Update () (at ./Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/CardboardReticlePointer.cs:165)
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[SendMessage OnPointerEnter has no receiver!
+]]></output>
+        </test-case>
+        <test-case id="1005" name="FullRouteClearanceCollectionAndRestart" fullname="VerticalSliceTests.FullRouteClearanceCollectionAndRestart" methodname="FullRouteClearanceCollectionAndRestart" classname="VerticalSliceTests" runstate="Runnable" seed="1214632929" result="Failed" start-time="2026-12-04 11:32:36Z" end-time="2026-12-04 11:32:36Z" duration="0.104856" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : Unhandled log message: '[Error] SendMessage OnPointerExit has no receiver!'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[UnityEngine.GameObject:SendMessage (string)
+CardboardReticlePointer:Update () (at ./Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/CardboardReticlePointer.cs:158)
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[SendMessage OnPointerExit has no receiver!
+]]></output>
+        </test-case>
+        <test-case id="1003" name="KeypadWrongClearCorrectAndRepeat" fullname="VerticalSliceTests.KeypadWrongClearCorrectAndRepeat" methodname="KeypadWrongClearCorrectAndRepeat" classname="VerticalSliceTests" runstate="Runnable" seed="469093762" result="Failed" start-time="2026-12-04 11:32:36Z" end-time="2026-12-04 11:32:36Z" duration="0.100073" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Error] SendMessage OnPointerEnter has no receiver!'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[UnityEngine.GameObject:SendMessage (string)
+CardboardReticlePointer:Update () (at ./Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/CardboardReticlePointer.cs:165)
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[SendMessage OnPointerEnter has no receiver!
+]]></output>
+        </test-case>
+        <test-case id="1004" name="RangeLayerSolidBlockerAndTriggerVolume" fullname="VerticalSliceTests.RangeLayerSolidBlockerAndTriggerVolume" methodname="RangeLayerSolidBlockerAndTriggerVolume" classname="VerticalSliceTests" runstate="Runnable" seed="764888389" result="Failed" start-time="2026-12-04 11:32:36Z" end-time="2026-12-04 11:32:36Z" duration="0.100509" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Error] SendMessage OnPointerEnter has no receiver!'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[UnityEngine.GameObject:SendMessage (string)
+CardboardReticlePointer:Update () (at ./Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/CardboardReticlePointer.cs:165)
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[SendMessage OnPointerEnter has no receiver!
+Saving results to: C:/Users/ohtas/AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

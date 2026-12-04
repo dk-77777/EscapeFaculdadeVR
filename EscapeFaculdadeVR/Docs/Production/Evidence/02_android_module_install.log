@@ -1,0 +1,399 @@
+
+Adding module android as dependency of android-sdk-ndk-tools.
+Adding module android-ndk-r27c as dependency of android-sdk-ndk-tools.
+Adding module cmake-3.22.1 as dependency of android-sdk-ndk-tools.
+Adding module android-sdk-build-tools-36.0.0 as dependency of android-sdk-ndk-tools.
+Adding module android-sdk-platform-tools-37.0.1 as dependency of android-sdk-ndk-tools.
+Adding module android-sdk-platforms-34 as dependency of android-sdk-ndk-tools.
+Adding module android-sdk-platforms-36 as dependency of android-sdk-ndk-tools.
+Adding module android-sdk-platforms-37.0 as dependency of android-sdk-ndk-tools.
+Adding module android-sdk-command-line-tools-16.0 as dependency of android-sdk-ndk-tools.
+Adding module android as dependency of android-open-jdk-17.0.18+8.
+Omitting module android because it's already installed 
+[install-state] file-claims-store: swept claims of dead pid=24232
+Progress:
+[Android NDK] in progress...
+[Android SDK Build Tools] in progress...
+[Android SDK Platform Tools] queued for download.
+[Android SDK Platforms 34] queued for download.
+[Android SDK Platforms 36] queued for download.
+[Android SDK Platforms 37] queued for download.
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] finished downloading.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] in progress...
+[Android SDK Platform Tools] queued for download.
+[Android SDK Platforms 34] queued for download.
+[Android SDK Platforms 36] queued for download.
+[Android SDK Platforms 37] queued for download.
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] finished downloading.
+[Android SDK Platform Tools] finished downloading.
+[Android SDK Platforms 34] in progress...
+[Android SDK Platforms 36] queued for download.
+[Android SDK Platforms 37] queued for download.
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] in progress...
+[Android SDK Platforms 36] queued for download.
+[Android SDK Platforms 37] queued for download.
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] finished downloading.
+[Android SDK Platforms 36] in progress...
+[Android SDK Platforms 37] queued for download.
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] in progress...
+[Android SDK Platforms 37] queued for download.
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] finished downloading.
+[Android SDK Platforms 37] in progress...
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] in progress...
+[Android SDK Command Line Tools] queued for download.
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] finished downloading.
+[Android SDK Command Line Tools] in progress...
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] in progress...
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] in progress...
+[Android SDK & NDK Tools] queued for download.
+[OpenJDK] queued for download.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] finished downloading.
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] finished downloading.
+[Android SDK & NDK Tools] finished downloading.
+[OpenJDK] in progress...
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] validating installation...
+[OpenJDK] in progress...
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] validating installation...
+[OpenJDK] finished downloading.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] queued for install.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installing...
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] queued for install.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installing...
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] queued for install.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] queued for install.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installing...
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] queued for install.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] validating installation...
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installing...
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] queued for install.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installing...
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] queued for install.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] validating installation...
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installing...
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installed successfully.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] queued for install.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installed successfully.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] validating installation...
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installed successfully.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] installing...
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installed successfully.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] installed successfully.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] queued for install.
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installed successfully.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] installed successfully.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] validating installation...
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installed successfully.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] installed successfully.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] installing...
+[CMake] installed successfully.
+[11A[0JProgress:
+[Android NDK] installed successfully.
+[Android SDK Build Tools] installed successfully.
+[Android SDK Platform Tools] installed successfully.
+[Android SDK Platforms 34] installed successfully.
+[Android SDK Platforms 36] installed successfully.
+[Android SDK Platforms 37] installed successfully.
+[Android SDK Command Line Tools] installed successfully.
+[Android SDK & NDK Tools] installed successfully.
+[OpenJDK] installed successfully.
+[CMake] installed successfully.
+All Tasks Completed Successfully.

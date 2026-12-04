@@ -1,0 +1,35 @@
+{
+    "unityVersion": "6000.6.7f1",
+    "activeBuildTarget": "Android",
+    "graphicsDevice": "Direct3D11",
+    "scenes": [
+        {
+            "path": "Assets/_EscapeFaculdade/Scenes/Game_Graybox.unity",
+            "objects": 161,
+            "cameras": 1,
+            "colliders": 99,
+            "missingScripts": 0,
+            "scripts": [
+                "CardboardReticlePointer",
+                "DoorController",
+                "GameManager",
+                "KeypadButton",
+                "KeypadController",
+                "TMPro.TextMeshPro",
+                "TeleportNetwork",
+                "UnityEngine.InputSystem.XR.TrackedPoseDriver",
+                "VRGazeInteractor",
+                "VRKeypadTarget",
+                "VRTeleportPoint"
+            ],
+            "missingReferences": [],
+            "invalidMaterials": [],
+            "eventMethods": [
+                "Door_01/onOpened.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName -> RefreshMarkers",
+                "Keypad_01/onCorrectCode.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName -> Open",
+                "Keypad_01/onCorrectCode.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName -> SetFeedback",
+                "Keypad_01/onWrongCode.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName -> SetFeedback"
+            ]
+        }
+    ]
+}

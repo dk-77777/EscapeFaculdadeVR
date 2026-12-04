@@ -1,11 +1,13 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class SlidingObjectController : MonoBehaviour
 {
     [SerializeField] private Transform movingPart;
     [SerializeField] private Vector3 localOpenOffset = new Vector3(0f, 0f, 0.35f);
     [SerializeField] private float duration = 0.5f;
+    public UnityEvent onMovementStarted;
 
     private Vector3 closedPosition;
     private Vector3 openPosition;
@@ -41,6 +43,8 @@ public class SlidingObjectController : MonoBehaviour
     private IEnumerator MoveRoutine(Vector3 target)
     {
         Vector3 start = movingPart.localPosition;
+        if ((start - target).sqrMagnitude > .000001f)
+            onMovementStarted?.Invoke();
         float elapsed = 0f;
 
         while (elapsed < duration)

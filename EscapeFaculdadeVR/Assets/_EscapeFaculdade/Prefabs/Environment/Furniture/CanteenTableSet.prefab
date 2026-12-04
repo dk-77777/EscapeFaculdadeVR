@@ -1,0 +1,436 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6783589710170260731
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7841139999569382974}
+  m_Layer: 0
+  m_Name: CanteenTableSet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7841139999569382974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6783589710170260731}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3202153290363609951}
+  - {fileID: 7584035501134394374}
+  - {fileID: 7111479587357879121}
+  - {fileID: 4884466488754933032}
+  - {fileID: 4590630878609596286}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1192871811624222349
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7841139999569382974}
+    m_Modifications:
+    - target: {fileID: 627270242229487028, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1890074748993193351, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3412021540056799163, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_Name
+      value: MetalCanteenChair
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+--- !u!4 &7111479587357879121 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+  m_PrefabInstance: {fileID: 1192871811624222349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1672972978324310072
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7841139999569382974}
+    m_Modifications:
+    - target: {fileID: 627270242229487028, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1890074748993193351, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3412021540056799163, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_Name
+      value: MetalCanteenChair
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+--- !u!4 &7584035501134394374 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+  m_PrefabInstance: {fileID: 1672972978324310072}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1946412164919681498
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7841139999569382974}
+    m_Modifications:
+    - target: {fileID: 85178213160256908, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3006967723360497465, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5231532439533407279, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6754709627634691333, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_Name
+      value: CanteenTable
+      objectReference: {fileID: 0}
+    - target: {fileID: 6754709627634691333, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526882910314913299, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 9020097422480518472, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+--- !u!4 &3202153290363609951 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3995641741585793669, guid: 8ad582a04e340cf4088d18af66d449d7, type: 3}
+  m_PrefabInstance: {fileID: 1946412164919681498}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3600064893846411508
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7841139999569382974}
+    m_Modifications:
+    - target: {fileID: 627270242229487028, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1890074748993193351, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3412021540056799163, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_Name
+      value: MetalCanteenChair
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+--- !u!4 &4884466488754933032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+  m_PrefabInstance: {fileID: 3600064893846411508}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5587227573469743778
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7841139999569382974}
+    m_Modifications:
+    - target: {fileID: 627270242229487028, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1890074748993193351, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3412021540056799163, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_Name
+      value: MetalCanteenChair
+      objectReference: {fileID: 0}
+    - target: {fileID: 6524887523014951580, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+--- !u!4 &4590630878609596286 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8231704452673328604, guid: 2ab6c532817403a4c9f44587951ea762, type: 3}
+  m_PrefabInstance: {fileID: 5587227573469743778}
+  m_PrefabAsset: {fileID: 0}

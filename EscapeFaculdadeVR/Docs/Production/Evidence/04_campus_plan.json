@@ -1,0 +1,297 @@
+{
+    "disclaimer": "Planta ficticia de gameplay. Dimensoes estimadas em metros, nao levantamento real.",
+    "rooms": [
+        {
+            "id": "sala_inicial",
+            "label": "SALA INICIAL",
+            "center": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "width": 8.0,
+            "depth": 6.0,
+            "reference": "Laboratorio do video 21.21.48, adaptado"
+        },
+        {
+            "id": "corredor",
+            "label": "CORREDOR",
+            "center": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 14.600000381469727
+            },
+            "width": 3.0,
+            "depth": 22.799999237060547,
+            "reference": "Linguagem do video 21.21.50; conexoes inventadas"
+        },
+        {
+            "id": "laboratorio",
+            "label": "LABORATORIO",
+            "center": {
+                "x": -6.300000190734863,
+                "y": 0.0,
+                "z": 9.0
+            },
+            "width": 9.600000381469727,
+            "depth": 7.199999809265137,
+            "reference": "Segundo ambiente adaptado do mesmo laboratorio filmado"
+        },
+        {
+            "id": "biblioteca",
+            "label": "BIBLIOTECA",
+            "center": {
+                "x": 6.300000190734863,
+                "y": 0.0,
+                "z": 14.0
+            },
+            "width": 9.600000381469727,
+            "depth": 6.400000095367432,
+            "reference": "Ambiente ficticio, sem video"
+        },
+        {
+            "id": "professor",
+            "label": "SALA DO PROFESSOR",
+            "center": {
+                "x": -5.099999904632568,
+                "y": 0.0,
+                "z": 20.5
+            },
+            "width": 7.199999809265137,
+            "depth": 6.0,
+            "reference": "Ambiente ficticio, sem video"
+        },
+        {
+            "id": "refeitorio",
+            "label": "REFEITORIO",
+            "center": {
+                "x": 7.5,
+                "y": 0.0,
+                "z": 22.0
+            },
+            "width": 12.0,
+            "depth": 6.0,
+            "reference": "Linguagem do video 21.21.55; conexao inventada e opcional"
+        },
+        {
+            "id": "hall",
+            "label": "SAIDA",
+            "center": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 28.0
+            },
+            "width": 6.0,
+            "depth": 4.0,
+            "reference": "Hall/saida ficticios"
+        }
+    ],
+    "nodes": [
+        {
+            "id": "start",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": -1.5
+            },
+            "gate": ""
+        },
+        {
+            "id": "painel",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 1.100000023841858
+            },
+            "gate": ""
+        },
+        {
+            "id": "entrada",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 5.5
+            },
+            "gate": "Door_01 / 4362"
+        },
+        {
+            "id": "lab_hub",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 9.0
+            },
+            "gate": ""
+        },
+        {
+            "id": "lab_entrada",
+            "eye": {
+                "x": -3.0,
+                "y": 1.600000023841858,
+                "z": 9.0
+            },
+            "gate": ""
+        },
+        {
+            "id": "lab_puzzle",
+            "eye": {
+                "x": -6.5,
+                "y": 1.600000023841858,
+                "z": 9.0
+            },
+            "gate": ""
+        },
+        {
+            "id": "biblioteca_hub",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 14.0
+            },
+            "gate": ""
+        },
+        {
+            "id": "biblioteca_entrada",
+            "eye": {
+                "x": 3.0,
+                "y": 1.600000023841858,
+                "z": 14.0
+            },
+            "gate": ""
+        },
+        {
+            "id": "biblioteca_puzzle",
+            "eye": {
+                "x": 6.300000190734863,
+                "y": 1.600000023841858,
+                "z": 14.0
+            },
+            "gate": ""
+        },
+        {
+            "id": "professor_hub",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 20.5
+            },
+            "gate": ""
+        },
+        {
+            "id": "professor_entrada",
+            "eye": {
+                "x": -3.0,
+                "y": 1.600000023841858,
+                "z": 20.5
+            },
+            "gate": ""
+        },
+        {
+            "id": "professor_puzzle",
+            "eye": {
+                "x": -5.5,
+                "y": 1.600000023841858,
+                "z": 20.5
+            },
+            "gate": ""
+        },
+        {
+            "id": "refeitorio_hub",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 23.0
+            },
+            "gate": ""
+        },
+        {
+            "id": "refeitorio_entrada",
+            "eye": {
+                "x": 3.0,
+                "y": 1.600000023841858,
+                "z": 22.5
+            },
+            "gate": ""
+        },
+        {
+            "id": "refeitorio_meio",
+            "eye": {
+                "x": 7.5,
+                "y": 1.600000023841858,
+                "z": 22.5
+            },
+            "gate": ""
+        },
+        {
+            "id": "hall",
+            "eye": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 28.0
+            },
+            "gate": ""
+        }
+    ],
+    "edges": [
+        {
+            "a": "start",
+            "b": "painel"
+        },
+        {
+            "a": "painel",
+            "b": "entrada"
+        },
+        {
+            "a": "entrada",
+            "b": "lab_hub"
+        },
+        {
+            "a": "lab_hub",
+            "b": "lab_entrada"
+        },
+        {
+            "a": "lab_entrada",
+            "b": "lab_puzzle"
+        },
+        {
+            "a": "lab_hub",
+            "b": "biblioteca_hub"
+        },
+        {
+            "a": "biblioteca_hub",
+            "b": "biblioteca_entrada"
+        },
+        {
+            "a": "biblioteca_entrada",
+            "b": "biblioteca_puzzle"
+        },
+        {
+            "a": "biblioteca_hub",
+            "b": "professor_hub"
+        },
+        {
+            "a": "professor_hub",
+            "b": "professor_entrada"
+        },
+        {
+            "a": "professor_entrada",
+            "b": "professor_puzzle"
+        },
+        {
+            "a": "professor_hub",
+            "b": "refeitorio_hub"
+        },
+        {
+            "a": "refeitorio_hub",
+            "b": "refeitorio_entrada"
+        },
+        {
+            "a": "refeitorio_entrada",
+            "b": "refeitorio_meio"
+        },
+        {
+            "a": "refeitorio_hub",
+            "b": "hall"
+        }
+    ]
+}

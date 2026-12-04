@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 12:27:12Z" end-time="2026-12-04 12:27:13Z" duration="1,3122647">
+  <test-suite type="TestSuite" id="1012" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-04 12:27:12Z" end-time="2026-12-04 12:27:13Z" duration="1.312265" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1008" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-04 12:27:12Z" end-time="2026-12-04 12:27:13Z" duration="1.296564" total="5" passed="1" failed="4" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6412" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="CampusNavigationTests" fullname="CampusNavigationTests" classname="CampusNavigationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-04 12:27:12Z" end-time="2026-12-04 12:27:13Z" duration="1.258191" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="EveryAreaHasVisibleSafeRoutesAndReturn" fullname="CampusNavigationTests.EveryAreaHasVisibleSafeRoutesAndReturn" methodname="EveryAreaHasVisibleSafeRoutesAndReturn" classname="CampusNavigationTests" runstate="Runnable" seed="1862171824" result="Passed" start-time="2026-12-04 12:27:12Z" end-time="2026-12-04 12:27:13Z" duration="1.239935" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1003" name="VerticalSliceTests" fullname="VerticalSliceTests" classname="VerticalSliceTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-04 12:27:13Z" end-time="2026-12-04 12:27:13Z" duration="0.033566" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1004" name="FocusEmptyClickAndClosedDoorDoNotAct" fullname="VerticalSliceTests.FocusEmptyClickAndClosedDoorDoNotAct" methodname="FocusEmptyClickAndClosedDoorDoNotAct" classname="VerticalSliceTests" runstate="Runnable" seed="907699592" result="Failed" label="Error" start-time="2026-12-04 12:27:13Z" end-time="2026-12-04 12:27:13Z" duration="0.010804" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.InvalidOperationException : Sequence contains more than one matching element]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.Linq.Enumerable.Single[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x0004a] in <a20f1d2e02704095a3695abe8dca1148>:0 
+  at VerticalSliceTests.Find (System.String name) [0x0000d] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:254 
+  at VerticalSliceTests+<SetUp>d__6.MoveNext () [0x000d0] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:38 
+  at UnityEngine.TestTools.EnumeratorHelper+<ProgressOnEnumerator>d__5.MoveNext () [0x00017] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Attributes\EnumeratorHelper.cs:43 
+  at UnityEngine.TestTools.BeforeAfterTestCommandBase`1+<ExecuteEnumerable>d__16[T].MoveNext () [0x00132] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Commands\BeforeAfterTestCommandBase.cs:156 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[Scene 'Escape_Cardboard_Prototype' couldn't be loaded because it has not been added to the active build profile or shared scene list or the AssetBundle has not been loaded.
+To add a scene to the active build profile or shared scene list use the menu File->Build Profiles
+]]></output>
+        </test-case>
+        <test-case id="1007" name="FullRouteClearanceCollectionAndRestart" fullname="VerticalSliceTests.FullRouteClearanceCollectionAndRestart" methodname="FullRouteClearanceCollectionAndRestart" classname="VerticalSliceTests" runstate="Runnable" seed="2128005983" result="Failed" label="Error" start-time="2026-12-04 12:27:13Z" end-time="2026-12-04 12:27:13Z" duration="0.006945" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.InvalidOperationException : Sequence contains more than one matching element]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.Linq.Enumerable.Single[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x0004a] in <a20f1d2e02704095a3695abe8dca1148>:0 
+  at VerticalSliceTests.Find (System.String name) [0x0000d] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:254 
+  at VerticalSliceTests+<SetUp>d__6.MoveNext () [0x000d0] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:38 
+  at UnityEngine.TestTools.EnumeratorHelper+<ProgressOnEnumerator>d__5.MoveNext () [0x00017] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Attributes\EnumeratorHelper.cs:43 
+  at UnityEngine.TestTools.BeforeAfterTestCommandBase`1+<ExecuteEnumerable>d__16[T].MoveNext () [0x00132] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Commands\BeforeAfterTestCommandBase.cs:156 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[Scene 'Escape_Cardboard_Prototype' couldn't be loaded because it has not been added to the active build profile or shared scene list or the AssetBundle has not been loaded.
+To add a scene to the active build profile or shared scene list use the menu File->Build Profiles
+]]></output>
+        </test-case>
+        <test-case id="1005" name="KeypadWrongClearCorrectAndRepeat" fullname="VerticalSliceTests.KeypadWrongClearCorrectAndRepeat" methodname="KeypadWrongClearCorrectAndRepeat" classname="VerticalSliceTests" runstate="Runnable" seed="1854331402" result="Failed" label="Error" start-time="2026-12-04 12:27:13Z" end-time="2026-12-04 12:27:13Z" duration="0.005856" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.InvalidOperationException : Sequence contains more than one matching element]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.Linq.Enumerable.Single[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x0004a] in <a20f1d2e02704095a3695abe8dca1148>:0 
+  at VerticalSliceTests.Find (System.String name) [0x0000d] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:254 
+  at VerticalSliceTests+<SetUp>d__6.MoveNext () [0x000d0] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:38 
+  at UnityEngine.TestTools.EnumeratorHelper+<ProgressOnEnumerator>d__5.MoveNext () [0x00017] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Attributes\EnumeratorHelper.cs:43 
+  at UnityEngine.TestTools.BeforeAfterTestCommandBase`1+<ExecuteEnumerable>d__16[T].MoveNext () [0x00132] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Commands\BeforeAfterTestCommandBase.cs:156 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[Scene 'Escape_Cardboard_Prototype' couldn't be loaded because it has not been added to the active build profile or shared scene list or the AssetBundle has not been loaded.
+To add a scene to the active build profile or shared scene list use the menu File->Build Profiles
+]]></output>
+        </test-case>
+        <test-case id="1006" name="RangeLayerSolidBlockerAndTriggerVolume" fullname="VerticalSliceTests.RangeLayerSolidBlockerAndTriggerVolume" methodname="RangeLayerSolidBlockerAndTriggerVolume" classname="VerticalSliceTests" runstate="Runnable" seed="1035209362" result="Failed" label="Error" start-time="2026-12-04 12:27:13Z" end-time="2026-12-04 12:27:13Z" duration="0.006001" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[SetUp : System.InvalidOperationException : Sequence contains more than one matching element]]></message>
+            <stack-trace><![CDATA[--SetUp
+  at System.Linq.Enumerable.Single[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x0004a] in <a20f1d2e02704095a3695abe8dca1148>:0 
+  at VerticalSliceTests.Find (System.String name) [0x0000d] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:254 
+  at VerticalSliceTests+<SetUp>d__6.MoveNext () [0x000d0] in C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Assets\Tests\PlayMode\VerticalSliceTests.cs:38 
+  at UnityEngine.TestTools.EnumeratorHelper+<ProgressOnEnumerator>d__5.MoveNext () [0x00017] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Attributes\EnumeratorHelper.cs:43 
+  at UnityEngine.TestTools.BeforeAfterTestCommandBase`1+<ExecuteEnumerable>d__16[T].MoveNext () [0x00132] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Commands\BeforeAfterTestCommandBase.cs:156 ]]></stack-trace>
+          </failure>
+          <output><![CDATA[Scene 'Escape_Cardboard_Prototype' couldn't be loaded because it has not been added to the active build profile or shared scene list or the AssetBundle has not been loaded.
+To add a scene to the active build profile or shared scene list use the menu File->Build Profiles
+Saving results to: C:/Users/ohtas/AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

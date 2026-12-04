@@ -1,0 +1,7 @@
+{
+  "rooms": 7,
+  "nodes": 16,
+  "edges": 15,
+  "connectedIgnoringGates": true,
+  "dimensionsAreEstimates": true
+}

@@ -1,0 +1,342 @@
+{
+    "prefabs": [
+        {
+            "prefab": "LabBench",
+            "size": {
+                "x": 3.0,
+                "y": 0.765500009059906,
+                "z": 0.75
+            },
+            "triangles": 1084,
+            "materialSlots": 2,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "CanteenTable",
+            "size": {
+                "x": 2.0,
+                "y": 0.765500009059906,
+                "z": 0.800000011920929
+            },
+            "triangles": 976,
+            "materialSlots": 3,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "StudyTable",
+            "size": {
+                "x": 2.4000000953674316,
+                "y": 0.765500009059906,
+                "z": 0.800000011920929
+            },
+            "triangles": 976,
+            "materialSlots": 2,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "OfficeDesk",
+            "size": {
+                "x": 2.299999952316284,
+                "y": 0.765500009059906,
+                "z": 0.7799999713897705
+            },
+            "triangles": 1084,
+            "materialSlots": 2,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "BlueLabChair",
+            "size": {
+                "x": 0.43242621421813965,
+                "y": 0.8470209240913391,
+                "z": 0.4173441529273987
+            },
+            "triangles": 320,
+            "materialSlots": 3,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "SwivelChair",
+            "size": {
+                "x": 0.4841640591621399,
+                "y": 0.8540000319480896,
+                "z": 0.5185071229934692
+            },
+            "triangles": 532,
+            "materialSlots": 2,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "MetalCanteenChair",
+            "size": {
+                "x": 0.43242621421813965,
+                "y": 0.8485209345817566,
+                "z": 0.4173441529273987
+            },
+            "triangles": 472,
+            "materialSlots": 1,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "LabMonitor",
+            "size": {
+                "x": 0.550000011920929,
+                "y": 0.45649999380111694,
+                "z": 0.19499999284744263
+            },
+            "triangles": 508,
+            "materialSlots": 4,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "Keyboard",
+            "size": {
+                "x": 0.41100001335144043,
+                "y": 0.03750000149011612,
+                "z": 0.14300000667572021
+            },
+            "triangles": 1008,
+            "materialSlots": 1,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "Mouse",
+            "size": {
+                "x": 0.06499999761581421,
+                "y": 0.053999997675418854,
+                "z": 0.11500000208616257
+            },
+            "triangles": 212,
+            "materialSlots": 2,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "ComputerTower",
+            "size": {
+                "x": 0.17000000178813934,
+                "y": 0.36500000953674316,
+                "z": 0.3424999713897705
+            },
+            "triangles": 1080,
+            "materialSlots": 3,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "CableLoop",
+            "size": {
+                "x": 0.21552808582782745,
+                "y": 0.04575782269239426,
+                "z": 0.10070159286260605
+            },
+            "triangles": 240,
+            "materialSlots": 1,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "WallAC",
+            "size": {
+                "x": 0.8799999952316284,
+                "y": 0.30000001192092896,
+                "z": 0.2355000078678131
+            },
+            "triangles": 648,
+            "materialSlots": 4,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "Whiteboard",
+            "size": {
+                "x": 1.7999999523162842,
+                "y": 1.0800000429153442,
+                "z": 0.13850000500679016
+            },
+            "triangles": 380,
+            "materialSlots": 4,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "Projector",
+            "size": {
+                "x": 0.3400000035762787,
+                "y": 0.10999999940395355,
+                "z": 0.2749999761581421
+            },
+            "triangles": 1076,
+            "materialSlots": 3,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "WallFan",
+            "size": {
+                "x": 0.46394971013069153,
+                "y": 0.46319061517715454,
+                "z": 0.224381685256958
+            },
+            "triangles": 2066,
+            "materialSlots": 2,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "PlantPot",
+            "size": {
+                "x": 0.483368456363678,
+                "y": 0.7127540111541748,
+                "z": 0.47876104712486267
+            },
+            "triangles": 340,
+            "materialSlots": 2,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "BookShelf",
+            "size": {
+                "x": 1.2860000133514404,
+                "y": 2.075500011444092,
+                "z": 0.32349997758865356
+            },
+            "triangles": 972,
+            "materialSlots": 1,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "BookRed",
+            "size": {
+                "x": 0.05299999937415123,
+                "y": 0.24799999594688416,
+                "z": 0.16850000619888306
+            },
+            "triangles": 432,
+            "materialSlots": 2,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "BookBlue",
+            "size": {
+                "x": 0.05299999937415123,
+                "y": 0.24799999594688416,
+                "z": 0.16850000619888306
+            },
+            "triangles": 432,
+            "materialSlots": 2,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "BookGreen",
+            "size": {
+                "x": 0.05299999937415123,
+                "y": 0.24799999594688416,
+                "z": 0.16850000619888306
+            },
+            "triangles": 432,
+            "materialSlots": 2,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "OfficeCabinet",
+            "size": {
+                "x": 0.6100000143051147,
+                "y": 0.906000018119812,
+                "z": 0.5679999589920044
+            },
+            "triangles": 756,
+            "materialSlots": 2,
+            "colliders": 1,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "StickyNote",
+            "size": {
+                "x": 0.08399999886751175,
+                "y": 0.0020000000949949026,
+                "z": 0.08399999886751175
+            },
+            "triangles": 108,
+            "materialSlots": 1,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "AccessCard",
+            "size": {
+                "x": 0.0860000029206276,
+                "y": 0.0032500000670552254,
+                "z": 0.05400000140070915
+            },
+            "triangles": 88,
+            "materialSlots": 2,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "SignBlank",
+            "size": {
+                "x": 0.38999998569488525,
+                "y": 0.1340000033378601,
+                "z": 0.017999999225139618
+            },
+            "triangles": 108,
+            "materialSlots": 1,
+            "colliders": 0,
+            "uv0": true,
+            "uv1": true
+        },
+        {
+            "prefab": "CanteenTableSet",
+            "size": {
+                "x": 2.0,
+                "y": 0.8715000152587891,
+                "z": 1.6238770484924316
+            },
+            "triangles": 2864,
+            "materialSlots": 3,
+            "colliders": 5,
+            "uv0": true,
+            "uv1": true
+        }
+    ]
+}

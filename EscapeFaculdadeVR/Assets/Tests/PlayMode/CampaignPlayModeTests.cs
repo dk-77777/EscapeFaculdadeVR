@@ -1,0 +1,362 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+[PrebuildSetup(typeof(ProductionTestScenes))]
+[PostBuildCleanup(typeof(ProductionTestScenes))]
+public class CampaignPlayModeTests
+{
+    private MonoBehaviour gaze;
+    private MonoBehaviour manager;
+    private MonoBehaviour network;
+
+    [UnitySetUp]
+    public IEnumerator LoadCampaign()
+    {
+        const string path = "Assets/_EscapeFaculdade/Scenes/Game.unity";
+        Assert.That(File.Exists(path),Is.True);
+        yield return SceneManager.LoadSceneAsync("Game");
+        yield return null;
+        gaze=FindComponent("VRGazeInteractor");
+        manager=FindComponent("GameManager");
+        network=FindComponent("TeleportNetwork");
+        yield return MenuTestAccess.DismissIntro(gaze);
+    }
+
+    [UnityTest]
+    public IEnumerator CampaignRequiresDistinctCardsAndCompletesThroughGaze()
+    {
+        var professor = FindComponent("CampusProfessor");
+        Call(professor,"SetHuntEnabled",false);
+        Assert.AreEqual(0,Get(manager,"CollectedCards"));
+        Call(manager,"CollectCard");
+        Assert.AreEqual(0,Get(manager,"CollectedCards"),"Anonymous legacy calls must not grant campaign cards.");
+        Assert.IsFalse((bool)Call(manager,"TryCollectCard","unregistered"));
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01","0000");
+        Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.80f);
+        yield return Travel("entrada","lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+        yield return EnterCode("Keypad_Biblioteca","7529");
+        Assert.IsFalse(Solved("Keypad_Biblioteca"),"The library requires the laboratory card.");
+        Assert.That(LabelText("Keypad_Biblioteca","FeedbackLocal/Text"),Does.Contain("Falta"));
+        Assert.AreEqual(0,Get(manager,"CollectedCards"));
+        yield return Travel("biblioteca_entrada","biblioteca_hub","lab_hub","lab_entrada","lab_puzzle");
+
+        var keyboard=GameObject.Find("Keyboard_LabPuzzle");
+        yield return Click(keyboard);
+        yield return new WaitForSeconds(.4f);
+        Assert.NotNull(GameObject.Find("Lab_Debaixo_7"));
+        Capture("09_lab_clues.png",new Vector3(-6.6f,1.54f,9.22f),new Vector3(-6.94f,1.17f,10.64f));
+        Assert.IsFalse((bool)Get(Component("Cartao_LAB","VRKeycardTarget"),"IsAvailable"));
+        yield return EnterCode("Keypad_Lab","8127");
+        Assert.IsFalse(Solved("Keypad_Lab"));
+        yield return EnterCode("Keypad_Lab","8217");
+        Assert.IsTrue(Solved("Keypad_Lab"));
+        yield return new WaitForSeconds(.4f);
+        yield return Click(GameObject.Find("Cartao_LAB"));
+        Assert.AreEqual(1,Get(manager,"CollectedCards"));
+        Assert.AreEqual("Suspense",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
+        Assert.That(ProfessorCaption(),Does.Contain("Você não deveria"));
+        Assert.IsFalse((bool)Call(manager,"TryCollectCard","LAB"));
+        Assert.IsFalse((bool)Call(Component("Cartao_LAB","KeycardCollectible"),"TryCollect"));
+        Assert.AreEqual(1,Get(manager,"CollectedCards"));
+        yield return Travel("lab_entrada","lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+
+        yield return EnterCode("Keypad_Biblioteca","7259");
+        Assert.IsFalse(Solved("Keypad_Biblioteca"));
+        yield return EnterCode("Keypad_Biblioteca","7529");
+        yield return new WaitForSeconds(.4f);
+        Capture("09_library_reward.png",new Vector3(6.3f,1.6f,14f),new Vector3(7.35f,1.40f,15.7f));
+        yield return Click(GameObject.Find("Cartao_BIB"));
+        Assert.AreEqual(2,Get(manager,"CollectedCards"));
+        Assert.That(ProfessorCaption(),Is.Empty,"The first-card message must not cover the exit later.");
+
+        yield return Travel("biblioteca_entrada","biblioteca_hub","professor_hub","refeitorio_hub","hall");
+        yield return Click(GameObject.Find("TerminalSaida"));
+        var exit=Component("Door_Exit_Proxy","DoorController");
+        Assert.IsFalse((bool)Get(exit,"IsOpen"));
+        Assert.That(LabelText("FeedbackTerminal","Text"),Is.EqualTo("Faltam cartões."));
+        Assert.IsFalse((bool)Get(manager,"IsFinished"));
+        yield return new WaitForSeconds(.35f);
+        Assert.That(ReaderColor().r,Is.GreaterThan(ReaderColor().g));
+        Capture("09_reader_denied.png",new Vector3(.1f,1.5f,28.1f),new Vector3(1.48f,1.14f,29.37f));
+        yield return Click(GameObject.Find("Confirmar_Fuga"),false);
+        yield return Travel("refeitorio_hub","professor_hub","professor_entrada","professor_puzzle");
+
+        Assert.IsNull(GameObject.Find("Plano_Anti_IA_FINAL_v7"));
+        yield return Click(GameObject.Find("Abrir_Gaveta_03"),false);
+        yield return EnterCode("Keypad_Professor","430");
+        Assert.IsFalse(Solved("Keypad_Professor"));
+        yield return EnterCode("Keypad_Professor","403");
+        Assert.IsTrue(Solved("Keypad_Professor"));
+        Assert.NotNull(GameObject.Find("Plano_Anti_IA_FINAL_v7"));
+        Capture("09_professor_file.png",new Vector3(-5.5f,1.6f,20.5f),new Vector3(-5.29f,1.58f,21.93f));
+        yield return Click(GameObject.Find("Abrir_Gaveta_03"));
+        yield return new WaitForSeconds(.4f);
+        yield return Click(GameObject.Find("Cartao_PROF"));
+        Assert.AreEqual(3,Get(manager,"CollectedCards"));
+        Assert.IsTrue((bool)Get(manager,"HasAllCards"));
+
+        yield return Travel("professor_entrada","professor_hub","refeitorio_hub","hall");
+        yield return Click(GameObject.Find("TerminalSaida"));
+        yield return new WaitForSeconds(.85f);
+        Assert.IsTrue((bool)Get(exit,"IsOpen"));
+        Assert.IsFalse((bool)Get(manager,"IsFinished"),"Opening the terminal is not yet victory.");
+        Assert.That(ReaderColor().g,Is.GreaterThan(ReaderColor().r));
+        Capture("09_reader_granted.png",new Vector3(.1f,1.5f,28.1f),new Vector3(1.48f,1.14f,29.37f));
+        Capture("09_exit_open.png",new Vector3(0,1.6f,28f),new Vector3(.18f,1.54f,31.2f));
+        yield return Click(GameObject.Find("Confirmar_Fuga"));
+        Assert.IsTrue((bool)Get(manager,"IsFinished"));
+        Assert.IsTrue((bool)Get(manager,"HasWon"));
+        Assert.IsFalse((bool)Get(FindComponent("CampusSound"),"LoopsRunning"));
+        Assert.AreEqual("Finished",Get(professor,"CurrentPhase").ToString());
+        Assert.IsFalse((bool)Get(Component("Node_refeitorio_hub","VRTeleportPoint"),"IsAvailable"));
+        var panel=GameObject.Find("CampaignOutcome");
+        Assert.NotNull(panel);
+        Capture("09_victory.png",gaze.transform.position,panel.transform.position);
+        yield return Click(GameObject.Find("Reiniciar"));
+        yield return null;
+        AssertReset();
+    }
+
+    [UnityTest]
+    public IEnumerator AmbienceFollowsTravelAndStopsForPause()
+    {
+        var sound = FindComponent("CampusSound");
+        var effects = sound.transform;
+        Assert.AreEqual("Lab",Get(sound,"CurrentArea").ToString());
+        Assert.IsTrue((bool)Get(sound,"LoopsRunning"));
+        Assert.AreEqual("VentilacaoLab",effects.Find("AmbienceA").GetComponent<AudioSource>().clip.name);
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.8f);
+        yield return Travel("entrada","lab_hub","biblioteca_hub","biblioteca_entrada");
+        Assert.AreEqual("Library",Get(sound,"CurrentArea").ToString());
+        Assert.That(effects.GetComponentsInChildren<AudioSource>().Any(x=> x.clip?.name=="Biblioteca"),Is.True);
+        var menu = FindComponent("CampusMenus");
+        Call(menu,"OpenPause");
+        yield return null;
+        Assert.IsFalse((bool)Get(sound,"LoopsRunning"));
+        Assert.That(effects.GetComponentsInChildren<AudioSource>().Where(x=>x.loop).All(x=>x.volume==0f),Is.True);
+        Call(menu,"Resume");
+        yield return null;
+        Assert.IsTrue((bool)Get(sound,"LoopsRunning"));
+        Assert.AreEqual("Library",Get(sound,"CurrentArea").ToString());
+    }
+
+    private static Color ReaderColor()
+    {
+        var terminal = GameObject.Find("TerminalSaida");
+        var renderer = terminal.transform.Find("TerminalCardSlot").GetComponentInChildren<Renderer>();
+        var properties = new MaterialPropertyBlock();
+        renderer.GetPropertyBlock(properties);
+        return properties.GetColor("_BaseColor");
+    }
+
+    private static string ProfessorCaption()
+    {
+        return GameObject.Find("LegendaProfessor").GetComponentsInChildren<Component>()
+            .Where(x=>x.GetType().FullName=="TMPro.TextMeshPro")
+            .Select(x=>(string)Get(x,"text")).Single();
+    }
+
+    [UnityTest]
+    public IEnumerator DefeatLocksGameplayAndGazeRestartClearsState()
+    {
+        Call(manager,"Victory");
+        Assert.IsFalse((bool)Get(manager,"IsFinished"),"Early victory must fail.");
+        Call(manager,"GameOver");
+        yield return null;
+        Assert.IsTrue((bool)Get(manager,"IsFinished"));
+        Assert.IsFalse((bool)Get(manager,"HasWon"));
+        Assert.IsFalse((bool)Get(Component("Node_painel","VRTeleportPoint"),"IsAvailable"));
+        yield return Click(GameObject.Find("Reiniciar"));
+        yield return null;
+        AssertReset();
+    }
+
+    private void AssertReset()
+    {
+        var resetManager=FindComponent("GameManager");
+        Assert.AreNotSame(manager,resetManager);
+        Assert.AreEqual(0,Get(resetManager,"CollectedCards"));
+        Assert.IsFalse((bool)Get(resetManager,"IsFinished"));
+        Assert.AreEqual("start",Get(FindComponent("TeleportNetwork"),"CurrentNode"));
+        Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
+        Assert.IsFalse((bool)Get(Component("Door_Exit_Proxy","DoorController"),"IsOpen"));
+        Assert.IsFalse(Solved("Keypad_Lab"));
+        Assert.AreEqual("Inactive",Get(FindComponent("CampusProfessor"),"CurrentPhase").ToString());
+    }
+
+    [UnityTest]
+    public IEnumerator ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace()
+    {
+        var professor = FindComponent("CampusProfessor");
+        Assert.AreEqual("Inactive",Get(professor,"CurrentPhase").ToString());
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.8f);
+        yield return Travel("entrada","lab_hub","lab_entrada","lab_puzzle");
+        Assert.IsTrue((bool)Call(manager,"TryCollectCard","LAB"));
+        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
+        Assert.IsFalse((bool)Get(professor,"SeesPlayer"),"The puzzle room must be a safe area.");
+        yield return Travel("lab_entrada","lab_hub","biblioteca_hub","professor_hub","refeitorio_hub");
+        professor.transform.position = new Vector3(0,0,24f);
+        yield return null;
+        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
+        Assert.IsFalse((bool)Get(manager,"IsFinished"),"A nearby professor cannot defeat the player on arrival.");
+
+        var menus = FindComponent("CampusMenus");
+        Call(menus,"OpenPause");
+        Vector3 pausedAt = professor.transform.position;
+        yield return new WaitForSecondsRealtime(.3f);
+        Assert.AreEqual(pausedAt,professor.transform.position);
+        Call(menus,"Resume");
+        yield return WaitForProfessor(professor,"Alert",5f);
+        Capture("09_professor_proxy_alert.png",new Vector3(.25f,1.62f,21.1f),
+            professor.transform.position + Vector3.up * 1.1f);
+        yield return Travel("refeitorio_entrada");
+        yield return WaitForProfessor(professor,"Return",1f);
+        Assert.IsFalse((bool)Get(manager,"IsFinished"));
+        yield return Travel("refeitorio_hub");
+        yield return WaitForProfessor(professor,"Alert",13f);
+        yield return WaitForProfessor(professor,"Pursuit",5f);
+        yield return WaitForProfessor(professor,"Finished",8f);
+        Assert.IsTrue((bool)Get(manager,"IsFinished"));
+        Assert.IsFalse((bool)Get(manager,"HasWon"));
+        Assert.IsFalse(professor.transform.Find("ModeloSubstituivel").gameObject.activeSelf);
+        yield return Click(GameObject.Find("Reiniciar"));
+        yield return null;
+        AssertReset();
+    }
+
+    [UnityTest]
+    public IEnumerator ProfessorSightIsBlockedByClosedDoorAndDynamicWall()
+    {
+        var professor = FindComponent("CampusProfessor");
+        var door = Component("Door_Exit_Proxy","DoorController");
+        professor.transform.position = new Vector3(0,0,28f);
+        var beyondDoor = new Vector3(0,1.45f,31.25f);
+        Physics.SyncTransforms();
+        Assert.IsFalse((bool)Call(professor,"HasClearSight",beyondDoor));
+        Call(door,"Open");
+        yield return new WaitForSeconds(.85f);
+        Physics.SyncTransforms();
+        Assert.IsTrue((bool)Call(professor,"HasClearSight",beyondDoor));
+        var obstacle = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        try
+        {
+            obstacle.transform.position = new Vector3(0,1.4f,29.2f);
+            obstacle.transform.localScale = new Vector3(2f,2.6f,.12f);
+            Physics.SyncTransforms();
+            Assert.IsFalse((bool)Call(professor,"HasClearSight",beyondDoor));
+        }
+        finally
+        {
+            Object.Destroy(obstacle);
+        }
+    }
+
+    private static IEnumerator WaitForProfessor(MonoBehaviour professor,string phase,float seconds)
+    {
+        float deadline = Time.realtimeSinceStartup + seconds;
+        while (Get(professor,"CurrentPhase").ToString() != phase && Time.realtimeSinceStartup < deadline)
+            yield return null;
+        Assert.AreEqual(phase,Get(professor,"CurrentPhase").ToString(),
+            "Professor stopped at "+professor.transform.position);
+    }
+
+    [UnityTest]
+    public IEnumerator ComfortAndAlertKeepStableNavigationAndBakedLighting()
+    {
+        const string preference="EscapeFaculdade.ReduceLightingChanges";
+        bool stored=PlayerPrefs.HasKey(preference);
+        int previous=PlayerPrefs.GetInt(preference,1);
+        try
+        {
+            var lighting=FindComponent("CampusLighting");
+            Assert.AreEqual("Normal",Get(lighting,"CurrentMood").ToString());
+            Assert.That(LightmapSettings.lightmaps.Length,Is.GreaterThan(0),"The campaign must load its baked lightmaps.");
+            yield return Travel("painel");
+            bool reduced=(bool)Get(lighting,"ReduceLightingChanges");
+            yield return Click(GameObject.Find("ConfortoDeLuz"));
+            Assert.AreEqual(!reduced,Get(lighting,"ReduceLightingChanges"));
+            var fill=GameObject.Find("Luz_Fill").GetComponent<Light>();
+            var guide=GameObject.Find("Luz_Guia_Hall").GetComponent<Light>();
+            float normal=fill.intensity;
+            var orientation=gaze.transform.rotation;
+            Call(lighting,"SetAlert");
+            yield return new WaitForSecondsRealtime(1.6f);
+            Assert.AreEqual("Alert",Get(lighting,"CurrentMood").ToString());
+            Assert.That(fill.intensity,Is.GreaterThan(.18f).And.LessThan(normal-.06f));
+            Assert.That(guide.intensity,Is.GreaterThan(.68f));
+            Assert.That(Quaternion.Angle(orientation,gaze.transform.rotation),Is.LessThan(.001f));
+            Assert.AreEqual(LightShadows.None,fill.shadows);
+            Assert.AreEqual(LightShadows.None,guide.shadows);
+            yield return Travel("start");
+        }
+        finally
+        {
+            if (stored) PlayerPrefs.SetInt(preference,previous);
+            else PlayerPrefs.DeleteKey(preference);
+        }
+    }
+
+    private IEnumerator Travel(params string[] route)
+    {
+        foreach (string id in route)
+        {
+            yield return Click(GameObject.Find("Node_"+id));
+            Assert.AreEqual(id,Get(network,"CurrentNode"));
+        }
+    }
+
+    private IEnumerator EnterCode(string name,string digits)
+    {
+        var panel=GameObject.Find(name).transform;
+        foreach (char digit in digits)
+            yield return Click(panel.Find("Button_"+digit).gameObject);
+        yield return Click(panel.Find("Button_OK").gameObject);
+    }
+
+    private IEnumerator Click(GameObject target,bool expected=true)
+    {
+        Assert.NotNull(target);
+        var collider=target.GetComponent<Collider>();
+        if (collider==null) collider=target.GetComponentInChildren<Collider>();
+        Assert.NotNull(collider,"Missing collider "+target.name);
+        Physics.SyncTransforms();
+        gaze.transform.LookAt(collider.bounds.center);
+        Call(gaze,"RefreshFocus");
+        if (expected)
+            Assert.That((Get(gaze,"Focused") as MonoBehaviour)?.gameObject,Is.SameAs(target),
+                "Ray did not focus "+target.name+" from " + gaze.transform.position);
+        Assert.AreEqual(expected,Call(gaze,"TryConfirm"),"Unexpected result for "+target.name);
+        yield return null;
+    }
+
+    private static void Capture(string file,Vector3 position,Vector3 lookAt)
+    {
+        string prefix=System.Environment.GetEnvironmentVariable("ESCAPE_TEST_EVIDENCE_PREFIX") ?? "09";
+        VerticalSliceTests.Capture(file.Replace("09_",prefix+"_"),position,lookAt);
+    }
+
+    private static bool Solved(string name) => (bool)Get(Component(name,"KeypadController"),"IsSolved");
+    private static string LabelText(string parent,string child) =>
+        (string)Get(GameObject.Find(parent).transform.Find(child).GetComponents<MonoBehaviour>()
+            .Single(x=>x.GetType().Name=="TextMeshPro"),"text");
+    private static MonoBehaviour Component(string name,string type) =>
+        GameObject.Find(name).GetComponents<MonoBehaviour>().Single(x=>x.GetType().Name==type);
+    private static MonoBehaviour FindComponent(string type) =>
+        Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude).Single(x=>x.GetType().Name==type);
+    private static object Get(object target,string name) => target.GetType().GetProperty(name).GetValue(target);
+    private static object Call(object target,string name,params object[] values) =>
+        target.GetType().GetMethod(name,BindingFlags.Instance|BindingFlags.Public).Invoke(target,values);
+}

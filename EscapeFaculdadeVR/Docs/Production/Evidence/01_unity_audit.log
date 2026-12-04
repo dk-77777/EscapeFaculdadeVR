@@ -1,0 +1,607 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 17376)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 2060)
+VBCSCompiler prewarm took 20.69 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.7f1 (b22767f04f04) revision 11675495'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'pt' Physical Memory: 16310 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-04T10:41:09Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-ohtas" at "2026-12-04T10:41:09.0315362Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 15460, path: "C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              28dde45ac921434586996843c183ecbd
+  Correlation Id:          6818742b77227bb369410708ac62f444
+  External correlation Id: 6986523428362815024
+  Machine Id:              bjhb/R+01DYN5S9ju+r/+38IuNo=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-ohtas" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-ohtas-notifications" at "2026-12-04T10:41:09.0750303Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674271868750-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.05s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR
+-executeMethod
+EscapeFaculdade.EditorTools.ProductionBaselineAudit.Run
+-logFile
+C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR_Backups\20261204_prompt01\unity-audit.log
+Successfully changed project path to: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR
+C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [13120]  Target information:
+
+Player connection [13120]  * "[IP] 192.168.15.79 [Port] 55504 [Flags] 2 [Guid] 2611610855 [EditorId] 2611610855 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-5JTN1C1) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13120]  * "[IP] 172.26.208.1 [Port] 55504 [Flags] 2 [Guid] 2611610855 [EditorId] 2611610855 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-5JTN1C1) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Unable to join player connection multicast group (err: 10042).
+Unable to join player connection alternative multicast group (err: 10042).
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-18092" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVRUnity Data Store running and initialised
+Refreshing native plugins compatible for Editor in 2.84 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.7f1 (b22767f04f04)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 (ID=0x2584)
+    Vendor:   NVIDIA
+    VRAM:     6002 MB
+    Driver:   32.0.16.2124
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56092
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.006210 seconds.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.270 seconds
+Domain Reload Profiling: 1872ms
+	BeginReloadAssembly (139ms)
+		CreateAndSetChildDomain (13ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (82ms)
+	LoadAllAssembliesAndSetupDomain (360ms)
+		LoadAssemblies (129ms)
+		TypeCache.Refresh (225ms)
+			TypeCache.ScanAssembly (212ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1271ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (10ms)
+			BeforeProcessingInitializeOnLoad (104ms)
+			ProcessInitializeOnLoadAttributes (106ms)
+			ProcessInitializeOnLoadMethodAttributes (836ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 78 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.21.0-pre.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ai.assistant@a0bce5f1cc56)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ide.rider@3.1.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.learn.iet-framework@6.0.7 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.pipeline@0.9.0-exp.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.pipeline@f311b58065e4)
+    com.unity.xr.androidxr-openxr@1.4.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.androidxr-openxr@793ce1cdf6ce)
+    com.unity.xr.arfoundation@6.6.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.arfoundation@d57b0b4d336a)
+    com.unity.xr.compositionlayers@2.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.compositionlayers@4101f28daab7)
+    com.unity.xr.core-utils@2.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.hands@1.9.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.hands@aec06f9cdb0b)
+    com.unity.xr.interaction.toolkit@3.6.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.interaction.toolkit@530ce2e6c59e)
+    com.unity.xr.management@4.7.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.meta-openxr@2.6.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.meta-openxr@20c9b19f5e28)
+    com.unity.xr.openxr@1.18.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.openxr@b5b77b4027be)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.performance.profile-analyzer@1.4.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.performance.profile-analyzer@5491650411cd)
+    com.unity.testtools.codecoverage@1.3.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.testtools.codecoverage@19a841221620)
+    com.unity.dt.app-ui@2.2.4 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.dt.app-ui@8606a9847e5b)
+    com.unity.searcher@4.9.5 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.feature.development@1.0.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.feature.development@767aadbc6eb7)
+    com.unity.render-pipelines.universal@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.render-pipelines.universal@ffe395a3a1d1)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ugui@2.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ugui@eb824e41fbc7)
+    com.unity.mathematics@1.4.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.collections@6.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.collections@4920e8897b5a)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.render-pipelines.core@13460d8ea9e5)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.shadergraph@8b7e693cdbfe)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.test-framework@1.8.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.test-framework@ee3fe9477490)
+    com.unity.burst@2.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.2d.sprite@752945c75a6f)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.test-framework.performance@e8b39e3ef3d9)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] Looking for new subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] Novel subsystem found at Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Assets
+[Subsystems] Discovering subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  displays in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'meshings' descriptors matched in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.meta-openxr@20c9b19f5e28
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] No descriptors matched for  inputs in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] No descriptors matched for  displays in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'meshings' descriptors matched in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.openxr@b5b77b4027be
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json.
+[Package Manager] Done registering packages in 0.03 seconds
+Refreshing native plugins compatible for Editor in 10.27 ms, found 12 plugins.
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 5s835ms
+[1635/2177  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[2173/2177  4s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[2174/2177  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 152 defines and 449 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[2175/2177  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[2176/2177  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (5.47 seconds), 5 items updated, 2177 evaluated
+AssetDatabase: script compilation time: 6.684217s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 10.52 ms, found 12 plugins.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 17.35 ms, found 12 plugins.
+Start HTTP server: port:7800
+Pipeline: Descriptor written to C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\Pipeline\.unity-pipeline-port
+Starting new worker id: 0 with log in C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Logs/AssetImportWorkerHW0.log
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  4.838 seconds
+Domain Reload Profiling: 9189ms
+	BeginReloadAssembly (377ms)
+		DisableScriptedObjects (40ms)
+		CreateAndSetChildDomain (158ms)
+	RebuildCommonClasses (16ms)
+	RebuildNativeTypeToScriptingClass (18ms)
+	initialDomainReloadingComplete (114ms)
+	LoadAllAssembliesAndSetupDomain (3825ms)
+		LoadAssemblies (3128ms)
+		TypeCache.Refresh (460ms)
+			TypeCache.ScanAssembly (433ms)
+		AnalyzeDomain (126ms)
+			BuildScriptInfoCaches (115ms)
+			ResolveRequiredComponents (9ms)
+	FinalizeReload (4839ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (8ms)
+			BeforeProcessingInitializeOnLoad (170ms)
+			ProcessInitializeOnLoadAttributes (3637ms)
+			ProcessInitializeOnLoadMethodAttributes (465ms)
+			AfterProcessingInitializeOnLoad (10ms)
+		AwakeInstancesAfterBackupRestoration (24ms)
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: '8cdcd339fbbe734b09cba8c1b8b8b564') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=f5c4ef85eb676cb43c6ae3651ba183d2 StaticDependenciesID=145130416f5264cc1e163c388604b5b2 
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+
+Compiling Ray Tracing Shader "LightmapShadowMaskIntegration.urtshader", keywords = <no keywords>
+    finished in 0.02 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: '79a7d29a97114dc8a62691f3bf7ce3d2') in 0.101 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ebd8730baabf8c004c353bc01110cf21 DependenciesID=a63a77f69ad9213fdfb3b1801308ead1 StaticDependenciesID=9fd4e9b2e1ad89e7cbffc601eff4d03f 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferDebug.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: '57277c94a9046b7dfe6384c6ed726d84') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=14bbba14fcb9ac50effefafc8287f793 DependenciesID=2b2e589bd34b085b6499179645870785 StaticDependenciesID=b513b01e29d0aa4d28825e4d4fb57fb4 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PunctualLightSampling.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: '705f4caa67d4ca13c5f41d6f2c4ae94c') in 0.019 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=385caba073877253b017648182a33b72 DependenciesID=3f77e0e0aa9ff2380ab9643ce03fe28a StaticDependenciesID=b63d74c4e924df89cb98a36e44fc1845 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapNormalIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: '7ab8d39ff070b7539a22d2dd80f0b5e1') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=eeac985b29da200df0ddcafc4b1a02fd DependenciesID=5a6a3f2058496cd83aa1c9576f3fd5e9 StaticDependenciesID=5afd8eadeec03e368f74c3a5603c453d 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceRenderingLayerMask.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: 'd83dda30e08402290dc3e17870e9c396') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cdae248f12454174b44f94e40711291f DependenciesID=45feb58c7d43a1420ecc452e2a060148 StaticDependenciesID=25a592d065c9c4788553066128367c57 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "Estimation.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: '65f841579aef0ad15374b2014a37ec03') in 0.012 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=58924966001ca6f85605f594e1a5129c DependenciesID=e735b3fcbc36443a8c6e166a9f978561 StaticDependenciesID=ffb0a11028fb7b99287455d15347e1d8 
+Importing 'GUID: f5ba4d424d4566249b3d94cf81a3e916 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectDirectionalAndEnvironmentIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectDirectionalAndEnvironmentIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: f5ba4d424d4566249b3d94cf81a3e916' -> (Import Result ID: 'f039efdf40f27560e0be16537baaeafb') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a20ff56f6d95da5ce34fa3822821efa4 DependenciesID=e9026ebeb1087141314ff974a389ee7f StaticDependenciesID=d4bdfd2147f181839dcd88d16b4cc45b 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapIndirectIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: 'a2431ee20d6e970e2afd2451ce07fe7f') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=68f599065ba0efbcb100bdd8f176233e DependenciesID=a2c5415f387038393174a29b2f06c7c1 StaticDependenciesID=637eaa30376abb268136eb146f59c034 
+Importing 'GUID: 5951703b3d165764c95c653e98350884 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectBRDFIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectBRDFIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5951703b3d165764c95c653e98350884' -> (Import Result ID: '217b3168fdbac701eb0ba40ed29a6825') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a32d06f5788bfd860b49cf43202718bd DependenciesID=9f547cc93413990756c97318623955d3 StaticDependenciesID=059ad849da4bff5dcc29e3cff7813344 
+Importing 'GUID: 99ac6221b6ecd7b479be13e8b9866300 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/PathTracing/Shaders/TerrainRayMarchingTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TerrainRayMarchingTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 99ac6221b6ecd7b479be13e8b9866300' -> (Import Result ID: '1c857360439bb6d4107c434161f27b44') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=212353e4372459a89a9eca9179c9d4a2 DependenciesID=d7cb4d3bfd13c372d31ad1a1b9575fa5 StaticDependenciesID=dc53200b7c0c8c0e6f9de4f99348b559 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapGBufferIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: '6c6a9ccc4f7ba169584a81a06c3c1342') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=485737e01b87252421de5e81ccff2a0a DependenciesID=64cebee6fda27e3939d62454f60a23a2 StaticDependenciesID=3c625e26646b7228663e0de2b2c1d69b 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "DynamicGISkyOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: '0a4e61a4a4a603c3a6a8a1c7410377f4') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=cb94851fa0287ec438280863a6cfc7bd DependenciesID=b6842ec29b2d54b634a24f4ba8cc6152 StaticDependenciesID=72ee5fda06862b709c15f6cbb7db6f05 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectStochasticLightIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapDirectStochasticLightIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: '1106688e0f02062d557ffeda31347b39') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0781ad7fc0d1f6a756d2aaa6a17b58c2 DependenciesID=c7e9661e48e61391b8117315f5b6337d StaticDependenciesID=471ca71b6b19c4611a46691a7356c8a6 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapAOIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: '675734d170587d45e9f2573cffe0719b') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=565e73bfb84ef3ce5bdc5951490c7fa9 DependenciesID=e3c88acdd9db347ce69c48de2fd16127 StaticDependenciesID=219d1b7269d01f2442d424f53e04d073 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationValidity.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: '2521290d1c1ad3acc50e003f89b22f41') in 0.010 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f416450ede96cf30611a6c45102ab4c3 DependenciesID=89be31d2a545645f3e51f74bbc9b5dca StaticDependenciesID=89ce6b5e76d568c473e42bb2e82d857d 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "LightmapValidityIntegration.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: '73e87649f68d0a9aa43585e39b773f02') in 0.017 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=fdc23600feb6774571ec547f8af64dad DependenciesID=99bd7d90715b137b09bfc7c40472a54e StaticDependenciesID=af3a8789fbe725883be9c99ebb7cf5e2 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationIndirect.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: '8c250d28a21433d695066f72cbf0f46c') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=02594f8b65a6edc9775b02e0500dbecf DependenciesID=993783c7718a91a1fb020aadb51b36c8 StaticDependenciesID=1ad901001e2e557153e1de5753d25220 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "PathIteratorTest.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: '8138653134df1f1d0f0d40765d81c2a8') in 0.019 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=5ef702856a554e556fa762072d9a3ce8 DependenciesID=2ea3162a8098f5d9dcf4fb88e3d89c84 StaticDependenciesID=e24ea404bb4dabe55ffbcaa7b840b299 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationOcclusion.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: '395979e3c4209d6548acfe8bdadbebf9') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9915f3199db4014e503a02c7c3a6dde2 DependenciesID=d5d1d1dc5307924ed455df5d6eb83d46 StaticDependenciesID=d23a0c4a2896e547ad436f2fd232bb27 
+Importing 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectDirectionalAndEnvironment.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirectDirectionalAndEnvironment.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd' -> (Import Result ID: 'f363393bc2b039677d5c7f0b4384fd21') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4995646f87bcec5b7e352fd69ca63e12 DependenciesID=4e4747d6e8f8e303d87af88c327564d3 StaticDependenciesID=b8525778ccd6bf87644fae631483c773 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectStochasticLight.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "ProbeIntegrationDirectStochasticLight.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: 'ed8d273cd92404d857b11c8bbab72c4c') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=86e0afbc758d6393863bbe1797573462 DependenciesID=0fd6f5af8430ed3515e0d65ab035ddba StaticDependenciesID=bb23e9aed0fe8778db1283cad6c57003 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+
+Compiling Ray Tracing Shader "TraceVirtualOffset.urtshader", keywords = <no keywords>
+    finished in 0.00 seconds. Local cache hits 1, remote cache hits 0, compiled 0 platform variants
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: 'fc6db40171bf58039b1fbe3485a501dc') in 0.010 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b1147886f361181a5b45d502ca7253ce DependenciesID=8d97dc0ca70faee3ba29eab8f5358e01 StaticDependenciesID=577fb2ca56f9c9cef1dba593cc7f61b6 
+Refreshing native plugins compatible for Editor in 14.42 ms, found 12 plugins.
+
+Asset Pipeline Refresh (id=7cc2923bd12e05e4489c53174bcaa50e): Total: 31.752 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=23 (actual=23, local cache=0, cache server=0)
+		Asset DB Process Time: managed=3 ms, native=19580 ms
+		Asset DB Callback time: managed=557 ms, native=324 ms
+		Scripting: domain reloads=1, domain reload time=4455 ms, compile time=6686 ms, other=144 ms
+		Project Asset Count: scripts=2636, non-scripts=5702
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 56.267ms
+	ApplyChangesToAssetFolders: 0.865ms
+	Scan: 196.021ms
+	Collect global state as custom dependencies: 29.086ms
+	CategorizeScriptCompilationAssets: 3104.089ms
+	ProcessAssetsWithTransientArtifactChanges: 121.006ms
+	CategorizeAssets: 118.293ms
+	CompileScripts: 6686.126ms
+	ImportOutOfDateAssets: 5329.932ms (4905.983ms without children)
+		ImportManagerImport: 419.737ms (2.897ms without children)
+			UpdateCategorizedAssets: 1.622ms
+		ReloadNativeAssets: 0.070ms
+		UnloadImportedAssets: 2.371ms
+		ReloadImportedAssets: 0.705ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.413ms
+		ImportSchedulerStart: 0.332ms
+	PostProcessAllAssets: 812.185ms
+		RaytracingShaderImportPostprocess 154.553ms
+		ComputeShaderImportPostprocess 94.178ms
+		XRBuildSystem.XRAssetImported 3.336ms
+		PostProcessCallbackCreateDeferredMaterials 0.077ms
+		ShaderAssetModifiedCallback 0.051ms
+		MonoPostProcessAllAssets: 557.888ms
+			AssetPostprocessor.OnPostprocessAllAssets 230.771ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 32.096ms
+			AssetCallbacks.OnPostprocessAllAssets 28.619ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 17.243ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 15.904ms
+			SyncVS.PostprocessSyncProject 10.034ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.149ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 2.873ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 2.474ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 2.282ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.711ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.630ms
+			AssetChangedListener.OnPostprocessAllAssets 1.562ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 1.432ms
+			AssetChangeDetector.OnPostprocessAllAssets 1.047ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.883ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.773ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.763ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.741ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.655ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.511ms
+			PostProcessor.OnPostprocessAllAssets 0.467ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 0.440ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.428ms
+			EnvironmentAssetPostprocessor.OnPostprocessAllAssets 0.390ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.387ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.353ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.337ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.298ms
+			AssetEvents.OnPostprocessAllAssets 0.274ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.270ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.256ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.252ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.171ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.154ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.150ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.149ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.124ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.118ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.084ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.071ms
+	PostAssetChangesProfiler: 16.926ms
+	UnloadStreamsBegin: 1.213ms
+	PersistCurrentRevisions: 0.357ms
+	GenerateScriptTypeHashes: 7.874ms
+	GenerateScriptTypeSerializationHashes: 13.219ms
+	Untracked: 15247.658ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 6.484ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-EscapeFaculdadeVR
+Worker ready: AssetImportWorkerHW0 0
+Unloading 253 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 10512 unused Assets / (39.4 MB). Loaded Objects now: 11329.
+Memory consumption went from 0.66 GB to 0.62 GB.
+Total: 39.942200 ms (FindLiveObjects: 0.797300 ms CreateObjectMapping: 0.365900 ms MarkObjects: 29.934800 ms  DeleteObjects: 8.597300 ms)
+
+Opening scene 'Assets/Scenes/BasicScene.unity'
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/BasicScene.unity'
+	Deserialize:            16.740 ms
+	Integration:            90.493 ms
+	Integration of assets:  0.022 ms
+	Thread Wait Time:       0.133 ms
+	Total Operation Time:   107.387 ms
+Unloading 9 unused Assets / (0.6 MB). Loaded Objects now: 11969.
+Memory consumption went from 0.62 GB to 0.62 GB.
+Total: 29.996300 ms (FindLiveObjects: 0.578800 ms CreateObjectMapping: 0.186600 ms MarkObjects: 28.884500 ms  DeleteObjects: 0.092700 ms)
+
+Opening scene 'Assets/Scenes/SampleScene.unity'
+Unloading 43 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/SampleScene.unity'
+	Deserialize:            48.787 ms
+	Integration:            239.793 ms
+	Integration of assets:  1.692 ms
+	Thread Wait Time:       0.004 ms
+	Total Operation Time:   290.277 ms
+Unloading 285 unused Assets / (192.1 KB). Loaded Objects now: 16014.
+Memory consumption went from 0.65 GB to 0.65 GB.
+Total: 32.028900 ms (FindLiveObjects: 0.985700 ms CreateObjectMapping: 0.228000 ms MarkObjects: 30.238400 ms  DeleteObjects: 0.273700 ms)
+
+Opening scene 'Assets/_EscapeFaculdade/Scenes/PrototipoInicial.unity'
+Unloading 127 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/_EscapeFaculdade/Scenes/PrototipoInicial.unity'
+	Deserialize:            8.789 ms
+	Integration:            35.882 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.014 ms
+	Total Operation Time:   44.687 ms
+Unloading 874 unused Assets / (26.2 MB). Loaded Objects now: 14008.
+Memory consumption went from 0.66 GB to 0.63 GB.
+Total: 35.458600 ms (FindLiveObjects: 0.959700 ms CreateObjectMapping: 0.295100 ms MarkObjects: 32.319900 ms  DeleteObjects: 1.587200 ms)
+
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.Camera:set_stereoTargetEye (UnityEngine.StereoTargetEyeMask)
+EscapeFaculdade.EditorTools.ProductionBaselineAudit:Capture (string) (at Assets/_EscapeFaculdade/Editor/ProductionBaselineAudit.cs:101)
+EscapeFaculdade.EditorTools.ProductionBaselineAudit:Run () (at Assets/_EscapeFaculdade/Editor/ProductionBaselineAudit.cs:87)
+
+(Filename: Assets/_EscapeFaculdade/Editor/ProductionBaselineAudit.cs Line: 101)
+
+PRODUCTION_BASELINE_AUDIT_COMPLETE C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Docs\Production\Evidence
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+EscapeFaculdade.EditorTools.ProductionBaselineAudit:Run () (at Assets/_EscapeFaculdade/Editor/ProductionBaselineAudit.cs:90)
+
+(Filename: Assets/_EscapeFaculdade/Editor/ProductionBaselineAudit.cs Line: 90)
+
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Killing ADB server in 1,0542396 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-ohtas-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-ohtas channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
