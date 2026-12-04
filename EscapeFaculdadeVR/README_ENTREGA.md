@@ -19,6 +19,10 @@ Escape room para Android com Google Cardboard. A campanha começa numa sala da f
 
 ## Projeto e validação
 
+### Jogar no Unity sem visor
+
+Abra `Assets/_EscapeFaculdade/Scenes/Game.unity` e inicie o Play Mode. Com a aba **Game** selecionada, mire com as setas ou segure o botão direito e mova o mouse. Use o clique esquerdo para confirmar o alvo sob o retículo. O deslocamento segue os marcadores de teleporte.
+
 O APK foi preparado como beta local. O Unity validou a cena e executou o fluxo em Play Mode. Instalação, sensores, estéreo, conforto, áudio no telefone e desempenho no aparelho dependem de uma sessão física. Parte da planta e dos ambientes foi composta para o jogo porque as referências cobrem trechos da faculdade.
 
 - [Estado e relatórios das etapas](Docs/Production/STATUS.md)

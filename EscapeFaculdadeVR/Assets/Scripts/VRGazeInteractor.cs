@@ -42,6 +42,9 @@ public class VRGazeInteractor : MonoBehaviour
 
     private void Update()
     {
+#if UNITY_EDITOR
+        AimInEditor();
+#endif
         RefreshFocus();
         bool confirm = false;
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -52,6 +55,35 @@ public class VRGazeInteractor : MonoBehaviour
         if (confirm)
             TryConfirm();
     }
+
+#if UNITY_EDITOR
+    private void AimInEditor()
+    {
+        if (UnityEngine.XR.XRSettings.isDeviceActive)
+            return;
+
+        Vector2 look = Vector2.zero;
+        var keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            look.x = (keyboard.rightArrowKey.isPressed ? 1f : 0f) -
+                (keyboard.leftArrowKey.isPressed ? 1f : 0f);
+            look.y = (keyboard.upArrowKey.isPressed ? 1f : 0f) -
+                (keyboard.downArrowKey.isPressed ? 1f : 0f);
+            look *= 90f * Time.unscaledDeltaTime;
+        }
+
+        var mouse = Mouse.current;
+        if (mouse != null && mouse.rightButton.isPressed)
+            look += mouse.delta.ReadValue() * .18f;
+        if (look == Vector2.zero)
+            return;
+
+        Vector3 angles = transform.localEulerAngles;
+        float pitch = Mathf.DeltaAngle(0f, angles.x) - look.y;
+        transform.localRotation = Quaternion.Euler(Mathf.Clamp(pitch, -80f, 80f), angles.y + look.x, 0f);
+    }
+#endif
 
     public void RefreshFocus()
     {
