@@ -12,7 +12,8 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | 04 — Referências e graybox | VALIDADO EDITOR | Catálogo privado, planta conceitual, sete áreas e 16 nós; cinco testes Play Mode aprovados; auditoria sem referências/scripts/materiais inválidos. Sem teste de dispositivo. |
 | 05 — Arquitetura modular | VALIDADO EDITOR | 16 prefabs + calibração, fonte Blender, FBX com escala/eixos/UV/triângulos conferidos; piloto real e comparação privada; cinco testes aprovados. Materiais provisórios. |
 | 06 — Mobiliário e props | VALIDADO EDITOR | 25 modelos, 26 prefabs e piloto mobiliado. Kit de refeitório revisado em montagem temporária. Cinco testes aprovados. |
-| 07–15 | PENDENTE | Próxima: texturas e materiais PBR, etapa 07. |
+| 07 — Texturas e materiais | VALIDADO EDITOR | 19 mapas originais e 22 materiais, vidro com collider, comparação privada e cinco testes aprovados. Estimativa ETC2 de 12,3 MiB com mipmaps. |
+| 08–15 | PENDENTE | Próxima: integração do mapa, etapa 08. |
 | 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
 
 ## Continuidade

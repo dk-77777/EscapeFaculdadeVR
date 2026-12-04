@@ -1,0 +1,159 @@
+{
+  "textureCount": 19,
+  "estimatedResidentBytesAndroidAllMips": 12932824,
+  "origin": "Original periodic value-noise textures. Reference colors estimated from supplied videos.",
+  "textures": [
+    {
+      "name": "Ochre_Base",
+      "kind": "color",
+      "size": 1024,
+      "androidMipsBytes": 699064,
+      "pngBytes": 136522,
+      "sha256": "37968424845897e0f1f084a78373d17f159b38c4b39099660d2ee8799064b917"
+    },
+    {
+      "name": "Ochre_Normal",
+      "kind": "normal",
+      "size": 1024,
+      "androidMipsBytes": 1398128,
+      "pngBytes": 358225,
+      "sha256": "7551d1392460c1b6ea547718d0a0706c51135ec75f626367b5caa07811c8a71d"
+    },
+    {
+      "name": "Ochre_Mask",
+      "kind": "mask",
+      "size": 1024,
+      "androidMipsBytes": 1398128,
+      "pngBytes": 286516,
+      "sha256": "f3395ae4d3e1af4330034ef90fae833160e51ff1557584e978575f514008298b"
+    },
+    {
+      "name": "Grey_Base",
+      "kind": "color",
+      "size": 1024,
+      "androidMipsBytes": 699064,
+      "pngBytes": 154123,
+      "sha256": "04fc3ea5244be4516cf4ebc93bb33a8f7d6477d27515e166233b82fd2344d60e"
+    },
+    {
+      "name": "Grey_Normal",
+      "kind": "normal",
+      "size": 1024,
+      "androidMipsBytes": 1398128,
+      "pngBytes": 461476,
+      "sha256": "461ffc3cb764a3cbdba36ead9b0cf68a7b2a8f5800f94d270b27a8627c259116"
+    },
+    {
+      "name": "Grey_Mask",
+      "kind": "mask",
+      "size": 1024,
+      "androidMipsBytes": 1398128,
+      "pngBytes": 337287,
+      "sha256": "3b630f29c6d9d4a6c2d5741fe34e5ca40688f952e556fe046bde18fb58445ff7"
+    },
+    {
+      "name": "Plaster_Base",
+      "kind": "color",
+      "size": 1024,
+      "androidMipsBytes": 699064,
+      "pngBytes": 105323,
+      "sha256": "967de0694a7aa344f12aa3f949556bb366c17bbfe43052f62ff92aba6924157d"
+    },
+    {
+      "name": "Plaster_Normal",
+      "kind": "normal",
+      "size": 1024,
+      "androidMipsBytes": 1398128,
+      "pngBytes": 665628,
+      "sha256": "53e66b240693a3b49686b6972c1e1ba9712e40270474b28aaf143bda6effa1ea"
+    },
+    {
+      "name": "Plaster_Mask",
+      "kind": "mask",
+      "size": 1024,
+      "androidMipsBytes": 1398128,
+      "pngBytes": 382100,
+      "sha256": "45948f56ad283e5469ad3990263be0e882b31962dc7bd713f3bd2fd46f30b651"
+    },
+    {
+      "name": "Ceiling_Base",
+      "kind": "color",
+      "size": 512,
+      "androidMipsBytes": 174776,
+      "pngBytes": 57261,
+      "sha256": "a4d681e459d256ce3904a9155348129bc35dc9d43bcf96e292c252a77680c571"
+    },
+    {
+      "name": "Ceiling_Normal",
+      "kind": "normal",
+      "size": 512,
+      "androidMipsBytes": 349552,
+      "pngBytes": 356779,
+      "sha256": "40724978b27c925735bc1a039b27dc270c7199ccfa0a5cf5ad9b3ec533e266e1"
+    },
+    {
+      "name": "Ceiling_Mask",
+      "kind": "mask",
+      "size": 512,
+      "androidMipsBytes": 349552,
+      "pngBytes": 146632,
+      "sha256": "9eca99a70ae1f0ee098da44e28c0c3364b2eb542f3f40c129de7b4ee178431f7"
+    },
+    {
+      "name": "Laminate_Base",
+      "kind": "color",
+      "size": 512,
+      "androidMipsBytes": 174776,
+      "pngBytes": 40922,
+      "sha256": "2e9caaa7b6d3759440b4d9843ebd282ef6025e0f0a290253641cf6ff46c433bc"
+    },
+    {
+      "name": "FineGrain_Base",
+      "kind": "color",
+      "size": 512,
+      "androidMipsBytes": 174776,
+      "pngBytes": 62813,
+      "sha256": "f43d9dd8354209839c50914b7ee04bb32348d16d527d087d06e0626efbe56777"
+    },
+    {
+      "name": "Brushed_Base",
+      "kind": "color",
+      "size": 512,
+      "androidMipsBytes": 174776,
+      "pngBytes": 22728,
+      "sha256": "a89ca17781f9c2bca1383405b70811a6ffb77801a0ef7ce0fd9c2e1273f0330b"
+    },
+    {
+      "name": "Brushed_Normal",
+      "kind": "normal",
+      "size": 512,
+      "androidMipsBytes": 349552,
+      "pngBytes": 43382,
+      "sha256": "d87ca974ff86a560bf16f19b780cbef51940b694e84db293821f84b1cef31655"
+    },
+    {
+      "name": "Brushed_Mask",
+      "kind": "mask",
+      "size": 512,
+      "androidMipsBytes": 349552,
+      "pngBytes": 40571,
+      "sha256": "e54afe5bbe043094b48b1d8ddd1ebdc18293eb092a311cf1250b7329ae6b5b5f"
+    },
+    {
+      "name": "Fabric_Base",
+      "kind": "color",
+      "size": 512,
+      "androidMipsBytes": 174776,
+      "pngBytes": 81842,
+      "sha256": "d9bfdc46af2e2e129808eba20e918417908652e7fedf64e60ccd9ded9f7a59ad"
+    },
+    {
+      "name": "Paper_Base",
+      "kind": "color",
+      "size": 512,
+      "androidMipsBytes": 174776,
+      "pngBytes": 52259,
+      "sha256": "d62156fecb610cc00adbe573e353596dc383e977032140dddc9f2194b7de8725"
+    }
+  ]
+}

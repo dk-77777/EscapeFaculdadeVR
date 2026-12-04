@@ -65,3 +65,7 @@ Calibração FBX assimétrica de eixos/escala aprovada, 16 prefabs com UV0/UV1 e
 ## Mobiliário — etapa 06
 
 25 modelos e 26 prefabs auditados com UV0/UV1, dimensões, triângulos e colisores. Piloto com 3.253 objetos, uma câmera, 198 colliders e zero scripts, referências ou materiais inválidos detectados. Comparação visual privada conferida. Cinco testes Play Mode passaram com saída 0, incluindo o percurso dos 16 nós com o mobiliário instalado. Evidence/06_playmode_results.xml, 06_editor_audit.json e 06_unity_inventory.json.
+
+## Materiais PBR — etapa 07
+
+Importadores ETC2, mipmaps, sRGB e Normal Map conferidos para 19 mapas. O raycast no piloto acertou o collider da folha fechada. A inspeção de 22 materiais e a auditoria da cena não detectaram materiais inválidos. Cinco testes Play Mode passaram, incluindo a rota dos 16 nós e as quatro regressões da vertical slice. Após ajuste somente nos pixels de três mapas de cor, o Editor reimportou e refez as capturas com saída 0. Evidence/07_material_audit.json, 07_editor_audit.json e 07_playmode_results.xml.

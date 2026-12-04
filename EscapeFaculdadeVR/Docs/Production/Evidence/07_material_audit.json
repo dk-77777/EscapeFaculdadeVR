@@ -1,0 +1,314 @@
+{
+    "materials": [
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/OchreFloor.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Ochre_Base.png",
+            "normalMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Ochre_Normal.png",
+            "packedMask": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Ochre_Mask.png",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.8600000143051147,
+            "repeatsPerMetre": {
+                "x": 1.0,
+                "y": 1.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Plaster.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Plaster_Base.png",
+            "normalMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Plaster_Normal.png",
+            "packedMask": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Plaster_Mask.png",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 1.0,
+            "repeatsPerMetre": {
+                "x": 1.0,
+                "y": 1.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/CeilingPanel.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Ceiling_Base.png",
+            "normalMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Ceiling_Normal.png",
+            "packedMask": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Ceiling_Mask.png",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 1.0,
+            "repeatsPerMetre": {
+                "x": 1.649999976158142,
+                "y": 1.649999976158142
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/CeilingRail.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/FineGrain_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.2800000011920929,
+            "repeatsPerMetre": {
+                "x": 2.0,
+                "y": 2.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Skirting.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/FineGrain_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.3400000035762787,
+            "repeatsPerMetre": {
+                "x": 1.649999976158142,
+                "y": 1.649999976158142
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Aluminium.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Base.png",
+            "normalMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Normal.png",
+            "packedMask": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Mask.png",
+            "metallic": 0.6299999952316284,
+            "smoothnessMultiplier": 0.8700000047683716,
+            "repeatsPerMetre": {
+                "x": 2.5999999046325684,
+                "y": 2.5999999046325684
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/RedBand.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/FineGrain_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.3400000035762787,
+            "repeatsPerMetre": {
+                "x": 3.0,
+                "y": 3.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/Laminate.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Laminate_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.6200000047683716,
+            "repeatsPerMetre": {
+                "x": 1.399999976158142,
+                "y": 1.399999976158142
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/Graphite.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/FineGrain_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.2800000011920929,
+            "repeatsPerMetre": {
+                "x": 4.0,
+                "y": 4.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/Steel.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Base.png",
+            "normalMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Normal.png",
+            "packedMask": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Mask.png",
+            "metallic": 0.6299999952316284,
+            "smoothnessMultiplier": 0.8299999833106995,
+            "repeatsPerMetre": {
+                "x": 2.5,
+                "y": 2.5
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/Blue.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/FineGrain_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.3799999952316284,
+            "repeatsPerMetre": {
+                "x": 3.0,
+                "y": 3.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/Paper.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Paper_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.20000000298023224,
+            "repeatsPerMetre": {
+                "x": 5.0,
+                "y": 5.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/BookRed.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Paper_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.23999999463558197,
+            "repeatsPerMetre": {
+                "x": 4.0,
+                "y": 4.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/BookGreen.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Paper_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.25999999046325684,
+            "repeatsPerMetre": {
+                "x": 4.0,
+                "y": 4.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Furniture/Screen.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.5,
+            "repeatsPerMetre": {
+                "x": 1.0,
+                "y": 1.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Surfaces/PolishedGrey.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Grey_Base.png",
+            "normalMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Grey_Normal.png",
+            "packedMask": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Grey_Mask.png",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.8500000238418579,
+            "repeatsPerMetre": {
+                "x": 1.0,
+                "y": 1.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Surfaces/TactileMetal.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Base.png",
+            "normalMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Normal.png",
+            "packedMask": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Brushed_Mask.png",
+            "metallic": 0.6299999952316284,
+            "smoothnessMultiplier": 0.7599999904632568,
+            "repeatsPerMetre": {
+                "x": 4.0,
+                "y": 4.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Surfaces/AcademicFabric.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Fabric_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.2199999988079071,
+            "repeatsPerMetre": {
+                "x": 3.5,
+                "y": 3.5
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Surfaces/SoftRubber.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/FineGrain_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.1599999964237213,
+            "repeatsPerMetre": {
+                "x": 5.0,
+                "y": 5.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Surfaces/NeutralPaper.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "Assets/_EscapeFaculdade/Art/Environment/Textures/Surface/Paper_Base.png",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.18000000715255737,
+            "repeatsPerMetre": {
+                "x": 5.0,
+                "y": 5.0
+            },
+            "transparent": false
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/Glass.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.6499999761581421,
+            "repeatsPerMetre": {
+                "x": 1.0,
+                "y": 1.0
+            },
+            "transparent": true
+        },
+        {
+            "path": "Assets/_EscapeFaculdade/Art/Environment/Materials/LightLens.mat",
+            "shader": "Universal Render Pipeline/Lit",
+            "baseMap": "",
+            "normalMap": "",
+            "packedMask": "",
+            "metallic": 0.0,
+            "smoothnessMultiplier": 0.36000001430511475,
+            "repeatsPerMetre": {
+                "x": 1.0,
+                "y": 1.0
+            },
+            "transparent": false
+        }
+    ],
+    "compressedTextures": 19,
+    "physicalGlassBlocksClosedDoor": true
+}

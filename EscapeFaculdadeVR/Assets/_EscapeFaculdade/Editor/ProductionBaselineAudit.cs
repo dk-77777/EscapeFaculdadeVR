@@ -65,6 +65,11 @@ namespace EscapeFaculdade.EditorTools
             RunScenes(new[] { ArchitecturePilotSetup.ScenePath }, "06");
         }
 
+        public static void RunSurfaces()
+        {
+            RunScenes(new[] { ArchitecturePilotSetup.ScenePath }, "07");
+        }
+
         private static void RunScenes(string[] paths, string prefix)
         {
             var report = new Report
