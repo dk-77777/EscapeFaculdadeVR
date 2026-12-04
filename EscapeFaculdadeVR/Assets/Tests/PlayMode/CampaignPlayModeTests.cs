@@ -59,6 +59,7 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(.4f);
         yield return Click(GameObject.Find("Cartao_LAB"));
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
+        Assert.AreEqual("Suspense",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
         Assert.IsFalse((bool)Call(manager,"TryCollectCard","LAB"));
         Assert.IsFalse((bool)Call(Component("Cartao_LAB","KeycardCollectible"),"TryCollect"));
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
@@ -140,6 +141,42 @@ public class CampaignPlayModeTests
         Assert.IsFalse(Solved("Keypad_Lab"));
     }
 
+    [UnityTest]
+    public IEnumerator ComfortAndAlertKeepStableNavigationAndBakedLighting()
+    {
+        const string preference="EscapeFaculdade.ReduceLightingChanges";
+        bool stored=PlayerPrefs.HasKey(preference);
+        int previous=PlayerPrefs.GetInt(preference,1);
+        try
+        {
+            var lighting=FindComponent("CampusLighting");
+            Assert.AreEqual("Normal",Get(lighting,"CurrentMood").ToString());
+            Assert.That(LightmapSettings.lightmaps.Length,Is.GreaterThan(0),"The campaign must load its baked lightmaps.");
+            yield return Travel("painel");
+            bool reduced=(bool)Get(lighting,"ReduceLightingChanges");
+            yield return Click(GameObject.Find("ConfortoDeLuz"));
+            Assert.AreEqual(!reduced,Get(lighting,"ReduceLightingChanges"));
+            var fill=GameObject.Find("Luz_Fill").GetComponent<Light>();
+            var guide=GameObject.Find("Luz_Guia_Hall").GetComponent<Light>();
+            float normal=fill.intensity;
+            var orientation=gaze.transform.rotation;
+            Call(lighting,"SetAlert");
+            yield return new WaitForSecondsRealtime(1.6f);
+            Assert.AreEqual("Alert",Get(lighting,"CurrentMood").ToString());
+            Assert.That(fill.intensity,Is.GreaterThan(.18f).And.LessThan(normal-.06f));
+            Assert.That(guide.intensity,Is.GreaterThan(.68f));
+            Assert.That(Quaternion.Angle(orientation,gaze.transform.rotation),Is.LessThan(.001f));
+            Assert.AreEqual(LightShadows.None,fill.shadows);
+            Assert.AreEqual(LightShadows.None,guide.shadows);
+            yield return Travel("start");
+        }
+        finally
+        {
+            if (stored) PlayerPrefs.SetInt(preference,previous);
+            else PlayerPrefs.DeleteKey(preference);
+        }
+    }
+
     private IEnumerator Travel(params string[] route)
     {
         foreach (string id in route)
@@ -160,7 +197,8 @@ public class CampaignPlayModeTests
     private IEnumerator Click(GameObject target,bool expected=true)
     {
         Assert.NotNull(target);
-        var collider=target.GetComponent<Collider>() ?? target.GetComponentInChildren<Collider>();
+        var collider=target.GetComponent<Collider>();
+        if (collider==null) collider=target.GetComponentInChildren<Collider>();
         Assert.NotNull(collider,"Missing collider "+target.name);
         Physics.SyncTransforms();
         gaze.transform.LookAt(collider.bounds.center);

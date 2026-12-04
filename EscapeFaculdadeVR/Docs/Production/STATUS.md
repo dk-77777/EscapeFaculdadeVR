@@ -15,7 +15,8 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | 07 — Texturas e materiais | VALIDADO EDITOR | 19 mapas originais e 22 materiais, vidro com collider, comparação privada e cinco testes aprovados. Estimativa ETC2 de 12,3 MiB com mipmaps. |
 | 08 — Mapa completo | VALIDADO EDITOR | Game.unity com sete áreas, pátio e navegação aprovada em cinco testes. Colisores, destinos e capturas conferidos. Progressão dos cartões ainda provisória. |
 | 09 — Gameplay da campanha | VALIDADO EDITOR | Quatro enigmas, três cartões distintos, terminal, vitória e reinício, com sete testes aprovados. Derrota testada sem IA. |
-| 10–15 | PENDENTE | Próxima: iluminação e direção artística, etapa 10. |
+| 10 — Iluminação | VALIDADO EDITOR | Três lightmaps, estados normal/suspense/alerta, controle de conforto, comparação visual e oito testes aprovados. |
+| 11–15 | PENDENTE | Próxima: interface, narrativa e acessibilidade, etapa 11. |
 | 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
 
 ## Continuidade

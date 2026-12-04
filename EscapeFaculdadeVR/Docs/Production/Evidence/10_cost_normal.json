@@ -1,0 +1,18 @@
+{
+    "corridorMedianRenderReadbackMs": 6.593200206756592,
+    "lights": 62,
+    "forcedPixelLights": 0,
+    "realtimeLights": 2,
+    "shadowedRealtimeLights": 0,
+    "bakedLights": 60,
+    "reflectionProbes": 2,
+    "lightProbes": 48,
+    "lightmapCount": 3,
+    "renderersWithLightmaps": 2609,
+    "lightmapResolutions": [
+        "512 × 512",
+        "512 × 512",
+        "256 × 256"
+    ],
+    "graphicsDevice": "Direct3D11"
+}

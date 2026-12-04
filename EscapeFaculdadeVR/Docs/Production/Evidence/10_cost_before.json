@@ -1,0 +1,14 @@
+{
+    "corridorMedianRenderReadbackMs": 11.582799911499023,
+    "lights": 1,
+    "forcedPixelLights": 0,
+    "realtimeLights": 1,
+    "shadowedRealtimeLights": 1,
+    "bakedLights": 0,
+    "reflectionProbes": 0,
+    "lightProbes": 0,
+    "lightmapCount": 0,
+    "renderersWithLightmaps": 0,
+    "lightmapResolutions": [],
+    "graphicsDevice": "Direct3D11"
+}
