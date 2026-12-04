@@ -1,0 +1,17 @@
+{
+  "file": "EscapeFaculdadeVR-1.0.0-beta.1.apk",
+  "bytes": 83976541,
+  "sha256": "e61c8ea7da8da7c09e507a306f7724316eb669dd9820efae0e7c7306e2628589",
+  "nativeEntries": [
+    "lib/arm64-v8a/libGfxPluginCardboard.so",
+    "lib/arm64-v8a/libUnityARFoundationAndroidXR.so",
+    "lib/arm64-v8a/libil2cpp.so",
+    "lib/arm64-v8a/libunity.so",
+    "lib/armeabi-v7a/libGfxPluginCardboard.so",
+    "lib/armeabi-v7a/libil2cpp.so",
+    "lib/armeabi-v7a/libunity.so"
+  ],
+  "matchedRestrictedEntries": [],
+  "zipEntryCount": 1193,
+  "devices": []
+}

@@ -122,16 +122,28 @@ namespace EscapeFaculdade.EditorTools
 
         public static void BuildCampaignQA()
         {
+            ValidateCampaign("14_project_validation.json");
+            Build(CampusIntegrationSetup.ScenePath, "EscapeFaculdadeVR-QA.apk", "14_build_result.json");
+        }
+
+        public static void BuildCampaignDelivery()
+        {
+            ValidateCampaign("15_project_validation.json");
+            Build(CampusIntegrationSetup.ScenePath, "EscapeFaculdadeVR-" + PlayerSettings.bundleVersion + ".apk",
+                "15_build_result.json", BuildOptions.None);
+        }
+
+        private static void ValidateCampaign(string validationFile)
+        {
             const string scene = CampusIntegrationSetup.ScenePath;
             var enabledScenes = EditorBuildSettings.scenes.Where(x => x.enabled).Select(x => x.path);
             if (!enabledScenes.SequenceEqual(new[] { scene }))
                 throw new InvalidOperationException("The Android campaign must contain Game.unity as its only enabled scene.");
             EditorSceneManager.OpenScene(scene, OpenSceneMode.Single);
-            Validate("14_project_validation.json");
-            Build(scene, "EscapeFaculdadeVR-QA.apk", "14_build_result.json");
+            Validate(validationFile);
         }
 
-        private static void Build(string scene, string filename, string reportName)
+        private static void Build(string scene, string filename, string reportName, BuildOptions options = BuildOptions.Development)
         {
             string output = Path.GetFullPath("Builds/Android/" + filename);
             Directory.CreateDirectory(Path.GetDirectoryName(output));
@@ -141,7 +153,7 @@ namespace EscapeFaculdade.EditorTools
                 scenes = new[] { scene },
                 locationPathName = output,
                 target = BuildTarget.Android,
-                options = BuildOptions.Development
+                options = options
             });
             Directory.CreateDirectory("Docs/Production/Evidence");
             File.WriteAllText("Docs/Production/Evidence/" + reportName,

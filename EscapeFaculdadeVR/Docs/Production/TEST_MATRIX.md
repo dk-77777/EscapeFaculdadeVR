@@ -106,3 +106,12 @@ Doze testes passaram no Editor. A suíte verificou alerta, tolerância após tel
 | Instalação, estéreo, orientação, acionamento e modo offline | NÃO VALIDADO | ADB sem aparelho |
 | CPU/GPU, FPS, térmica, memória e mistura de áudio no smartphone | NÃO VALIDADO | ADB sem aparelho |
 | Legibilidade no visor, conforto, duração e primeira partida de um novo usuário | NÃO VALIDADO | Sem sessão física de usuário |
+
+## APK beta de entrega — etapa 15
+
+| Caso | Resultado | Evidência |
+|---|---|---|
+| Android 1.0.0-beta.1, código 2, ARMv7 e ARM64 | APROVADO no build, 0 erros, 351 avisos | [Resultado](Evidence/15_build_result.json) e [manifesto do Android](Evidence/15_apk_badging.txt) |
+| Assinatura local de debug e SHA-256 | APROVADO, APK sem modo Development | [Assinatura](Evidence/15_apk_signature.txt) e [manifesto](Evidence/15_apk_manifest.json) |
+| Pacote com APK idêntico, capturas e documentação | APROVADO, 16 entradas, hash do APK conferido dentro do ZIP | [Inventário](Evidence/15_delivery_archive.json) |
+| Instalação e execução em aparelho | NÃO VALIDADO | ADB sem aparelho conectado durante a verificação |

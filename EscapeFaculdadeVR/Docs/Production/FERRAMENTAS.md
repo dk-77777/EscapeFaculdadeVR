@@ -31,6 +31,13 @@ Na raiz Git, executar `Tools/Production/audit_repository.py` com Python 3. Ele g
 
 Na raiz Unity, executar o Editor com `-batchmode -quit -projectPath <raiz-Unity> -executeMethod EscapeFaculdade.EditorTools.ProductionBaselineAudit.Run -logFile <log-local>`. Sem `-nographics` para permitir captura. O utilitário abre as três cenas sem salvá-las, registra componentes/referências/material e tenta capturar o protótipo com câmera temporária. Captura monoscópica não valida estéreo nem conforto no aparelho. A lista de métodos de eventos é inventário, não prova de execução dos listeners.
 
+## Uso durante a produção e a entrega
+
+- Blender CLI com bpy produziu os kits de arquitetura e mobiliário. Python gerou as texturas PBR e, com NumPy, o áudio original. Os assets foram importados, integrados e revisados no Unity.
+- Impeccable orientou a interface da etapa 11. O Unity Test Framework verificou o fluxo por retículo e as regressões. As capturas de Play Mode mostram a saída monoscópica do Editor.
+- A avaliação do ECC, apoiada pela descoberta de skills existentes, orientou os checkpoints e a comparação controlada da etapa 14. O [registro das práticas adotadas](WORKFLOW_ECONOMIA.md) identifica as recomendações usadas e a lacuna de medição de créditos.
+- Unity CLI, ADB, aapt e apksigner foram usados para compilar e verificar os APKs. O ADB não listou smartphone durante as verificações. Blender e Unity MCP só seriam necessários para operações interativas compatíveis com cada etapa.
+
 ## Atualizações das etapas 02–05
 
 Os módulos Android SDK/NDK/OpenJDK ausentes no inventário inicial foram instalados pelo Unity Hub na etapa 02 e usados nos APKs reais. Ver 02_RELATORIO.md; não continuam ausentes. `adb` não encontrou aparelho conectado; o usuário definiu compatibilidade ampla sem smartphone obrigatório.

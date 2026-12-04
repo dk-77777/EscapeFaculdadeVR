@@ -20,8 +20,8 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | 12 — Áudio e efeitos | VALIDADO EDITOR | 20 clipes originais, troca de ambiente, trilha por estado, volume persistente e leitores auditados em dez testes Play Mode. Áudio físico pendente. |
 | 13 — Professor provisório | VALIDADO EDITOR | Patrulha, alerta, perseguição, salas seguras e retorno, com 12 testes Play Mode aprovados. Balanceamento físico pendente. |
 | 14 — Otimização e QA | VALIDADO EDITOR e APK de QA gerado | 12 testes aprovados após correção de legenda, benchmark local, dupla ABI e assinatura verificada. QA físico NÃO VALIDADO. |
-| 15 — Entrega | PENDENTE | Próxima: APK beta da campanha com a correção de legenda e documentação de entrega. |
-| 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
+| 15 — Entrega | APK BETA GERADO E VERIFICADO | `1.0.0-beta.1`, ARMv7 e ARM64, assinatura de debug e pacote local conferidos. Execução em aparelho NÃO VALIDADA. |
+| 16 — Professor definitivo | ADIADO | A versão de entrega integra apenas o professor provisório. |
 
 ## Continuidade
 
@@ -31,6 +31,6 @@ Branch local: `codex/auditoria-backup-20261204`.
 Commit inicial: `4edb9cb59768f4ca5792c16b365cc44fa27cbf1e`.
 Backup: `C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR_Backups/20261204_prompt01/`.
 
-Consultar os relatórios 01–05, TEST_MATRIX.md, MIGRACAO_REVERSIVEL.md e FERRAMENTAS.md antes de retomar. Manter originais, história, enigmas e GUIDs. Base Cardboard operacional no Editor e APK; modelo de smartphone não definido por decisão do usuário. Prosseguir no Editor com compatibilidade ampla e sem alegar validação física.
+Consultar os relatórios 01–15, TEST_MATRIX.md, MIGRACAO_REVERSIVEL.md e FERRAMENTAS.md antes de retomar. O APK beta e as instruções de instalação estão no [manual de entrega](../../README_ENTREGA.md). A campanha e o professor provisório foram testados em Play Mode. O próximo marco é executar a matriz no aparelho Android e visor disponíveis, sem fixar um modelo único.
 
-Pendências herdadas: referências de UI do template (8 no rig inativo do protótipo, 31 na SampleScene) e avisos de serviços/licenciamento. A vertical slice passou em Play Mode na etapa 03; campanha completa, dispositivo e desempenho ainda não validados. Não generalizar o resultado da slice ao jogo completo.
+O protótipo e a SampleScene preservados têm referências antigas do template. A lista Android da campanha contém apenas `Game.unity`. Os avisos de serviços, licenciamento e amostra XR Hands constam dos relatórios. O desempenho no smartphone permanece sem medição.
