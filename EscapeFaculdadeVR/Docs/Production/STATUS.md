@@ -7,7 +7,7 @@ Fonte oficial: `Planning/00_LEIA_PRIMEIRO.md`, regras globais e prompts numéric
 | Etapa | Estado | Evidência / condição |
 |---|---|---|
 | 01 — Auditoria e backup | VALIDADO EDITOR no escopo de auditoria | Backup completo verificado; 1472 arquivos conferidos; Unity 6000.6.7f1 importou/compilou e executou auditoria com retorno 0; três cenas inspecionadas; captura gerada. Não comprova gameplay ou headset. |
-| 02 — Android/Cardboard | IMPLEMENTADO apenas diagnóstico inicial; gate PENDENTE | Cardboard ausente; SDK/NDK/OpenJDK padrão ausentes. Verificação de ambiente em andamento. Nenhum loader/pacote alterado. |
+| 02 — Android/Cardboard | VALIDADO EDITOR e APK gerado | Protótipo real, 95.570.602 bytes, ARMv7+ARM64, build Succeeded com zero erros; uma câmera/listener ativos, Project Validation sem erros e captura inspecionada. Sem validação em aparelho. |
 | 03–15 | PENDENTE | Dependem do APK mínimo e dos gates anteriores. |
 | 16 — Professor definitivo | ADIADO | Fora do escopo; apenas proxy futuro. |
 

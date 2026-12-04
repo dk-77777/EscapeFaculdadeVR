@@ -20,4 +20,19 @@ Ambiente: Windows local, Unity 6000.6.7f1, Direct3D11, target ativo StandaloneWi
 | B14 | Conforto/legibilidade/performance smartphone | NÃO VALIDADO | Aparelho/visor não testados |
 | B15 | Campanha, 4 puzzles, 3 cartões, IA, vitória/reset | PENDENTE | Não integrados à cena atual |
 
+## Infraestrutura Android/Cardboard — etapa 02
+
+| ID | Caso | Resultado | Evidência |
+|---|---|---|---|
+| A01 | Instalação de módulos no Editor existente | APROVADO, Hub concluiu | 02_android_module_install.log |
+| A02 | Importação Cardboard v1.36.0 e configuração | APROVADO, Editor retorno 0 | 02_cardboard_setup.log; lock com hash da tag |
+| A03 | Primeiro APK HelloCardboard ARM64 | GERADO; 1 erro de callback e 360 avisos | 02_build_result.json; log local identificado em 02_RELATORIO.md |
+| A04 | Correção do callback incompatível | APROVADO no novo build: zero erros | DECISOES.md; 02_prototype_build_result.json |
+| A05 | Project Validation Android | APROVADO, zero erros; um aviso de sample Hands | 02_project_validation.json |
+| A06 | Exclusividade de câmera/listener e loaders por plataforma | APROVADO, 1 ativo cada; Cardboard Android/OpenXR Standalone | 02_project_validation.json |
+| A07 | APK do protótipo com ARMv7 e ARM64 | APROVADO: Succeeded, zero erros, 351 avisos | 02_apk_badging.txt; 02_apk_manifest.json |
+| A08 | Captura técnica/abertura da cópia | EXECUTADO, sem scripts ausentes/material inválido detectado | 02_editor_audit.json; 02_prototype_baseline.png |
+| A09 | Originais preservados | APROVADO, git diff baseline nas três cenas sem diferenças | 02_RELATORIO.md |
+| A10 | Sensores, estéreo, visor, confirmação física, performance | NÃO VALIDADO; não bloquear trabalho de Editor por modelo indefinido | DECISOES.md, orientação do usuário |
+
 Nenhum teste funcional foi substituído por leitura de código. A auditoria não limpa referências ou corrige gameplay fora do escopo do Prompt 01.

@@ -2,6 +2,8 @@
 
 Inventário em 2026-12-04. Ferramentas disponíveis não significam conectividade validada.
 
+Atualização na etapa 02: os componentes ausentes foram instalados com sucesso pelo CLI do Unity Hub, sem trocar o Editor. Verificados Java Temurin 17.0.18+8, NDK r27c (27.2.12479018), plataformas SDK 34/36/37.0 e ADB operacional. `adb devices -l` retornou lista vazia. A ausência registrada na tabela abaixo corresponde ao início da auditoria, não ao estado após a instalação.
+
 | Recurso | Capacidade e resultado | Etapas |
 |---|---|---|
 | Git  / GitHub MCP | Repositório existente localizado pelo conector; fetch real por Git. Branch local `codex/auditoria-backup-20261204`. Sem push automático conforme Planning/00_LEIA_PRIMEIRO.md. | Todas |

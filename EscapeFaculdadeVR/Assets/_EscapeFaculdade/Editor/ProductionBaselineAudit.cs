@@ -36,6 +36,17 @@ namespace EscapeFaculdade.EditorTools
 
         public static void Run()
         {
+            RunScenes(new[] { "Assets/Scenes/BasicScene.unity", "Assets/Scenes/SampleScene.unity",
+                "Assets/_EscapeFaculdade/Scenes/PrototipoInicial.unity" }, "01");
+        }
+
+        public static void RunCardboard()
+        {
+            RunScenes(new[] { "Assets/_EscapeFaculdade/Scenes/Escape_Cardboard_Prototype.unity" }, "02");
+        }
+
+        private static void RunScenes(string[] paths, string prefix)
+        {
             var report = new Report
             {
                 unityVersion = Application.unityVersion,
@@ -44,8 +55,7 @@ namespace EscapeFaculdade.EditorTools
             };
             string output = Path.GetFullPath("Docs/Production/Evidence");
             Directory.CreateDirectory(output);
-            foreach (string path in new[] { "Assets/Scenes/BasicScene.unity",
-                "Assets/Scenes/SampleScene.unity", "Assets/_EscapeFaculdade/Scenes/PrototipoInicial.unity" })
+            foreach (string path in paths)
             {
                 var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
                 var item = new SceneReport { path = path };
@@ -82,15 +92,15 @@ namespace EscapeFaculdade.EditorTools
                 }
                 item.scripts.Sort(StringComparer.Ordinal);
                 report.scenes.Add(item);
-                if (path.EndsWith("PrototipoInicial.unity") &&
+                if (path.Contains("_EscapeFaculdade/Scenes/") &&
                     SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
-                    Capture(output);
+                    Capture(output, prefix + "_prototype_baseline.png");
             }
-            File.WriteAllText(Path.Combine(output, "01_editor_audit.json"), JsonUtility.ToJson(report, true));
+            File.WriteAllText(Path.Combine(output, prefix + "_editor_audit.json"), JsonUtility.ToJson(report, true));
             Debug.Log("PRODUCTION_BASELINE_AUDIT_COMPLETE " + output);
         }
 
-        private static void Capture(string output)
+        private static void Capture(string output, string filename)
         {
             // Temporary review camera; production rig and scene files remain untouched.
             var review = new GameObject("Baseline review camera");
@@ -109,7 +119,7 @@ namespace EscapeFaculdade.EditorTools
                 RenderTexture.active = target;
                 texture.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
                 texture.Apply();
-                File.WriteAllBytes(Path.Combine(output, "01_prototype_baseline.png"), texture.EncodeToPNG());
+                File.WriteAllBytes(Path.Combine(output, filename), texture.EncodeToPNG());
             }
             finally
             {

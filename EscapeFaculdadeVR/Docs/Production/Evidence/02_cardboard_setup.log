@@ -1,0 +1,657 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 18004)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 6880)
+VBCSCompiler prewarm took 78.14 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.7f1 (b22767f04f04) revision 11675495'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-ohtas" at "2026-12-04T10:48:07.9004382Z"
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'pt' Physical Memory: 16310 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-04T10:48:07Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 15460, path: "C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              8be697fe928a41cebb85387d470e14be
+  Correlation Id:          6818742b77227bb369410708ac62f444
+  External correlation Id: 3487960136237654187
+  Machine Id:              bjhb/R+01DYN5S9ju+r/+38IuNo=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-ohtas" (connect: 0.00s, validation: 0.00s, handshake: 0.17s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-ohtas-notifications" at "2026-12-04T10:48:08.0745913Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674271868750-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.18s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe
+-batchmode
+-nographics
+-quit
+-projectPath
+C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR
+-executeMethod
+EscapeFaculdade.EditorTools.CardboardAndroidSetup.Configure
+-logFile
+C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR_Backups\20261204_prompt01\unity-cardboard-setup.log
+Successfully changed project path to: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR
+C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [15400]  Target information:
+
+Player connection [15400]  * "[IP] 192.168.15.79 [Port] 55504 [Flags] 2 [Guid] 536111945 [EditorId] 536111945 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-5JTN1C1) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15400]  * "[IP] 172.26.208.1 [Port] 55504 [Flags] 2 [Guid] 536111945 [EditorId] 536111945 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-5JTN1C1) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Unable to join player connection multicast group (err: 10042).
+Unable to join player connection alternative multicast group (err: 10042).
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-16752" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVRUnity Data Store running and initialised
+Refreshing native plugins compatible for Editor in 3.21 ms, found 0 plugins.
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.7f1 (b22767f04f04)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56752
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.008204 seconds.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.288 seconds
+Domain Reload Profiling: 2061ms
+	BeginReloadAssembly (161ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (17ms)
+	initialDomainReloadingComplete (96ms)
+	LoadAllAssembliesAndSetupDomain (492ms)
+		LoadAssemblies (158ms)
+		TypeCache.Refresh (335ms)
+			TypeCache.ScanAssembly (313ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (1290ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (15ms)
+			BeforeProcessingInitializeOnLoad (138ms)
+			ProcessInitializeOnLoadAttributes (148ms)
+			ProcessInitializeOnLoadMethodAttributes (696ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 79 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.assistant@2.21.0-pre.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ai.assistant@a0bce5f1cc56)
+    com.unity.ai.inference@2.6.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ai.inference@9a123aee5df7)
+    com.unity.ide.rider@3.1.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.learn.iet-framework@6.0.7 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.learn.iet-framework@96330db47073)
+    com.unity.pipeline@0.9.0-exp.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.pipeline@f311b58065e4)
+    com.unity.xr.androidxr-openxr@1.4.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.androidxr-openxr@793ce1cdf6ce)
+    com.unity.xr.arfoundation@6.6.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.arfoundation@d57b0b4d336a)
+    com.unity.xr.compositionlayers@2.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.compositionlayers@4101f28daab7)
+    com.unity.xr.core-utils@2.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.core-utils@a8b900321199)
+    com.unity.xr.hands@1.9.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.hands@aec06f9cdb0b)
+    com.unity.xr.interaction.toolkit@3.6.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.interaction.toolkit@530ce2e6c59e)
+    com.unity.xr.management@4.7.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.meta-openxr@2.6.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.meta-openxr@20c9b19f5e28)
+    com.unity.xr.openxr@1.18.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.openxr@b5b77b4027be)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.settings-manager@2.1.1 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.settings-manager@0b8638c5ce86)
+    com.unity.performance.profile-analyzer@1.4.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.performance.profile-analyzer@5491650411cd)
+    com.unity.testtools.codecoverage@1.3.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.testtools.codecoverage@19a841221620)
+    com.unity.dt.app-ui@2.2.4 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.dt.app-ui@8606a9847e5b)
+    com.unity.searcher@4.9.5 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.feature.development@1.0.2 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.feature.development@767aadbc6eb7)
+    com.unity.render-pipelines.universal@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.render-pipelines.universal@ffe395a3a1d1)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ugui@2.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ugui@eb824e41fbc7)
+    com.unity.mathematics@1.4.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.mathematics@8306a64d0cd6)
+    com.unity.collections@6.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.collections@4920e8897b5a)
+    com.unity.editorcoroutines@6.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.editorcoroutines@8cd72baa102a)
+    com.unity.render-pipelines.core@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.render-pipelines.core@13460d8ea9e5)
+    com.unity.shadergraph@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.shadergraph@8b7e693cdbfe)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.test-framework@1.8.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.test-framework@ee3fe9477490)
+    com.unity.burst@2.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.2d.sprite@752945c75a6f)
+    com.unity.test-framework.performance@6.6.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.test-framework.performance@e8b39e3ef3d9)
+    com.unity.graph-authoring@1.0.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.ext.nunit@2.1.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+  Git packages:
+    com.google.xr.cardboard@https://github.com/googlevr/cardboard-xr-plugin.git#v1.36.0 (location: C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.google.xr.cardboard@7fb2c0e438d2)
+[Subsystems] Looking for new subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.google.xr.cardboard@7fb2c0e438d2
+[Subsystems] Novel subsystem found at Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Assets
+[Subsystems] Discovering subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.google.xr.cardboard@7fb2c0e438d2
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] Discovering subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.arfoundation@d57b0b4d336a
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  displays in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'meshings' descriptors matched in Library/PackageCache/com.unity.xr.arfoundation@d57b0b4d336a/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.meta-openxr@20c9b19f5e28
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] No descriptors matched for  inputs in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] No descriptors matched for  displays in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'meshings' descriptors matched in Library/PackageCache/com.unity.xr.meta-openxr@20c9b19f5e28/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\PackageCache\com.unity.xr.openxr@b5b77b4027be
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.unity.xr.openxr@b5b77b4027be/Runtime/UnitySubsystemsManifest.json.
+[Package Manager] Done registering packages in 0.05 seconds
+AcceleratorClientConnectionCallback - disconnected - :0
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Refreshing native plugins compatible for Editor in 16.45 ms, found 12 plugins.
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR
+DisplayProgressbar: Compiling Scripts
+ExitCode: 4 Duration: 0s906ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+[1650/2197  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.53 seconds), 1 items updated, 1649 evaluated
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR
+ExitCode: 0 Duration: 2s607ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR
+ExitCode: 0 Duration: 5s81ms
+Finished compiling graph: 2201 nodes, 53354 flattened edges (42272 ToBuild, 372 ToUse), maximum node priority 2963
+[1057/2197  0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp
+[1649/2197  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[2193/2197  3s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[2194/2197  0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 152 defines and 451 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[2195/2197  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[2196/2197  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (5.05 seconds), 6 items updated, 2197 evaluated
+AssetDatabase: script compilation time: 10.008646s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: '3804c8c0da23d1ae10a1b7b57f10e75e') in 0.012 seconds [static dependencies only]. Details - ImportResultOutputID=054c890a8f4b6dddbea933bc5e4b7df4 DependenciesID=e72fb08ee7971a51789c243e57e0f342 StaticDependenciesID=5d608f0e538894323a4fe6d983686c77 
+Importing 'GUID: f6db19cfef9b74e41aa9ad40495783dd - Path: Assets/Plugins' with importer (DefaultImporter)
+Imported 'GUID: f6db19cfef9b74e41aa9ad40495783dd' -> (Import Result ID: 'f79b4b6b9017f7b8aba897094ff8c5b8') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=84400a650347ed44b07d4392e3dda350 DependenciesID=6141f825ec383f94ece8756c9c50d24c StaticDependenciesID=9b5e972e61e3a7117b0574d743c23009 
+Importing 'GUID: ab8e478b03695774bbaa8b49938b1eed - Path: Assets/Plugins/Android' with importer (DefaultImporter)
+Imported 'GUID: ab8e478b03695774bbaa8b49938b1eed' -> (Import Result ID: '3157e80c5fddfed2197b2c2710324503') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=55e0e908bc8eabdfb300714fa365810c DependenciesID=0b069fa339a6d843c7ebf00935337fc9 StaticDependenciesID=246336d0383926e248d8d3bdd52b3182 
+Refreshing native plugins compatible for Editor in 18.45 ms, found 12 plugins.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 14.80 ms, found 12 plugins.
+Start HTTP server: port:7800
+Pipeline: Descriptor written to C:\Users\ohtas\Documents\ChatGPT\EscapeFaculdadeVR\EscapeFaculdadeVR\Library\Pipeline\.unity-pipeline-port
+Starting new worker id: 0 with log in C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Logs/AssetImportWorkerHW0.log
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  4.201 seconds
+Domain Reload Profiling: 8797ms
+	BeginReloadAssembly (2360ms)
+		DisableScriptedObjects (1878ms)
+		CreateAndSetChildDomain (299ms)
+	RebuildCommonClasses (11ms)
+	RebuildNativeTypeToScriptingClass (17ms)
+	initialDomainReloadingComplete (130ms)
+	LoadAllAssembliesAndSetupDomain (2079ms)
+		LoadAssemblies (1310ms)
+		TypeCache.Refresh (499ms)
+			TypeCache.ScanAssembly (475ms)
+		AnalyzeDomain (137ms)
+			BuildScriptInfoCaches (124ms)
+			ResolveRequiredComponents (10ms)
+	FinalizeReload (4202ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (12ms)
+			BeforeProcessingInitializeOnLoad (213ms)
+			ProcessInitializeOnLoadAttributes (2573ms)
+			ProcessInitializeOnLoadMethodAttributes (544ms)
+			AfterProcessingInitializeOnLoad (16ms)
+			EditorAssembliesLoaded (3ms)
+		AwakeInstancesAfterBackupRestoration (37ms)
+Importing 'GUID: 0000000000000000b000000000000000 - Path: ProjectSettings/EditorBuildSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 0000000000000000b000000000000000' -> (Import Result ID: '8cdcd339fbbe734b09cba8c1b8b8b564') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=0a89a5c5f492143e0fa186859e17ba6f DependenciesID=f5c4ef85eb676cb43c6ae3651ba183d2 StaticDependenciesID=145130416f5264cc1e163c388604b5b2 
+Importing 'GUID: 06375577f677e2c4f8575bdf1f5b54cb - Path: Assets/Plugins/Android/gradleTemplate.properties' with importer (DefaultImporter)
+Imported 'GUID: 06375577f677e2c4f8575bdf1f5b54cb' -> (Import Result ID: '1cf80a5f33f3e48c3710cf99412e5515') in 0.117 seconds [static dependencies only]. Details - ImportResultOutputID=068adde81715bb31e106e6a8280cea71 DependenciesID=e27054c6a991e37ca82275067088718d StaticDependenciesID=a2a13a8e85bb8b0d962713cbba72e68a 
+Importing 'GUID: 9e73bb09c7d631548830d01bb619fe55 - Path: Assets/Plugins/Android/mainTemplate.gradle' with importer (DefaultImporter)
+Imported 'GUID: 9e73bb09c7d631548830d01bb619fe55' -> (Import Result ID: '307f2986add77aeecee3498eb8d68cef') in 0.018 seconds [static dependencies only]. Details - ImportResultOutputID=ad97e9868e5911ab1c94ea8100135079 DependenciesID=9e6631a470530f8b606c2f51399c7a66 StaticDependenciesID=9200af00cc469cd42e49047fc99a0f95 
+Refreshing native plugins compatible for Editor in 22.05 ms, found 12 plugins.
+
+Asset Pipeline Refresh (id=47ccc648445b5254dabf046f2e8a1fbd): Total: 23.660 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=6 (actual=6, local cache=0, cache server=0)
+		Asset DB Process Time: managed=4 ms, native=7031 ms
+		Asset DB Callback time: managed=1452 ms, native=130 ms
+		Scripting: domain reloads=1, domain reload time=4803 ms, compile time=10010 ms, other=227 ms
+		Project Asset Count: scripts=2650, non-scripts=5719
+		Asset File Changes: new=5, changed=6, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 60.419ms
+	ApplyChangesToAssetFolders: 1.194ms
+	Scan: 800.404ms
+	Collect global state as custom dependencies: 31.265ms
+	OnSourceAssetsModified: 0.817ms
+	CategorizeScriptCompilationAssets: 290.306ms
+	ProcessAssetsWithTransientArtifactChanges: 141.043ms
+	CategorizeAssets: 290.276ms
+	CompileScripts: 10010.126ms
+	ImportOutOfDateAssets: 4444.553ms (4260.236ms without children)
+		ImportManagerImport: 174.911ms (3.337ms without children)
+			UpdateCategorizedAssets: 0.145ms
+		ReloadNativeAssets: 0.148ms
+		UnloadImportedAssets: 3.795ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 4.790ms
+		ImportSchedulerStart: 0.641ms
+	PostProcessAllAssets: 1656.444ms
+		XRBuildSystem.XRAssetImported 6.025ms
+		VersionControlSettings.HiddenFilePostprocess 0.373ms
+		PostProcessCallbackCreateDeferredMaterials 0.112ms
+		ShaderAssetModifiedCallback 0.054ms
+		MonoPostProcessAllAssets: 1449.079ms
+			SyncVS.PostprocessSyncProject 437.911ms
+			AssetPostprocessor.OnPostprocessAllAssets 437.431ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 58.974ms
+			AssetCallbacks.OnPostprocessAllAssets 39.440ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 38.057ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 21.159ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 11.089ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 4.171ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 3.582ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.957ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.864ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 2.715ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 2.133ms
+			AssetChangedListener.OnPostprocessAllAssets 1.879ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.682ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 1.527ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 1.138ms
+			AssetChangeDetector.OnPostprocessAllAssets 1.074ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.954ms
+			SkillsProjectAssetPostprocessor.OnPostprocessAllAssets 0.830ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.814ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.720ms
+			AssetEvents.OnPostprocessAllAssets 0.720ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.678ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.638ms
+			EnvironmentAssetPostprocessor.OnPostprocessAllAssets 0.571ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.559ms
+			PostProcessor.OnPostprocessAllAssets 0.546ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.475ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.439ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.339ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.321ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.308ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.275ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.247ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.176ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.176ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.174ms
+			TrackSelectedAssetsProcessor.OnPostprocessAllAssets 0.139ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.123ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.095ms
+	PostAssetChangesProfiler: 32.642ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.418ms
+	UnloadStreamsBegin: 1.502ms
+	PersistCurrentRevisions: 0.892ms
+	GenerateScriptTypeHashes: 10.680ms
+	GenerateScriptTypeSerializationHashes: 17.492ms
+	Untracked: 5831.788ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 8.301ms
+Initializing Unity extensions:
+Worker ready: AssetImportWorkerHW0 0
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-EscapeFaculdadeVR
+Unloading 235 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 10484 unused Assets / (16.5 MB). Loaded Objects now: 11337.
+Memory consumption went from 0.63 GB to 0.62 GB.
+Total: 68.429300 ms (FindLiveObjects: 0.704000 ms CreateObjectMapping: 1.074000 ms MarkObjects: 52.502600 ms  DeleteObjects: 13.461800 ms)
+
+DisplayProgressbar: Copying samples files
+[ScriptCompilation] Requested script compilation because: Assembly Definition File(s) changed
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Importing 'GUID: 005d7808573f45545956614689c0e065 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity' with importer (DefaultImporter)
+Imported 'GUID: 005d7808573f45545956614689c0e065' -> (Import Result ID: 'ab1d9a69ef83077861f6fa9e1fc39da9') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=decbefcc7590212cc6e37c199ef4d212 DependenciesID=0bb475c1387284a977a3dda7202af187 StaticDependenciesID=f75c8dacf47e565696fcad2ce328c78a 
+Importing 'GUID: cc9fba50f1834d941ad2df6725703751 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0' with importer (DefaultImporter)
+Imported 'GUID: cc9fba50f1834d941ad2df6725703751' -> (Import Result ID: '0fc410a83f3fa8f2cb7e855640640043') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=094cc84e59513cfbfd52e1992e788f01 DependenciesID=5b5d4152eff7d9176d2fd2c1cfb37353 StaticDependenciesID=258142573aaa1858f3f774f729105af9 
+Importing 'GUID: 6cea7389507b981489796b81d78021fc - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard' with importer (DefaultImporter)
+Imported 'GUID: 6cea7389507b981489796b81d78021fc' -> (Import Result ID: '1cfbe61d865d9a1391fce3131d1c9f72') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=c5a07363aa2478e240cb4c13c40f95f4 DependenciesID=3527a35d00be8356bd10265be361e897 StaticDependenciesID=a4d2cc8cf59c87d38fbb624d9d56076a 
+Importing 'GUID: 100b6e7cd642840158178c0b6bfa29d1 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scripts' with importer (DefaultImporter)
+Imported 'GUID: 100b6e7cd642840158178c0b6bfa29d1' -> (Import Result ID: 'cef3d5d2e4b149236ebfdf10f67990e5') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=f8a04a434a1fcda1061eea898a8d8298 DependenciesID=2b4de47e9de9e0dd2df527f3decfc329 StaticDependenciesID=b938aa3f34549ae4a878ba3539c69150 
+Importing 'GUID: e360c35f5834342bd8dbf7077a361cac - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Textures' with importer (DefaultImporter)
+Imported 'GUID: e360c35f5834342bd8dbf7077a361cac' -> (Import Result ID: 'e2ffddfbf6bd72c6d37a25d8d69426e0') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=b3814b4773e4ecc832ff63b0bfacfda4 DependenciesID=c4907b522e7ee099d27a711681929822 StaticDependenciesID=13227a070b7dffe6af432a7e8ae40cd7 
+Importing 'GUID: 6532d9b74af7e42dd9bfe5affd1bba03 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scenes' with importer (DefaultImporter)
+Imported 'GUID: 6532d9b74af7e42dd9bfe5affd1bba03' -> (Import Result ID: 'bff1055a9ffad27a08788774fb18606a') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=9865ac6626b0a17f0867f71528e67ac8 DependenciesID=3a6ab925638f915a9a733155971a6fda StaticDependenciesID=d18a533522015e268c8e72dc93d65859 
+Importing 'GUID: 5ef0e8bf68bf74d4da3cee3da9b1d2e9 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Environments' with importer (DefaultImporter)
+Imported 'GUID: 5ef0e8bf68bf74d4da3cee3da9b1d2e9' -> (Import Result ID: '839aa257b7832faac11a0d2767a89712') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=28311dd6b88569db77b73e646c08e9a6 DependenciesID=8137f2c2edb83341f90927addcf44be8 StaticDependenciesID=7eb5dbd57d2aa360b70a88eb8cd933af 
+Importing 'GUID: af4d2b635db24449d93f9d8647261c2e - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models' with importer (DefaultImporter)
+Imported 'GUID: af4d2b635db24449d93f9d8647261c2e' -> (Import Result ID: '449e4445d5c87f8ab96b8131558dd6b4') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=ea351375953ebf1655f29784cbe9a86b DependenciesID=136743acfe880d9e1f3d53bec0ad25a5 StaticDependenciesID=c3735c8c28f214e4c01dd6d425384783 
+Importing 'GUID: c005ef73dcba345e8aa4e53a907eaab5 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Materials' with importer (DefaultImporter)
+Imported 'GUID: c005ef73dcba345e8aa4e53a907eaab5' -> (Import Result ID: '16d61f28014cfb77cf257c7607110947') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=a624c83df339a01520dbe075cd398585 DependenciesID=4ae7f19aecdd98c639bbf8accb438df2 StaticDependenciesID=e9ad062ec5ba47bc84806f6c41f5a70b 
+Importing 'GUID: 35ef9188aca884a8186003557201be44 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Environments/Materials' with importer (DefaultImporter)
+Imported 'GUID: 35ef9188aca884a8186003557201be44' -> (Import Result ID: '6d41c8d3b1e63e97ac3274be6fef6af7') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=be51edc37a139510d34351818c6642e6 DependenciesID=ae40dcc4871677e83dac72dc7419b14e StaticDependenciesID=7e0c27d84ab44a28b46d64d12462fd24 
+Importing 'GUID: 2eda6374464624a2fb0dc25afbe3eac9 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scripts/CardboardSamples.asmdef' with importer (AssemblyDefinitionImporter)
+Imported 'GUID: 2eda6374464624a2fb0dc25afbe3eac9' -> (Import Result ID: '3e01259b0df23983908fab67fa5c1605') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=f0b34d412a97ba6466525d2fc5bb7713 DependenciesID=99be7ba95493290782f753aeed5e352f StaticDependenciesID=71198729f7b10e5c5c34378cbc565668 
+Importing 'GUID: 03c48c5e809944fa4afcae9973709f26 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scenes/HelloCardboard.unity' with importer (DefaultImporter)
+Imported 'GUID: 03c48c5e809944fa4afcae9973709f26' -> (Import Result ID: '73451aa95bd2dcecf2987c6e8819d921') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=71dac312ff97ba0f8176ce59d2bea97c DependenciesID=11ed1a517f67c5d01576625332c850d5 StaticDependenciesID=b2a5eece81d1dfca18af31b0e7e100f9 
+Importing 'GUID: a45c80a4da1fa4625a30ce04b599e90d - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scenes/VrMode.unity' with importer (DefaultImporter)
+Imported 'GUID: a45c80a4da1fa4625a30ce04b599e90d' -> (Import Result ID: '8cf09741f170ecb6ea453c80ef1d76c4') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=da3932e24597b791de6291083f18ffea DependenciesID=cfa1d3ec5a51e29d6fd6dcf8ad0b0bb8 StaticDependenciesID=fb380470e46f7b22ff3154f5df50723d 
+Importing 'GUID: 20df56dbf584b430da1c71ced37866f6 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Textures/Icosahedron_Blue_BakedDiffuse.png' with importer (TextureImporter)
+Imported 'GUID: 20df56dbf584b430da1c71ced37866f6' -> (Import Result ID: 'e58887069d556b1dcca5c38047cbf47b') in 0.027 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=fbe11d71b1ce2e1172cd0a6e2334a3e9 DependenciesID=99b1848b41b35c462ab2dcf5895b432b StaticDependenciesID=67f69c94008a11db4ed93af4de3f695b 
+Importing 'GUID: 7070b26d96eaa49b49d850490d6af291 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Textures/QuadSphere_Blue_BakedDiffuse.png' with importer (TextureImporter)
+Imported 'GUID: 7070b26d96eaa49b49d850490d6af291' -> (Import Result ID: '6b317020e117cc46899932eb5faea744') in 0.009 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=282b962ec0184e463bc6ae389723d741 DependenciesID=1562bc2a913a980635cc7fd5d6af913a StaticDependenciesID=8e59e8463134d8e481cdea7a01f363d6 
+Importing 'GUID: 156c229a982b84470938f1e4aa02ab43 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Textures/Icosahedron_Pink_BakedDiffuse.png' with importer (TextureImporter)
+Imported 'GUID: 156c229a982b84470938f1e4aa02ab43' -> (Import Result ID: '2ce285ceee6507c1af9b1dc820e46800') in 0.007 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=146cc02b0e66a44623c84f61761d7a9a DependenciesID=292bbbeba65f3872abecbcd0b6a69308 StaticDependenciesID=b570ad61ec50e6e1302d3a4b7c83762f 
+Importing 'GUID: 755e0735b3a114799929024204091aba - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Environments/CubeRoom_BakedDiffuse.png' with importer (TextureImporter)
+Imported 'GUID: 755e0735b3a114799929024204091aba' -> (Import Result ID: '69e7a118e1997aa67ce3fd4ea08407ef') in 0.032 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d9d688566fefe2d7f770598a17f836dc DependenciesID=4fb759febc3b56e66bee4f3045ace92d StaticDependenciesID=0c921d656032ff644203786d3823039b 
+Importing 'GUID: c50d4290154a549c28cd80199471f9ea - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Textures/QuadSphere_Pink_BakedDiffuse.png' with importer (TextureImporter)
+Imported 'GUID: c50d4290154a549c28cd80199471f9ea' -> (Import Result ID: 'b86efd0bfdf980fb2d217e6cc62e115a') in 0.009 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=637d6d47fb2620f44ec29f6682b1f841 DependenciesID=db4527749407e4a93bcc2162bbb69c12 StaticDependenciesID=77666083a23677c504ec820fc18c10c2 
+Importing 'GUID: d8ab1240b87c44144a6a89c3123c7654 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Textures/TriSphere_Pink_BakedDiffuse.png' with importer (TextureImporter)
+Imported 'GUID: d8ab1240b87c44144a6a89c3123c7654' -> (Import Result ID: '3c82880c04344629f92e1c47f0d0251c') in 0.007 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d8187455d5fd449fac2e0a0dadbb4145 DependenciesID=dc669e7f41e3e1e2f6249be634c00f87 StaticDependenciesID=e403f1490a088cef4558c82e7905c8eb 
+Importing 'GUID: ce4a1a00714294255b95526bab0d31b7 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Textures/TriSphere_Blue_BakedDiffuse.png' with importer (TextureImporter)
+Imported 'GUID: ce4a1a00714294255b95526bab0d31b7' -> (Import Result ID: 'c15683e58e1913c4af369e2fd3febcc0') in 0.007 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ebcfe87ee8f632957d0227a2ba171085 DependenciesID=bb98560b359067332a5cd39a6359a0ee StaticDependenciesID=c521ccaf23c3511407c4262e791be3ee 
+Importing 'GUID: 026c99290ad2d42e98195d21d1c5a21d - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Materials/QuadSphereBlue.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 026c99290ad2d42e98195d21d1c5a21d' -> (Import Result ID: '8f5737c50503db89f3f4b6322dcca68b') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=e4787af44b847f134dbaa2ad700f4149 DependenciesID=4dde2289849eb617df49cea491cd8014 StaticDependenciesID=fdecb7e50680f07144bfb20b59a5feb8 
+Importing 'GUID: d273276aed64642deac3f52504ab44eb - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Materials/IcosahedronBlue.mat' with importer (NativeFormatImporter)
+Imported 'GUID: d273276aed64642deac3f52504ab44eb' -> (Import Result ID: '0365a16ca59eee97799fd028d9d4b3cc') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=db65ac350edccd6728b54919a2e5d8b0 DependenciesID=ed5ef44cc6ee514991e373f19a748fea StaticDependenciesID=109bc21ec917cf572dbe82d4759fb119 
+Importing 'GUID: b5f3136c0efcb40b18050a014202c92c - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Materials/TriSphereBlue.mat' with importer (NativeFormatImporter)
+Imported 'GUID: b5f3136c0efcb40b18050a014202c92c' -> (Import Result ID: '62a36197807d4937e42b560500642048') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=610ae7d3b80bf8696889e1b9d417e647 DependenciesID=ac184f764d08004f3f9e8e108120ad94 StaticDependenciesID=2758343347670e1933964a9a21a1a0e9 
+Importing 'GUID: e569b4a1fb5d044619efe1abc174c85f - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Materials/IcosahedronPink.mat' with importer (NativeFormatImporter)
+Imported 'GUID: e569b4a1fb5d044619efe1abc174c85f' -> (Import Result ID: 'd5fe99cd5de9660ba53cee93c70e4591') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=611ee90085e29fad298d05811216eed9 DependenciesID=f51207d79983a8a530e36b8c63d3a95d StaticDependenciesID=abe30c24442dac7e4d5e1cba8ac69393 
+Importing 'GUID: 689ba0fd6695140c38f76e6217599f37 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Environments/Materials/CubeRoomEnvMat.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 689ba0fd6695140c38f76e6217599f37' -> (Import Result ID: 'f3486e96657e96a6ca8cb2bb5fd23a74') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=f6b63be8bcdcee4818bb03815e39671b DependenciesID=06b0fdf683476feaf578a2094dc771e0 StaticDependenciesID=b93b4ded204e683c12dd1c2704debc24 
+Importing 'GUID: 98e1ed660e0a3453494d31d659d7388c - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Materials/TriSpherePink.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 98e1ed660e0a3453494d31d659d7388c' -> (Import Result ID: '129fa02dad7f3786fcdd4ed7f2254aec') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=95ed2254c98b24c7a4b2deba053644c0 DependenciesID=524c22e078a5b7a432923f244761e541 StaticDependenciesID=bd765ad5b7b3af56a184a953ae4a26f9 
+Importing 'GUID: 4cc7d26a25d984c5b876a1faafcf6235 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Materials/QuadSpherePink.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 4cc7d26a25d984c5b876a1faafcf6235' -> (Import Result ID: '81620cd892bca9dae637877b80c5df4c') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=0c261b05a39e571f2985604ad133da60 DependenciesID=073b39d9c5e88fc26fc170fa690048b5 StaticDependenciesID=1da1cf526b0ff304cf65c329a042b55d 
+Importing 'GUID: 1712e013c7c2d4169b7e9bfb5a2d8c84 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/TriSphere.obj' with importer (FBXImporter)
+Imported 'GUID: 1712e013c7c2d4169b7e9bfb5a2d8c84' -> (Import Result ID: '7dfda7139ce2dbbcc14a966c8dc8466f') in 0.122 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1bb89e4f26381a613dcc411d65080152 DependenciesID=e57eecc6b1a7d3bfeaf2803d1632bbfc StaticDependenciesID=984df6e691f89af7db89b7f8c177d032 
+Importing 'GUID: b72f909583e324e448ea939d5cd2745f - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/QuadSphere.obj' with importer (FBXImporter)
+Imported 'GUID: b72f909583e324e448ea939d5cd2745f' -> (Import Result ID: 'ac6e076dc4e0fb5aad1b93ff46b1c6f1') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d369d82cdbf574cf8939c3a97c062daa DependenciesID=e7819f212b0f22b23c5ad21fa73d4c82 StaticDependenciesID=4f91ccc5b4c9020af6c678d34af01b93 
+Importing 'GUID: 0b3edbbeccaa9429dafe86abead2eade - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Environments/CubeRoom.obj' with importer (FBXImporter)
+Imported 'GUID: 0b3edbbeccaa9429dafe86abead2eade' -> (Import Result ID: 'a9302b66018941518b1002ed82b534ed') in 0.036 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=52d2a90d22bd2727c67618c38ba42042 DependenciesID=2538d626708645c951142507f93c10f0 StaticDependenciesID=a80214647b242c735e4905c66fa0be90 
+Importing 'GUID: ae120d8251d1948cc9349cf3ff881336 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Models/Icosahedron.obj' with importer (FBXImporter)
+Imported 'GUID: ae120d8251d1948cc9349cf3ff881336' -> (Import Result ID: '7043cdd5d318dc90c91eff6eea47a478') in 0.010 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=700f8fa75f1ae103ffa3efaa639c902f DependenciesID=efbc6a32c9c0cb2625753559d4bfe353 StaticDependenciesID=c530bbaf55497f982fd7108e073c4dca 
+Importing 'GUID: c43602d5712fe4fd4bf33173bb6b8e26 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Environments/CubeRoom.prefab' with importer (PrefabImporter)
+Imported 'GUID: c43602d5712fe4fd4bf33173bb6b8e26' -> (Import Result ID: 'd2598120856595e04be6541d7fefcc65') in 0.014 seconds [static dependencies only]. Details - ImportResultOutputID=927bfb2b4265159e1d955f26e8eb4e90 DependenciesID=4db3787deb9d16d48575d699f0194280 StaticDependenciesID=949857df55f4efa84072434c66664d3d 
+Refreshing native plugins compatible for Editor in 18.11 ms, found 12 plugins.
+
+Asset Pipeline Refresh (id=20e0873ead92fc14088d391e47270540): Total: 1.361 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=32 (actual=32, local cache=0, cache server=0)
+		Asset DB Process Time: managed=22 ms, native=739 ms
+		Asset DB Callback time: managed=513 ms, native=84 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=2661, non-scripts=5740
+		Asset File Changes: new=36, changed=36, moved=0, deleted=0
+		Scan Filter Count: 0
+	ApplyChangesToAssetFolders: 0.207ms
+	Scan: 87.720ms
+	Collect global state as custom dependencies: 0.818ms
+	OnSourceAssetsModified: 0.874ms
+	CategorizeScriptCompilationAssets: 0.153ms
+	ProcessAssetsWithTransientArtifactChanges: 0.399ms
+	CategorizeAssets: 84.235ms
+	CompileScripts: 1.087ms
+	ImportOutOfDateAssets: 382.498ms (0.308ms without children)
+		ImportManagerImport: 380.846ms (3.061ms without children)
+			UpdateCategorizedAssets: 0.245ms
+		ReloadNativeAssets: 0.050ms
+		UnloadImportedAssets: 0.136ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.896ms
+		ImportSchedulerStart: 0.254ms
+	PostProcessAllAssets: 578.788ms
+		XRBuildSystem.XRAssetImported 45.734ms
+		AssemblyValidation.PostprocessAllAssets 15.937ms
+		VersionControlSettings.HiddenFilePostprocess 1.542ms
+		PostProcessCallbackCreateDeferredMaterials 0.161ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.090ms
+		RaytracingShaderImportPostprocess 0.088ms
+		ShaderAssetModifiedCallback 0.080ms
+		SpeedTreeImporter.PostprocessAllAssets 0.066ms
+		BlockShaderImporter.PostprocessAllAssets 0.055ms
+		MonoPostProcessAllAssets: 512.485ms
+			SyncVS.PostprocessSyncProject 484.073ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 12.950ms
+			AssetPostprocessor.OnPostprocessAllAssets 4.239ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 3.041ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.466ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.326ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.349ms
+			PostProcessor.OnPostprocessAllAssets 0.313ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.260ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.218ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.155ms
+			ModelAssetProcessor.OnPostprocessAllAssets 0.098ms
+			GraphRefreshPostprocessor.OnPostprocessAllAssets 0.097ms
+			AssetChangedListener.OnPostprocessAllAssets 0.095ms
+			AssetReferenceReimportMonitor.OnPostprocessAllAssets 0.081ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 0.059ms
+	PostAssetChangesProfiler: 18.889ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.867ms
+	PersistCurrentRevisions: 0.490ms
+	Untracked: 180.414ms
+
+Asset Pipeline Refresh (id=245aba6165db6b248a094af7e909e19e): Total: 0.064 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Importing 'GUID: ac54ece0483fda2438d2b253c870a921 - Path: Assets/XR/Loaders/XRLoader.asset' with importer (NativeFormatImporter)
+Imported 'GUID: ac54ece0483fda2438d2b253c870a921' -> (Import Result ID: 'd4ce78738e7c6722fe3cd024c1223b78') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=add3ea19bef607f47e783ba4f008e222 DependenciesID=879b22a3ba8c879fc0fbeaa2128c942c StaticDependenciesID=c83d8d05d064f6c0e838a2c23981c58a 
+Refreshing native plugins compatible for Editor in 14.53 ms, found 12 plugins.
+Asset Pipeline Refresh (id=f1daa2fbf52cd50498d5691ad5744e5a): Total: 0.092 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 9811b1e4cac33984c945e10edcc39a43 - Path: Assets/XR/Settings/XRSettings.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 9811b1e4cac33984c945e10edcc39a43' -> (Import Result ID: '100dd47b6d84c8449acb0ec58f2f00fb') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=905e777e964bdce15555c381efa6fb39 DependenciesID=42d999e2dd7ca4b00f0f33821f74062c StaticDependenciesID=1982c78fd135af307c557ce4e360c932 
+Refreshing native plugins compatible for Editor in 13.45 ms, found 12 plugins.
+Asset Pipeline Refresh (id=6c586d35cb7366a448e08af3cc32e203): Total: 0.082 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 4b3de149e50ea0c4f8ad04c79b9f12ec - Path: Assets/XR/XRGeneralSettingsPerBuildTarget.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4b3de149e50ea0c4f8ad04c79b9f12ec' -> (Import Result ID: '614409ee5a49f0ce55b5a6b4886085ce') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=057ee718f381ed2b69b516b31447137a DependenciesID=b92467c2a149eb7ef935f6916b7c4b6d StaticDependenciesID=44956ff94e622991e1fc3eb5e0d7035c 
+Refreshing native plugins compatible for Editor in 14.99 ms, found 12 plugins.
+Asset Pipeline Refresh (id=580bbdb31635fd4449e3a5ca0bdb2bdb): Total: 0.088 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=ee77c13d3960a2e49bf19588924babe1): Total: 0.111 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=4ce2da892caf9ad4a8c7cee92fd24659): Total: 0.134 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Opening scene 'Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scenes/HelloCardboard.unity'
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scenes/HelloCardboard.unity'
+	Deserialize:            10.080 ms
+	Integration:            483.929 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       10.385 ms
+	Total Operation Time:   504.398 ms
+Unloading 118 unused Assets / (0.7 MB). Loaded Objects now: 11414.
+Memory consumption went from 0.56 GB to 0.56 GB.
+Total: 38.673100 ms (FindLiveObjects: 0.837500 ms CreateObjectMapping: 0.229700 ms MarkObjects: 36.746400 ms  DeleteObjects: 0.504000 ms)
+
+AcceleratorClientConnectionCallback - disconnected - :0
+Importing 'GUID: 00000000000000003000000000000000 - Path: ProjectSettings/TagManager.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000003000000000000000' -> (Import Result ID: '7dd59ced557e828d8bfe77ea313b2885') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=f000288eab4d423778547d37d97a06b9 DependenciesID=2d5db6a86b2ebd3b64e841b6ca403dc4 StaticDependenciesID=99b8c4d02e2234e5c85ee78d64349a3f 
+Importing 'GUID: 00000000000000004000000000000000 - Path: ProjectSettings/ProjectSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000004000000000000000' -> (Import Result ID: 'f77dbd3ca1c716531a4dadb379a19be9') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=054c890a8f4b6dddbea933bc5e4b7df4 DependenciesID=171b18635458bf69463cc0ccd748a446 StaticDependenciesID=fd42a366723218d6f82d3509d8858d64 
+Importing 'GUID: 4b3de149e50ea0c4f8ad04c79b9f12ec - Path: Assets/XR/XRGeneralSettingsPerBuildTarget.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4b3de149e50ea0c4f8ad04c79b9f12ec' -> (Import Result ID: 'e3e74dd5d4e0a56250b6e03de99c05ab') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=057ee718f381ed2b69b516b31447137a DependenciesID=36c468394b4e8198a13d9c2a67e79e84 StaticDependenciesID=e0e9ed79b4adf2b8223a3a635b11fd43 
+Refreshing native plugins compatible for Editor in 14.35 ms, found 12 plugins.
+Asset Pipeline Refresh (id=fabc9fe3b5daed34399137c19c273323): Total: 0.115 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 03c48c5e809944fa4afcae9973709f26 - Path: Assets/Samples/Google Cardboard XR Plugin for Unity/1.36.0/Hello Cardboard/Scenes/HelloCardboard.unity' with importer (DefaultImporter)
+Imported 'GUID: 03c48c5e809944fa4afcae9973709f26' -> (Import Result ID: 'cb109cbf3a6779ba7225aa3ea7dbafdc') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=71dac312ff97ba0f8176ce59d2bea97c DependenciesID=db23cb36b572d02a48206330407bad92 StaticDependenciesID=a455d43e0a2d1793c8dcd766140e4fa8 
+Refreshing native plugins compatible for Editor in 11.59 ms, found 12 plugins.
+Asset Pipeline Refresh (id=30953fe4355f36549bf80f8041ecc1ba): Total: 0.081 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+CARDBOARD_ANDROID_CONFIGURED: official sample only; original scenes preserved.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+EscapeFaculdade.EditorTools.CardboardAndroidSetup:Configure () (at Assets/_EscapeFaculdade/Editor/CardboardAndroidSetup.cs:94)
+
+(Filename: Assets/_EscapeFaculdade/Editor/CardboardAndroidSetup.cs Line: 94)
+
+Batchmode quit successfully invoked - shutting down!
+Pipeline Server stopped
+Killing ADB server in 0,5900237 seconds.
+Call to StopSubsystems without an initialized manager.Please make sure wait for initialization to complete before calling this API.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.XR.Management.XRManagerSettings:StopSubsystems () (at ./Library/PackageCache/com.unity.xr.management@2ad85c7dd480/Runtime/XRManagerSettings.cs:415)
+UnityEngine.XR.Management.XRManagerSettings:OnDisable () (at ./Library/PackageCache/com.unity.xr.management@2ad85c7dd480/Runtime/XRManagerSettings.cs:460)
+
+(Filename: ./Library/PackageCache/com.unity.xr.management@2ad85c7dd480/Runtime/XRManagerSettings.cs Line: 415)
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-ohtas-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-ohtas channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
