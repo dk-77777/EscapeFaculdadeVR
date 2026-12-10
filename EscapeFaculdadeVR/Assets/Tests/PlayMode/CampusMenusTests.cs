@@ -103,6 +103,16 @@ public class CampusMenusTests
             yield return MenuTestAccess.Click(gaze,"Menu_Continuar");
             AssertPage(menu,"Playing");
             Assert.AreEqual("painel",MenuTestAccess.Read(MenuTestAccess.Find("TeleportNetwork"),"CurrentNode"));
+            for (int cycle=0;cycle<3;cycle++)
+            {
+                yield return MenuTestAccess.Click(gaze,"Abrir_Menu");
+                AssertPage(menu,"Pause");
+                Assert.AreEqual(1,Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include)
+                    .Count(x=>x.GetType().Name=="VRActionTarget" && x.name=="Abrir_Menu"),
+                    "Reopening pause must reuse one control.");
+                yield return MenuTestAccess.Click(gaze,"Menu_Continuar");
+                AssertPage(menu,"Playing");
+            }
             yield return MenuTestAccess.Click(gaze,"Abrir_Menu");
             yield return MenuTestAccess.Click(gaze,"Menu_Reiniciar");
             yield return null;

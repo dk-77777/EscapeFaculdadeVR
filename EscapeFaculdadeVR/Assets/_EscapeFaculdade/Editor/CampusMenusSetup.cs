@@ -46,10 +46,10 @@ namespace EscapeFaculdade.EditorTools
             var surface=Group("CampusMenuSurface",ui);
             surface.position=new Vector3(0,1.62f,.42f);
             var home=Panel(surface,"MenuInicial","Escape Faculdade", "Depois da última aula, a porta continua trancada.");
-            Button(home,"Menu_Iniciar","Iniciar",new Vector3(0,-.045f,-.036f),.68f,menus.Begin,true);
-            Button(home,"Menu_Ajuda","Controles",new Vector3(-.50f,-.35f,-.036f),.48f,menus.OpenControls);
-            Button(home,"Menu_Opcoes","Opções",new Vector3(0,-.35f,-.036f),.43f,menus.OpenOptions);
-            Button(home,"Menu_Creditos","Créditos",new Vector3(.50f,-.35f,-.036f),.48f,menus.OpenCredits);
+            Button(home,"Menu_Iniciar","Iniciar",new Vector3(0,-.10f,-.036f),.72f,menus.Begin,true);
+            Button(home,"Menu_Ajuda","Controles",new Vector3(-.48f,-.39f,-.036f),.42f,menus.OpenControls);
+            Button(home,"Menu_Opcoes","Opções",new Vector3(0,-.39f,-.036f),.42f,menus.OpenOptions);
+            Button(home,"Menu_Creditos","Créditos",new Vector3(.48f,-.39f,-.036f),.42f,menus.OpenCredits);
 
             var intro=Panel(surface,"MenuIntroducao","A porta trancou",
                 "O professor quer saber se vocês aprenderam a matéria ou só entregaram o trabalho com IA.\nEncontre uma forma de sair.");
@@ -80,7 +80,7 @@ namespace EscapeFaculdade.EditorTools
             Button(credits,"Menu_CreditosVoltar","Voltar",new Vector3(0,-.42f,-.036f),.69f,menus.Back,true);
             ImproveTypography(surface);
 
-            var pauseControl=Button(ui,"Abrir_Menu","Pausa",new Vector3(1.08f,1.98f,.35f),.31f,menus.OpenPause,false,.15f);
+            var pauseControl=Button(ui,"Abrir_Menu","II",new Vector3(1.08f,1.98f,.35f),.24f,menus.OpenPause,false,.15f);
             var guide=Group("OrientacaoLocal",ui);
             guide.position=new Vector3(-.65f,2.10f,.40f);
             PanelBody("PlacaObjetivo",guide,new Vector3(0,.005f,0),new Vector3(.93f,.235f,.025f),plate);
@@ -160,6 +160,11 @@ namespace EscapeFaculdade.EditorTools
                 body.fontSizeMax=.95f;
                 body.rectTransform.localPosition=new Vector3(0,.125f,-.036f);
                 if (page.name=="MenuInicial") body.text="Depois da última aula,\na porta continua trancada.";
+                if (page.name=="MenuInicial")
+                {
+                    body.rectTransform.sizeDelta=new Vector2(1.47f,.23f);
+                    body.rectTransform.localPosition=new Vector3(0,.16f,-.036f);
+                }
                 if (page.name=="MenuIntroducao") body.text="O professor trancou a sala por causa do trabalho com IA.\nEncontre uma forma de sair.";
                 if (page.name=="MenuControles") body.text="Olhe para um alvo e confirme com o botão do visor ou um toque.\nOs discos no chão levam você a outro ponto.";
                 if (page.name=="MenuPausa") body.text="";

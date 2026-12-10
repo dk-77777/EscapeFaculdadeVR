@@ -74,6 +74,12 @@ public class VerticalSliceTests
         yield return null;
         Press("4");
         yield return null;
+        Press("3");
+        Assert.AreEqual("43--", Display(), "Clear must remove only the most recent digit.");
+        yield return null;
+        Press("LIM");
+        Assert.AreEqual("4---", Display());
+        yield return null;
         Press("LIM");
         Assert.AreEqual("----", Display());
         yield return null;

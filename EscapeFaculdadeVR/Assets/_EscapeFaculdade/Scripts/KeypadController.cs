@@ -66,11 +66,21 @@ public class KeypadController : MonoBehaviour
         else
         {
             onWrongCode?.Invoke();
-            Clear();
+            ClearAll();
         }
     }
 
     public void Clear()
+    {
+        if (solved || !CheckPrerequisite())
+            return;
+
+        if (currentInput.Length > 0)
+            currentInput = currentInput.Substring(0, currentInput.Length - 1);
+        RefreshDisplay();
+    }
+
+    public void ClearAll()
     {
         if (solved || !CheckPrerequisite())
             return;

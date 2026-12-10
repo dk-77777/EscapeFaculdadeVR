@@ -89,7 +89,7 @@ namespace EscapeFaculdade.EditorTools
                 var inherited=keypad.transform.Find("Instructions");
                 if (keypad.name!="Keypad_01" && inherited!=null) inherited.gameObject.SetActive(false);
                 float vertical=keypad.name=="Keypad_01" ? -.81f : -.56f;
-                var local=Plaque(keypad.transform,"FeedbackLocal","OK confirma · LIM limpa",new Vector3(0,vertical,-.11f),.78f,.16f,.084f)
+                var local=Plaque(keypad.transform,"FeedbackLocal","OK confirma · LIM apaga 1",new Vector3(0,vertical,-.11f),.78f,.16f,.084f)
                     .GetComponentInChildren<TextMeshPro>();
                 keypad.onPrerequisiteMissing ??= new UnityEvent();
                 UnityEventTools.AddStringPersistentListener(keypad.onPrerequisiteMissing,local.SetText,"Falta o cartão anterior.");

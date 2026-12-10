@@ -28,6 +28,7 @@ public class CampusProfessor : MonoBehaviour
     private float distanceSinceStep;
     private float gait;
     private bool alternateStep;
+    private ProfessorGait characterGait;
 
     public Phase CurrentPhase { get; private set; }
     public bool SeesPlayer => playerNode >= 0 && PlayerInRange(7.5f) &&
@@ -35,6 +36,7 @@ public class CampusProfessor : MonoBehaviour
 
     private void Awake()
     {
+        characterGait = model.GetComponentInChildren<ProfessorGait>(true);
         model.gameObject.SetActive(false);
     }
 
@@ -190,8 +192,15 @@ public class CampusProfessor : MonoBehaviour
         transform.position += delta;
         transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(heading),
             Time.deltaTime * 250f);
-        gait += distance * 9f;
-        model.localPosition = Vector3.up * (.018f * Mathf.Abs(Mathf.Sin(gait)));
+        if (characterGait != null)
+        {
+            characterGait.Advance(distance);
+        }
+        else
+        {
+            gait += distance * 9f;
+            model.localPosition = Vector3.up * (.018f * Mathf.Abs(Mathf.Sin(gait)));
+        }
         distanceSinceStep += distance;
         if (distanceSinceStep >= .64f)
         {

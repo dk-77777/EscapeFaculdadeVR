@@ -23756,7 +23756,7 @@ Transform:
   m_GameObject: {fileID: 260377597}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: -0.35, z: -0.036}
+  m_LocalPosition: {x: 0.48, y: -0.39, z: -0.036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23816,7 +23816,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.48, y: 0.173, z: 0.056}
+  m_Size: {x: 0.42, y: 0.173, z: 0.056}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &262584050
 PrefabInstance:
@@ -26254,7 +26254,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "OK confirma \xB7 LIM limpa"
+  m_text: "OK confirma \xB7 LIM apaga um digito"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -60430,7 +60430,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "OK confirma \xB7 LIM limpa"
+  m_text: "OK confirma \xB7 LIM apaga um digito"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -82368,7 +82368,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "OK confirma \xB7 LIM limpa"
+  m_text: "OK confirma \xB7 LIM apaga um digito"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -91637,7 +91637,7 @@ Transform:
   m_GameObject: {fileID: 1032601669}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: -0.35, z: -0.036}
+  m_LocalPosition: {x: -0.48, y: -0.39, z: -0.036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -91697,7 +91697,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.48, y: 0.173, z: 0.056}
+  m_Size: {x: 0.42, y: 0.173, z: 0.056}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1033435587
 PrefabInstance:
@@ -109123,7 +109123,7 @@ Transform:
   m_GameObject: {fileID: 1203442286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.35, z: -0.036}
+  m_LocalPosition: {x: 0, y: -0.39, z: -0.036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -109183,7 +109183,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.43, y: 0.173, z: 0.056}
+  m_Size: {x: 0.42, y: 0.173, z: 0.056}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1203504654
 PrefabInstance:
@@ -111909,7 +111909,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 0.31, y: 0.15, z: 0.056}
+  m_Size: {x: 0.24, y: 0.15, z: 0.056}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1242177870
 PrefabInstance:
@@ -176782,7 +176782,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "OK confirma \xB7 LIM limpa"
+  m_text: "OK confirma \xB7 LIM apaga um digito"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -179127,7 +179127,7 @@ Transform:
   m_GameObject: {fileID: 1947427733}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.045, z: -0.036}
+  m_LocalPosition: {x: 0, y: -0.1, z: -0.036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -179187,7 +179187,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.68, y: 0.173, z: 0.056}
+  m_Size: {x: 0.72, y: 0.173, z: 0.056}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1948949834
 PrefabInstance:
@@ -180914,7 +180914,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0.266, y: 0.128}
+  m_SizeDelta: {x: 0.196, y: 0.128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1965322521
 MonoBehaviour:
@@ -180936,7 +180936,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Pausa
+  m_text: II
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

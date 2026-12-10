@@ -20,6 +20,8 @@ public class VRGazeInteractor : MonoBehaviour
     private VRInteractable focused;
     private bool focusAvailable;
     private int lastConfirmationFrame = -1;
+    private const float ConfirmationCooldown = .35f;
+    private float nextConfirmationTime;
     private static readonly HitComparer Comparer = new HitComparer();
 
     private sealed class HitComparer : IComparer<RaycastHit>
@@ -53,7 +55,7 @@ public class VRGazeInteractor : MonoBehaviour
         confirm = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 #endif
         if (confirm)
-            TryConfirm();
+            TryConfirmFromInput();
     }
 
 #if UNITY_EDITOR
@@ -115,7 +117,8 @@ public class VRGazeInteractor : MonoBehaviour
             var target = hits[i].collider.GetComponentInParent<VRInteractable>();
             if (target != null)
             {
-                available = (interactiveLayers.value & (1 << hits[i].collider.gameObject.layer)) != 0 &&
+                available = target.isActiveAndEnabled &&
+                    (interactiveLayers.value & (1 << hits[i].collider.gameObject.layer)) != 0 &&
                     target.IsAvailable && hits[i].distance <= target.MaxDistance;
                 return target;
             }
@@ -143,6 +146,17 @@ public class VRGazeInteractor : MonoBehaviour
         if (result && collectingCard && GameManager.Instance != null)
             SetFeedback("Cartoes: " + GameManager.Instance.CollectedCards + "/" + GameManager.Instance.TotalCardsRequired);
         return result;
+    }
+
+    private void TryConfirmFromInput()
+    {
+        if (Time.unscaledTime < nextConfirmationTime)
+            return;
+
+        // Consume every physical press, including a blocked target, so a noisy touch
+        // cannot send several actions while the user is still aiming at one control.
+        nextConfirmationTime = Time.unscaledTime + ConfirmationCooldown;
+        TryConfirm();
     }
 
     public void SetFeedback(string message)
