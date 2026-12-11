@@ -2,9 +2,9 @@
 
 # EscapeFaculdadeVR
 
-**Depois da última aula, a porta continua trancada.**
+Depois da última aula, você descobre que a saída da faculdade está trancada. Em EscapeFaculdadeVR, você explora o campus em realidade virtual à procura dos cartões que abrem a porta.
 
-Escape room em realidade virtual ambientado numa faculdade. Explore as salas, resolva os enigmas e encontre três cartões para liberar a saída. Preste atenção aos passos no corredor.
+Desenvolvido por **Gustavo Henrique da Silva Barbosa Pereria** e **Louize Vinciaqui Garcia**.
 
 ![Unity 6000.6.7f1](https://img.shields.io/badge/Unity-6000.6.7f1-20232a)
 ![Android 8 ou superior](https://img.shields.io/badge/Android-8%2B-2e7d32)
@@ -17,9 +17,9 @@ Escape room em realidade virtual ambientado numa faculdade. Explore as salas, re
 
 </div>
 
-## A investigação
+## O jogo
 
-O campus conecta sete ambientes e 16 pontos de teleporte. A campanha tem **quatro enigmas**, **três cartões distintos** e um **terminal de saída**. As pistas ficam nas salas. O professor patrulha o campus e pode iniciar uma perseguição. Use as salas seguras para escapar do campo de visão dele.
+Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas guardam as pistas para quatro enigmas. Quando encontrar os três cartões, leve-os ao terminal da saída. Se o professor avistar você durante a patrulha, entre em uma sala segura para despistá-lo.
 
 | Laboratório | Biblioteca |
 | --- | --- |
@@ -29,14 +29,16 @@ O campus conecta sete ambientes e 16 pontos de teleporte. A campanha tem **quatr
 
 | Onde | Como começar |
 | --- | --- |
-| **Android + Cardboard** | Instale o APK em um celular com Android 8 ou superior, OpenGL ES 3 e sensores compatíveis. Configure o visor no Cardboard. Use o retículo para mirar e confirme com o botão do visor ou com um toque na tela. |
-| **Unity sem visor** | Abra a subpasta `EscapeFaculdadeVR/` no Unity **6000.6.7f1**. Abra `Assets/_EscapeFaculdade/Scenes/Game.unity` e pressione **Play**. Na aba **Game**, mire com as setas ou mantenha o botão direito do mouse pressionado enquanto o move. Confirme com o clique esquerdo. |
+| Android com Cardboard | Instale o APK em um celular com Android 8 ou superior, OpenGL ES 3 e sensores compatíveis. Configure o visor no Cardboard. Mire com o retículo e confirme com o botão do visor ou com um toque na tela. |
+| Unity sem visor | Abra a subpasta `EscapeFaculdadeVR/` no Unity 6000.6.7f1. Selecione a cena `Assets/_EscapeFaculdade/Scenes/Game.unity` e pressione **Play**. Na aba **Game**, use as setas para mirar ou segure o botão direito enquanto move o mouse. Confirme com o clique esquerdo. |
 
-Mire nos marcadores do piso para se deslocar. Nos teclados, **LIM** apaga o último dígito e **OK** confirma o código. O menu de pausa dá acesso a **Continuar**, **Controles**, **Opções** e **Reiniciar**. Em Opções, você pode reduzir as mudanças de luz e ajustar o volume.
+Para se deslocar, mire em um marcador no chão e confirme. Nos teclados, **LIM** apaga o último dígito e **OK** envia o código. Pelo menu de pausa você pode retomar ou reiniciar a partida, consultar os controles, ajustar o volume e reduzir a variação da luz.
 
 ## Estado da beta
 
-A **1.0.0-beta.2** inclui as correções de toque, pausa e retomada. Os **15 testes de Play Mode** passaram no Unity, incluindo o fluxo da campanha e 50 ciclos consecutivos de pausa e retomada. O APK foi compilado para **ARMv7 e ARM64** com assinatura de debug, destinada a avaliação local. Sensores, acionamento físico, conforto e desempenho ainda aguardam teste com celular e visor. [Relatório de QA](EscapeFaculdadeVR/Docs/qa/QA_AUDIT_REPORT.md) · [Histórico](EscapeFaculdadeVR/CHANGELOG.md)
+A beta.2 corrige a confirmação de toques rápidos e evita que legendas antigas voltem depois da pausa. No Unity, a campanha completa e os 50 ciclos de pausa e retomada fizeram parte dos 15 testes de Play Mode aprovados.
+
+O APK para ARMv7 e ARM64 usa assinatura de debug para avaliação local. Ainda falta testar os sensores, o botão do visor, o conforto e o desempenho no celular. [Relatório de QA](EscapeFaculdadeVR/Docs/qa/QA_AUDIT_REPORT.md) · [Histórico](EscapeFaculdadeVR/CHANGELOG.md)
 
 ## Arquivos do projeto
 
