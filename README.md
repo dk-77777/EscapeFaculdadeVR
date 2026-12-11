@@ -4,7 +4,7 @@
 
 Depois da última aula, você descobre que a saída da faculdade está trancada. Em EscapeFaculdadeVR, você explora o campus em realidade virtual à procura dos cartões que abrem a porta.
 
-Desenvolvido por **Gustavo Henrique da Silva Barbosa Pereria** e **Louize Vinciaqui Garcia**.
+Desenvolvido por **Gustavo Henrique da Silva Barbosa Pereira** e **Louize Vinciaqui Garcia**.
 
 ![Unity 6000.6.7f1](https://img.shields.io/badge/Unity-6000.6.7f1-20232a)
 ![Android 8 ou superior](https://img.shields.io/badge/Android-8%2B-2e7d32)
