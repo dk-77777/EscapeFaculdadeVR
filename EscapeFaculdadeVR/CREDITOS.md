@@ -1,6 +1,12 @@
 # Créditos do EscapeFaculdadeVR
 
-- Projeto e conceito do escape room da faculdade, história e enigmas conforme documentação e histórico do repositório do projeto.
+## Desenvolvimento
+
+- Gustavo Henrique da Silva Barbosa Pereira
+- Louize Vinciaqui Garcia
+
+## Arte e licenças
+
 - Arquitetura modular, mobiliário, materiais, efeitos de áudio e professor provisório produzidos localmente para esta campanha. A pasta `SourceArt/` na raiz do repositório conserva as fontes Blender dos kits arquitetônico e de mobiliário.
 - O visual provisório usa uma adaptação do modelo [Bearded Man Head, da Mint](https://mint.gg/free-3d-models/bearded-man-head), distribuído sob CC0 1.0.
 - SDK Google Cardboard para Unity 1.36.0, Google LLC, Apache-2.0. [Licença incluída](Docs/Production/Licenses/Cardboard_LICENSE.md)
