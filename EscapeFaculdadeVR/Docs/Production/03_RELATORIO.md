@@ -35,7 +35,7 @@ Esses problemas não foram ocultados com LogAssert.ignoreFailingMessages ou por 
 
 Quatro casos Play Mode do Unity Test Framework: foco/clique inválido/porta fechada; senha errada/limpar/correta/repetição; alcance/camada/obstáculo/trigger; fluxo completo com ocupação do destino, rota bloqueada, porta aberta, teleporte, coleta repetida, contador, retorno e reinício.
 
-Resultado final efetivamente executado: quatro testes aprovados, zero falhas, Unity Test Framework encerrado com código 0. Evidência: Evidence/03_playmode_results.xml e 03_playmode.log. Casos anteriores com falha permanecem identificados separadamente; não usar seus nomes como resultado atual.
+Quatro testes passaram, com zero falhas e encerramento do Unity Test Framework com código 0. [Resultado da etapa](Evidence/03_playmode_results.xml)
 
 São testes no Editor com GameObjects, Physics, eventos e corrotinas reais. A confirmação é chamada pelo mesmo método público utilizado pelo input; isso não comprova botão físico ou sensores de smartphone. Capturas 03_door_open.png e 03_card_collected.png foram renderizadas durante Play Mode com Direct3D11 e inspecionadas: porta aberta, corredor acessível, cartão oculto e contador em 1/3. São capturas monoscópicas, sem certificação de conforto em headset.
 

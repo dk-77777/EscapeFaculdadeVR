@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 17:03:03Z" end-time="2026-12-11 17:03:39Z" duration="36,0497316">
+  <test-suite type="TestSuite" id="1022" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-11 17:03:03Z" end-time="2026-12-11 17:03:39Z" duration="36.049732" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1018" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="C:/Users/ohtas/Documents/ChatGPT/EscapeFaculdadeVR/EscapeFaculdadeVR/Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-11 17:03:03Z" end-time="2026-12-11 17:03:39Z" duration="36.033708" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18956" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-11 17:03:03Z" end-time="2026-12-11 17:03:33Z" duration="29.871467" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1003" name="AmbienceFollowsTravelAndStopsForPause" fullname="CampaignPlayModeTests.AmbienceFollowsTravelAndStopsForPause" methodname="AmbienceFollowsTravelAndStopsForPause" classname="CampaignPlayModeTests" runstate="Runnable" seed="1858160931" result="Passed" start-time="2026-12-11 17:03:03Z" end-time="2026-12-11 17:03:05Z" duration="1.987651" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="CampaignRequiresDistinctCardsAndCompletesThroughGaze" fullname="CampaignPlayModeTests.CampaignRequiresDistinctCardsAndCompletesThroughGaze" methodname="CampaignRequiresDistinctCardsAndCompletesThroughGaze" classname="CampaignPlayModeTests" runstate="Runnable" seed="2009620120" result="Passed" start-time="2026-12-11 17:03:05Z" end-time="2026-12-11 17:03:10Z" duration="5.388204" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+]]></output>
+        </test-case>
+        <test-case id="1007" name="ComfortAndAlertKeepStableNavigationAndBakedLighting" fullname="CampaignPlayModeTests.ComfortAndAlertKeepStableNavigationAndBakedLighting" methodname="ComfortAndAlertKeepStableNavigationAndBakedLighting" classname="CampaignPlayModeTests" runstate="Runnable" seed="1829378592" result="Passed" start-time="2026-12-11 17:03:10Z" end-time="2026-12-11 17:03:12Z" duration="2.115553" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="DefeatLocksGameplayAndGazeRestartClearsState" fullname="CampaignPlayModeTests.DefeatLocksGameplayAndGazeRestartClearsState" methodname="DefeatLocksGameplayAndGazeRestartClearsState" classname="CampaignPlayModeTests" runstate="Runnable" seed="919610212" result="Passed" start-time="2026-12-11 17:03:12Z" end-time="2026-12-11 17:03:13Z" duration="0.861955" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1006" name="ProfessorSightIsBlockedByClosedDoorAndDynamicWall" fullname="CampaignPlayModeTests.ProfessorSightIsBlockedByClosedDoorAndDynamicWall" methodname="ProfessorSightIsBlockedByClosedDoorAndDynamicWall" classname="CampaignPlayModeTests" runstate="Runnable" seed="46130523" result="Passed" start-time="2026-12-11 17:03:13Z" end-time="2026-12-11 17:03:15Z" duration="1.334267" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" fullname="CampaignPlayModeTests.ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" methodname="ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" classname="CampaignPlayModeTests" runstate="Runnable" seed="1626107559" result="Passed" start-time="2026-12-11 17:03:15Z" end-time="2026-12-11 17:03:33Z" duration="18.155395" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1008" name="CampusMenusTests" fullname="CampusMenusTests" classname="CampusMenusTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-11 17:03:33Z" end-time="2026-12-11 17:03:34Z" duration="1.244670" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1009" name="MenuHelpSettingsCreditsPauseAndRestartWorkThroughGaze" fullname="CampusMenusTests.MenuHelpSettingsCreditsPauseAndRestartWorkThroughGaze" methodname="MenuHelpSettingsCreditsPauseAndRestartWorkThroughGaze" classname="CampusMenusTests" runstate="Runnable" seed="637660329" result="Passed" start-time="2026-12-11 17:03:33Z" end-time="2026-12-11 17:03:34Z" duration="1.237799" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1010" name="CampusNavigationTests" fullname="CampusNavigationTests" classname="CampusNavigationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-11 17:03:34Z" end-time="2026-12-11 17:03:36Z" duration="1.885308" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1011" name="EveryAreaHasVisibleSafeRoutesAndReturn" fullname="CampusNavigationTests.EveryAreaHasVisibleSafeRoutesAndReturn" methodname="EveryAreaHasVisibleSafeRoutesAndReturn" classname="CampusNavigationTests" runstate="Runnable" seed="5253203" result="Passed" start-time="2026-12-11 17:03:34Z" end-time="2026-12-11 17:03:36Z" duration="1.866046" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1012" name="VerticalSliceTests" fullname="VerticalSliceTests" classname="VerticalSliceTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-11 17:03:36Z" end-time="2026-12-11 17:03:39Z" duration="3.025204" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1015" name="DistinctFastTouchesConfirmOnceEach" fullname="VerticalSliceTests.DistinctFastTouchesConfirmOnceEach" methodname="DistinctFastTouchesConfirmOnceEach" classname="VerticalSliceTests" runstate="Runnable" seed="938610730" result="Passed" start-time="2026-12-11 17:03:36Z" end-time="2026-12-11 17:03:36Z" duration="0.325253" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="FocusEmptyClickAndClosedDoorDoNotAct" fullname="VerticalSliceTests.FocusEmptyClickAndClosedDoorDoNotAct" methodname="FocusEmptyClickAndClosedDoorDoNotAct" classname="VerticalSliceTests" runstate="Runnable" seed="894895116" result="Passed" start-time="2026-12-11 17:03:36Z" end-time="2026-12-11 17:03:36Z" duration="0.178908" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1017" name="FullRouteClearanceCollectionAndRestart" fullname="VerticalSliceTests.FullRouteClearanceCollectionAndRestart" methodname="FullRouteClearanceCollectionAndRestart" classname="VerticalSliceTests" runstate="Runnable" seed="1032799496" result="Passed" start-time="2026-12-11 17:03:36Z" end-time="2026-12-11 17:03:38Z" duration="1.242224" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+Your project uses a scriptable render pipeline. You can use Camera.stereoTargetEye only with the built-in renderer.
+]]></output>
+        </test-case>
+        <test-case id="1014" name="KeypadWrongClearCorrectAndRepeat" fullname="VerticalSliceTests.KeypadWrongClearCorrectAndRepeat" methodname="KeypadWrongClearCorrectAndRepeat" classname="VerticalSliceTests" runstate="Runnable" seed="1998592867" result="Passed" start-time="2026-12-11 17:03:38Z" end-time="2026-12-11 17:03:39Z" duration="1.057335" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="RangeLayerSolidBlockerAndTriggerVolume" fullname="VerticalSliceTests.RangeLayerSolidBlockerAndTriggerVolume" methodname="RangeLayerSolidBlockerAndTriggerVolume" classname="VerticalSliceTests" runstate="Runnable" seed="1818964954" result="Passed" start-time="2026-12-11 17:03:39Z" end-time="2026-12-11 17:03:39Z" duration="0.214694" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/ohtas/AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

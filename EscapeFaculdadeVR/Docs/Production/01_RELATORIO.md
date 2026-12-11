@@ -32,7 +32,7 @@ Relativo à raiz Git: `Tools/Production/audit_repository.py`.
 | ZIP baseline × blobs Git | 1472 arquivos aprovados, sem divergência |
 | Inventário estático baseline | 1472 arquivos; 6 cenas incluindo amostras; 19 scripts próprios incluindo dois Editor; zero GUIDs meta duplicados |
 | Importação inicial | Executada. O utilitário novo usava API obsoleta de SerializedProperty; corrigido para objectReferenceEntityIdValue. O erro pertencia à ferramenta adicionada, não aos scripts originais. Log inicial preservado no backup privado. |
-| Importação/compilação + auditoria final | Unity 6000.6.7f1, StandaloneWindows64, Direct3D11; marcador PRODUCTION_BASELINE_AUDIT_COMPLETE e encerramento com retorno 0. Ver Evidence/01_unity_audit.log. |
+| Importação/compilação + auditoria final | Unity 6000.6.7f1, StandaloneWindows64, Direct3D11, marcador PRODUCTION_BASELINE_AUDIT_COMPLETE e encerramento com retorno 0. O log original está no histórico Git. |
 | Captura visual | Evidence/01_prototype_baseline.png, 1280×720, inspecionada: sala graybox, quadro com operações, porta e keypad. Sem certificação de aparência final ou estéreo. |
 | Play Mode e dispositivo | NÃO EXECUTADOS; ver matriz |
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Google.XR.Cardboard;
 using TMPro;
 using UnityEngine;
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_ANDROID
 using UnityEngine.InputSystem;
 #endif
 
@@ -20,8 +20,8 @@ public class VRGazeInteractor : MonoBehaviour
     private VRInteractable focused;
     private bool focusAvailable;
     private int lastConfirmationFrame = -1;
-    private const float ConfirmationCooldown = .35f;
-    private float nextConfirmationTime;
+    private int lastTouchId;
+    private double lastTouchStart = double.NegativeInfinity;
     private static readonly HitComparer Comparer = new HitComparer();
 
     private sealed class HitComparer : IComparer<RaycastHit>
@@ -48,14 +48,18 @@ public class VRGazeInteractor : MonoBehaviour
         AimInEditor();
 #endif
         RefreshFocus();
-        bool confirm = false;
 #if UNITY_ANDROID && !UNITY_EDITOR
-        confirm = Api.IsTriggerPressed;
+        // Use the same touch slot as Cardboard. The API also filters its
+        // on-screen close and settings buttons out of the game input.
+        if (Api.IsTriggerPressed)
+        {
+            var touch = Touchscreen.current.touches[0];
+            TryConfirmTouch(touch.touchId.ReadValue(), touch.startTime.ReadValue());
+        }
 #elif UNITY_EDITOR
-        confirm = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            TryConfirm();
 #endif
-        if (confirm)
-            TryConfirmFromInput();
     }
 
 #if UNITY_EDITOR
@@ -97,10 +101,11 @@ public class VRGazeInteractor : MonoBehaviour
         focused = next;
         focusAvailable = available;
         if (focused != null)
-        {
             focused.SetFocused(true, available);
+        if (GameManager.Instance != null && GameManager.Instance.IsGameplaySuspended)
+            SetFeedback(string.Empty);
+        else if (focused != null)
             SetFeedback(available ? focused.Prompt : "Bloqueado ou fora de alcance");
-        }
     }
 
     private VRInteractable FindTarget(out bool available)
@@ -148,15 +153,13 @@ public class VRGazeInteractor : MonoBehaviour
         return result;
     }
 
-    private void TryConfirmFromInput()
+    private bool TryConfirmTouch(int id, double startTime)
     {
-        if (Time.unscaledTime < nextConfirmationTime)
-            return;
-
-        // Consume every physical press, including a blocked target, so a noisy touch
-        // cannot send several actions while the user is still aiming at one control.
-        nextConfirmationTime = Time.unscaledTime + ConfirmationCooldown;
-        TryConfirm();
+        if (id == lastTouchId && startTime == lastTouchStart)
+            return false;
+        lastTouchId = id;
+        lastTouchStart = startTime;
+        return TryConfirm();
     }
 
     public void SetFeedback(string message)

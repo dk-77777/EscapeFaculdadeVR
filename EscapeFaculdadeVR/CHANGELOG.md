@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.0.0-beta.2 — 2026-12-11
+
+- Confirmação por toque no Cardboard ignora a repetição do mesmo toque e aceita toques distintos em sequência.
+- A pausa limpa a legenda e as mensagens de interação. O botão mantém sua posição ao retomar no mesmo local. O painel verifica a linha de visão dos próprios botões antes de aparecer.
+- O teclado apaga um dígito por vez. A cena inclui o menu inicial simplificado, o painel de pausa compartilhado e o visual provisório do professor que já estava na campanha.
+
 ## 1.0.0-beta.1 — 2026-12-04
 
 - Integração Android/Cardboard com retículo, confirmação, teleporte, menu e configurações persistentes.

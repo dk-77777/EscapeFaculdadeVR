@@ -29,6 +29,11 @@ namespace EscapeFaculdade.EditorTools
 
         public static void Before() => Run("14_navigation_before.json");
         public static void After() => Run("14_navigation_after.json");
+        public static void RunCurrentQA()
+        {
+            Run("qa_navigation.json");
+            ProductionBaselineAudit.RunCurrentQA();
+        }
 
         private static void Run(string file)
         {

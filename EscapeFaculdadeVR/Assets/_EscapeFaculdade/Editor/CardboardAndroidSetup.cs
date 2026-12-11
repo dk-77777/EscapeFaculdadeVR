@@ -128,9 +128,10 @@ namespace EscapeFaculdade.EditorTools
 
         public static void BuildCampaignDelivery()
         {
-            ValidateCampaign("15_project_validation.json");
-            Build(CampusIntegrationSetup.ScenePath, "EscapeFaculdadeVR-" + PlayerSettings.bundleVersion + ".apk",
-                "15_build_result.json", BuildOptions.None);
+            var version = PlayerSettings.bundleVersion;
+            ValidateCampaign($"entrega-{version}-validacao-xr.json");
+            Build(CampusIntegrationSetup.ScenePath, $"EscapeFaculdadeVR-{version}.apk",
+                $"entrega-{version}-build.json", BuildOptions.None);
         }
 
         private static void ValidateCampaign(string validationFile)

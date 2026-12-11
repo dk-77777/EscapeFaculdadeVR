@@ -1,0 +1,30 @@
+{
+  "signature": [
+    "Verifies",
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): false",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false",
+    "Verified for SourceStamp: false",
+    "Number of signers: 1",
+    "Signer #1 certificate DN: C=US, O=Android, CN=Android Debug",
+    "Signer #1 certificate SHA-256 digest: 63b0774c49aaf35468659685c1cfdad9a39f42a2ef85586aea99cd2526e12bae",
+    "Signer #1 certificate SHA-1 digest: ce68c9d7b5776df3ddb7dfbd78ad74b6768df38c",
+    "Signer #1 certificate MD5 digest: 52b95ee4d4f791660fb0993b974a3e43",
+    "Signer #1 key algorithm: RSA",
+    "Signer #1 key size (bits): 2048",
+    "Signer #1 public key SHA-256 digest: b2596578693ea017e98c425280898b5810fcc012fad5f499d3c07cde9f5dd0c6",
+    "Signer #1 public key SHA-1 digest: 56f073a32529ce4a430b61451859d02004692db8",
+    "Signer #1 public key MD5 digest: c19bcf035cc1e92ab5559836e567d88e"
+  ],
+  "sha256": "F59BB3FFC28145B62BE31CFCD8144EB08555A52CA2E58254D65C021E3F4CB91C",
+  "apk": "EscapeFaculdadeVR-1.0.0-beta.2.apk",
+  "bytes": 85152117,
+  "manifest": [
+    "package: name='com.escapefaculdadevr.prototype' versionCode='3' versionName='1.0.0-beta.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+    "sdkVersion:'26'",
+    "targetSdkVersion:'36'",
+    "native-code: 'arm64-v8a' 'armeabi-v7a'"
+  ]
+}

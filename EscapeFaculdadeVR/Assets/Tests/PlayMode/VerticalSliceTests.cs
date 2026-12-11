@@ -99,6 +99,29 @@ public class VerticalSliceTests
     }
 
     [UnityTest]
+    public IEnumerator DistinctFastTouchesConfirmOnceEach()
+    {
+        Aim(GameObject.Find("Teleport_Painel"));
+        Assert.IsTrue(Confirm());
+        yield return null;
+
+        var confirmTouch = gaze.GetType().GetMethod("TryConfirmTouch", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.NotNull(confirmTouch);
+        AimKey("4");
+        Assert.IsTrue((bool)confirmTouch.Invoke(gaze, new object[] { 1, 10d }));
+        Assert.AreEqual("4---", Display());
+        yield return null;
+
+        AimKey("3");
+        Assert.IsFalse((bool)confirmTouch.Invoke(gaze, new object[] { 1, 10d }));
+        Assert.AreEqual("4---", Display());
+
+        // Drivers may reuse a touch ID. A new start time still counts as a new touch.
+        Assert.IsTrue((bool)confirmTouch.Invoke(gaze, new object[] { 1, 10.06d }));
+        Assert.AreEqual("43--", Display());
+    }
+
+    [UnityTest]
     public IEnumerator RangeLayerSolidBlockerAndTriggerVolume()
     {
         var auxiliary = Object.Instantiate(GameObject.Find("Cartao_Teste"));
@@ -229,10 +252,15 @@ public class VerticalSliceTests
 
     private void Press(string label)
     {
+        AimKey(label);
+        Assert.IsTrue(Confirm(), "Key must be reachable: " + label);
+    }
+
+    private void AimKey(string label)
+    {
         var key = keypad.GetComponentsInChildren<MonoBehaviour>().Single(x =>
             x.GetType().Name == "VRKeypadTarget" && x.name == "Button_" + label);
         Aim(key.gameObject);
-        Assert.IsTrue(Confirm(), "Key must be reachable: " + label);
     }
 
     private string Display()

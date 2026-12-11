@@ -37,3 +37,28 @@ Docs/Production/Evidence/07_reference_*.png
 # Archived prototype tones, replaced in campaign scenes.
 Assets/_EscapeFaculdade/Audio/Prototype/
 EscapeFaculdadeVR_Backups/
+
+# Cópia local antiga do Unity na raiz. O projeto principal está na subpasta.
+/Assets/
+/Packages/
+/ProjectSettings/
+/Docs/
+/Entrega/
+
+# Estudos fora da campanha e saídas de ferramentas.
+/ArteProfessor/*
+!/ArteProfessor/LowPoly/
+/ArteProfessor/LowPoly/*
+!/ArteProfessor/LowPoly/ProfessorReferencia/
+/ArteProfessor/LowPoly/ProfessorReferencia/ProfessorPack/
+/ArteProfessor/LowPoly/ProfessorReferencia/RostoFotos/
+/ArteProfessor/LowPoly/ProfessorReferencia/RostoPrancha/
+/ArteProfessor/LowPoly/ProfessorReferencia/RostoPranchaRefinado/
+/ArteProfessor/LowPoly/ProfessorReferencia/montar_professor_pack.py
+/ArteProfessor/LowPoly/ProfessorReferencia/professor_pack_roupa.py
+/ArteProfessor/LowPoly/ProfessorReferencia/remodelar_rosto_fotos.py
+/ArteProfessor/LowPoly/ProfessorReferencia/rosto_foto_cabelo.py
+*.blend1
+__pycache__/
+/EscapeFaculdadeVR/Docs/Production/Evidence/*.log
+/EscapeFaculdadeVR/Docs/Production/Evidence/*_reference_*.png

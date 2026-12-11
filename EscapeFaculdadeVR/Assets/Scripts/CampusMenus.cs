@@ -18,11 +18,19 @@ public class CampusMenus : MonoBehaviour
     [SerializeField] private TeleportNetwork network;
 
     private const string VolumeKey="EscapeFaculdade.VolumePercent";
+    private static readonly float[] PlacementAngles = { 0f, 34f, -34f, 68f, -68f, 110f, -110f, 180f };
+    private static readonly Vector2[] MenuSightSamples =
+    {
+        Vector2.zero, new Vector2(-.59f, -.29f), new Vector2(0f, -.29f),
+        new Vector2(.59f, -.29f), new Vector2(-.62f, .19f), new Vector2(.62f, .19f)
+    };
+    private readonly RaycastHit[] placementHits = new RaycastHit[32];
     private Page returnPage=Page.Home;
     private int volume;
     private float showCaptionUntil;
     private bool holdsPause;
     private float previousScale=1f;
+    private VRGazeInteractor gaze;
 
     public Page CurrentPage { get; private set; }=Page.Home;
     public bool IsPlaying => CurrentPage==Page.Playing;
@@ -31,6 +39,7 @@ public class CampusMenus : MonoBehaviour
 
     private void Awake()
     {
+        gaze = view.GetComponent<VRGazeInteractor>();
         volume=Mathf.Clamp(PlayerPrefs.GetInt(VolumeKey,80),0,100);
         AudioListener.volume=volume/100f;
         Show(Page.Home,true);
@@ -40,7 +49,7 @@ public class CampusMenus : MonoBehaviour
     public void Begin() => Show(Page.Intro,false);
     public void FinishIntro() => Show(Page.Playing,false);
     public void OpenPause() => Show(Page.Pause,true);
-    public void Resume() => Show(Page.Playing,false);
+    public void Resume() => Show(Page.Playing, false, preserveWorldControls: true);
 
     public void OpenControls()
     {
@@ -116,11 +125,15 @@ public class CampusMenus : MonoBehaviour
             HideCaption();
     }
 
-    private void Show(Page page,bool reposition)
+    private void Show(Page page, bool reposition, bool preserveWorldControls = false)
     {
         if (manager.IsFinished) return;
+        bool leavingGameplay = IsPlaying && page != Page.Playing;
         CurrentPage=page;
         bool inGame=page==Page.Playing;
+        if (leavingGameplay)
+            HideCaption();
+        gaze?.SetFeedback(string.Empty);
         if (!inGame && reposition) Place(surface,1.92f,0f,0f);
         for (int i=0;i<pages.Length;i++) SetVisible(pages[i],!inGame && i==(int)page-1);
         SetVisible(pauseControl.gameObject,inGame);
@@ -130,7 +143,8 @@ public class CampusMenus : MonoBehaviour
         if (inGame)
         {
             ReleasePause();
-            MoveWorldControls();
+            if (!preserveWorldControls)
+                MoveWorldControls();
             RefreshObjective();
         }
         else if (!holdsPause)
@@ -216,7 +230,7 @@ public class CampusMenus : MonoBehaviour
         facing.Normalize();
         Vector3 best=facing;
         float available=.0f;
-        foreach (float angle in new[] {0f,34f,-34f,68f,-68f,110f,-110f,180f})
+        foreach (float angle in PlacementAngles)
         {
             Vector3 candidate=Quaternion.Euler(0,angle,0)*facing;
             Vector3 right=Vector3.Cross(Vector3.up,candidate);
@@ -233,6 +247,12 @@ public class CampusMenus : MonoBehaviour
                         clear=Mathf.Min(clear,edgeHit.distance-.19f);
                 }
             }
+            if (clear < .67f)
+                continue;
+            while (clear >= .67f && !HasClearSight(target, origin + candidate * clear, right))
+                clear -= .24f;
+            if (clear < .67f)
+                continue;
             if (clear>available)
             {
                 available=clear;
@@ -243,6 +263,34 @@ public class CampusMenus : MonoBehaviour
         Vector3 side=Vector3.Cross(Vector3.up,best);
         target.SetPositionAndRotation(view.position+side*lateral+Vector3.up*elevation+
             best*Mathf.Clamp(available,.67f,requestedDistance),Quaternion.LookRotation(best,Vector3.up));
+    }
+
+    private bool HasClearSight(Transform target, Vector3 center, Vector3 right)
+    {
+        if (target != surface)
+            return HasClearSightToPoint(target, center);
+        foreach (var sample in MenuSightSamples)
+            if (!HasClearSightToPoint(target, center + right * sample.x + Vector3.up * sample.y))
+                return false;
+        return true;
+    }
+
+    private bool HasClearSightToPoint(Transform target, Vector3 point)
+    {
+        var line = point - view.position;
+        int count = Physics.RaycastNonAlloc(view.position, line.normalized, placementHits,
+            line.magnitude - .07f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
+        if (count == placementHits.Length)
+            return false;
+        for (int i = 0; i < count; i++)
+        {
+            var collider = placementHits[i].collider;
+            if (collider.transform.IsChildOf(target) || collider.transform.IsChildOf(pauseControl))
+                continue;
+            if (!collider.isTrigger || collider.GetComponentInParent<VRInteractable>() != null)
+                return false;
+        }
+        return true;
     }
 
     private static void SetVisible(GameObject page,bool visible)

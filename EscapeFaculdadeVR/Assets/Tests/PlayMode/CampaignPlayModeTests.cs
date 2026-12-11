@@ -196,6 +196,87 @@ public class CampaignPlayModeTests
     }
 
     [UnityTest]
+    public IEnumerator PauseClearsNotificationsAndReusesInterfaceForFiftyCycles()
+    {
+        var menu = FindComponent("CampusMenus");
+        var sound = FindComponent("CampusSound");
+        var professor = FindComponent("CampusProfessor");
+        Call(professor, "SetHuntEnabled", false);
+
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01", "4362");
+        yield return new WaitForSeconds(.8f);
+        yield return Travel("entrada", "lab_hub", "lab_entrada", "lab_puzzle");
+        Assert.IsTrue((bool)Call(manager, "TryCollectCard", "LAB"));
+        var caption = GameObject.Find("LegendaProfessor").GetComponents<MonoBehaviour>()
+            .Single(x => x.GetType().Name == "TextMeshPro");
+        Assert.That(Get(caption, "text"), Is.Not.Empty);
+        var status = GameObject.Find("Status").GetComponents<MonoBehaviour>()
+            .Single(x => x.GetType().Name == "TextMeshPro");
+
+        var panel = GameObject.Find("CampusMenuSurface");
+        var controls = panel.GetComponentsInChildren<Transform>(true).Length;
+        int pauseCount = Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include)
+            .Count(x => x.GetType().Name == "VRActionTarget" && x.name == "Abrir_Menu");
+        Assert.AreEqual(1, pauseCount);
+        for (int cycle = 0; cycle < 50; cycle++)
+        {
+            yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
+            Assert.AreEqual("Pause", Get(menu, "CurrentPage").ToString());
+            Assert.AreEqual(0f, Time.timeScale);
+            Assert.IsFalse((bool)Get(sound, "LoopsRunning"));
+            Assert.IsFalse(caption.GetComponent<Renderer>().enabled);
+            if (cycle == 0)
+                Capture("09_pause_during_caption.png", gaze.transform.position, panel.transform.position);
+            yield return MenuTestAccess.Click(gaze, "Menu_Continuar");
+            if (cycle == 0)
+                Capture("09_resume_after_caption.png", gaze.transform.position, caption.transform.position);
+            Assert.AreEqual("Playing", Get(menu, "CurrentPage").ToString());
+            Assert.That(Get(caption, "text"), Is.Empty, "A caption already interrupted by pause must not reappear.");
+            Assert.That(Get(status, "text"), Is.Empty, "The gaze HUD must clear the previous menu prompt on resume.");
+            Assert.AreEqual(1f, Time.timeScale);
+        }
+
+        Assert.AreEqual(controls, panel.GetComponentsInChildren<Transform>(true).Length);
+        Assert.AreEqual(pauseCount, Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include)
+            .Count(x => x.GetType().Name == "VRActionTarget" && x.name == "Abrir_Menu"));
+        Assert.AreEqual("lab_puzzle", Get(network, "CurrentNode"));
+        Assert.AreEqual(1, Get(manager, "CollectedCards"));
+        yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
+        yield return MenuTestAccess.Click(gaze, "Menu_Reiniciar");
+        yield return null;
+        Assert.AreEqual("Home", Get(FindComponent("CampusMenus"), "CurrentPage").ToString());
+        Assert.AreEqual(0, Get(FindComponent("GameManager"), "CollectedCards"));
+    }
+
+    [UnityTest]
+    public IEnumerator PausePreservesKeypadInputAndFreezesOpeningDoor()
+    {
+        yield return Travel("painel");
+        var keypad = GameObject.Find("Keypad_01");
+        yield return Click(keypad.transform.Find("Button_4").gameObject);
+        yield return Click(keypad.transform.Find("Button_3").gameObject);
+        yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
+        var two = keypad.transform.Find("Button_2").GetComponents<MonoBehaviour>()
+            .Single(x => x.GetType().Name == "VRKeypadTarget");
+        Assert.IsFalse((bool)Get(two, "IsAvailable"));
+        yield return MenuTestAccess.Click(gaze, "Menu_Continuar");
+        yield return EnterCode("Keypad_01", "62");
+
+        var door = GameObject.Find("Door_01").GetComponents<MonoBehaviour>()
+            .Single(x => x.GetType().Name == "DoorController");
+        Assert.IsFalse((bool)Get(door, "IsOpen"));
+        yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
+        Assert.IsFalse((bool)Get(door, "IsOpen"));
+        yield return new WaitForSecondsRealtime(.8f);
+        Assert.IsFalse((bool)Get(door, "IsOpen"), "The opening animation must wait while the game is paused.");
+        yield return MenuTestAccess.Click(gaze, "Menu_Continuar");
+        yield return new WaitForSeconds(.8f);
+        Assert.IsTrue((bool)Get(door, "IsOpen"));
+        yield return Travel("entrada");
+    }
+
+    [UnityTest]
     public IEnumerator ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace()
     {
         var professor = FindComponent("CampusProfessor");

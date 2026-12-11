@@ -8,7 +8,7 @@ Ambiente: Windows local, Unity 6000.6.7f1, Direct3D11, target ativo StandaloneWi
 | B02 | Backup Git íntegro | APROVADO | git bundle verify; hash em 01_preservation_verification.json |
 | B03 | Arquivo de fontes baseline recuperável | APROVADO, 1472 blobs conferidos | 01_preservation_verification.json |
 | B04 | GUIDs meta duplicados em arquivos versionados | APROVADO, zero | 01_repository_inventory.json |
-| B05 | Compilação/entrada do método Editor | APROVADO após correção da API do auditor | 01_unity_audit.log; retorno 0 |
+| B05 | Compilação/entrada do método Editor | APROVADO após correção da API do auditor | [Relatório da etapa 01](01_RELATORIO.md), retorno 0 |
 | B06 | Abrir Basic/Sample/Prototipo | APROVADO; zero scripts ausentes | 01_editor_audit.json |
 | B07 | Referências de UI herdadas | PENDENTE: 31 Sample, 8 protótipo | 01_editor_audit.json, propriedades exatas |
 | B08 | Shader/material inválido no escopo varrido | Zero detectados; não é QA visual completo | 01_editor_audit.json |
@@ -24,8 +24,8 @@ Ambiente: Windows local, Unity 6000.6.7f1, Direct3D11, target ativo StandaloneWi
 
 | ID | Caso | Resultado | Evidência |
 |---|---|---|---|
-| A01 | Instalação de módulos no Editor existente | APROVADO, Hub concluiu | 02_android_module_install.log |
-| A02 | Importação Cardboard v1.36.0 e configuração | APROVADO, Editor retorno 0 | 02_cardboard_setup.log; lock com hash da tag |
+| A01 | Instalação de módulos no Editor existente | APROVADO, Hub concluiu | [Relatório da etapa 02](02_RELATORIO.md) |
+| A02 | Importação Cardboard v1.36.0 e configuração | APROVADO, Editor retorno 0 | [Relatório da etapa 02](02_RELATORIO.md) e lock com hash da tag |
 | A03 | Primeiro APK HelloCardboard ARM64 | GERADO; 1 erro de callback e 360 avisos | 02_build_result.json; log local identificado em 02_RELATORIO.md |
 | A04 | Correção do callback incompatível | APROVADO no novo build: zero erros | DECISOES.md; 02_prototype_build_result.json |
 | A05 | Project Validation Android | APROVADO, zero erros; um aviso de sample Hands | 02_project_validation.json |
@@ -39,7 +39,7 @@ Nenhum teste funcional foi substituído por leitura de código. A auditoria não
 
 ## Vertical slice — etapa 03
 
-Execução real em Play Mode pelo Unity Test Framework, Direct3D11: 4 testes aprovados, 0 falhas, processo encerrado com código 0. Evidências atuais em `03_playmode_results.xml` e `03_playmode.log`. XMLs com falhas anteriores estão identificados como failure e registram defeitos corrigidos, não aprovação.
+O Unity Test Framework executou quatro testes em Play Mode com Direct3D11. Todos passaram e o processo encerrou com código 0. [Resultado da etapa](Evidence/03_playmode_results.xml)
 
 | Caso UTF | Verificações efetivas | Resultado |
 |---|---|---|
