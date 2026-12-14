@@ -15,6 +15,16 @@ public class VRGazeInteractor : MonoBehaviour
     [SerializeField] private LayerMask raycastLayers = Physics.DefaultRaycastLayers;
     [SerializeField] private LayerMask interactiveLayers = 1 << 8;
     [SerializeField] private TMP_Text feedbackText;
+    [SerializeField] private bool gazeOnly;
+    public const float DwellSeconds = 3f;
+    private double focusStarted;
+    private bool consumed;
+    private bool interrupted;
+    private TMP_Text activeLabel;
+    private Vector3 labelScale;
+    private Color labelColor;
+    public float DwellProgress => gazeOnly && focusAvailable && !consumed && !interrupted
+        ? Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - focusStarted) / DwellSeconds)) : 0f;
 
     private readonly RaycastHit[] hits = new RaycastHit[32];
     private VRInteractable focused;
@@ -49,6 +59,18 @@ public class VRGazeInteractor : MonoBehaviour
         AimInEditor();
 #endif
         RefreshFocus();
+        if (gazeOnly)
+        {
+            if (activeLabel != null)
+            {
+                float emphasis = Mathf.SmoothStep(0, 1, DwellProgress * 5f);
+                activeLabel.transform.localScale = labelScale * (1f + .075f * emphasis);
+                activeLabel.color = Color.Lerp(labelColor, new Color(.46f,1f,.92f), emphasis);
+            }
+            if (DwellProgress >= 1f)
+                TryConfirm();
+            return;
+        }
 #if UNITY_ANDROID && !UNITY_EDITOR
         // Use the same touch slot as Cardboard. The API also filters its
         // on-screen close and settings buttons out of the game input.
@@ -97,10 +119,22 @@ public class VRGazeInteractor : MonoBehaviour
         VRInteractable next = FindTarget(out bool available);
         if (next == focused && available == focusAvailable)
             return;
+        if (next != focused) consumed = false;
+        ResetLabel();
+        focusStarted = Time.unscaledTimeAsDouble;
         if (focused != null)
             focused.SetFocused(false, false);
         focused = next;
         focusAvailable = available;
+        if (gazeOnly && available && focused is VRActionTarget)
+        {
+            activeLabel = focused.GetComponentInChildren<TMP_Text>();
+            if (activeLabel != null)
+            {
+                labelScale = activeLabel.transform.localScale;
+                labelColor = activeLabel.color;
+            }
+        }
         if (focused != null)
             focused.SetFocused(true, available);
         if (GameManager.Instance != null && (GameManager.Instance.IsGameplaySuspended || GameManager.Instance.IsFinished))
@@ -148,6 +182,7 @@ public class VRGazeInteractor : MonoBehaviour
         RefreshFocus();
         if (focused == null || !focusAvailable || player == null)
             return false;
+        consumed = true;
         bool collectingCard = focused is VRKeycardTarget;
         bool result = focused.Confirm(player);
         if (result)
@@ -175,10 +210,32 @@ public class VRGazeInteractor : MonoBehaviour
             feedbackText.text = message;
     }
 
+    private void ResetLabel()
+    {
+        if (activeLabel == null) return;
+        activeLabel.transform.localScale = labelScale;
+        activeLabel.color = labelColor;
+        activeLabel = null;
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        interrupted = paused;
+        focusStarted = Time.unscaledTimeAsDouble;
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        focusStarted = Time.unscaledTimeAsDouble;
+    }
+
     private void OnDisable()
     {
+        ResetLabel();
         if (focused != null)
             focused.SetFocused(false, false);
         focused = null;
+        focusAvailable = false;
+        consumed = false;
     }
 }

@@ -29,12 +29,14 @@ Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas gu
 
 | Onde | Como começar |
 | --- | --- |
-| Android com Cardboard | Instale o APK em um celular com Android 8 ou superior, OpenGL ES 3 e sensores compatíveis. Configure o visor no Cardboard. Mire com o retículo e confirme com o botão do visor ou com um toque na tela. |
-| Unity sem visor | Abra a subpasta `EscapeFaculdadeVR/` no Unity 6000.6.7f1. Selecione a cena `Assets/_EscapeFaculdade/Scenes/Game.unity` e pressione **Play**. Na aba **Game**, use as setas para mirar ou segure o botão direito enquanto move o mouse. Confirme com o clique esquerdo. |
+| APK da beta.2 no Android | Instale o APK em um celular com Android 8 ou superior, OpenGL ES 3 e sensores compatíveis. Configure o visor no Cardboard. Essa versão ainda usa o botão do visor ou um toque na tela. |
+| Campanha atual no Unity | Abra a subpasta `EscapeFaculdadeVR/` no Unity 6000.6.7f1. Selecione a cena `Assets/_EscapeFaculdade/Scenes/Game.unity` e pressione **Play**. Na aba **Game**, use as setas para mirar ou segure o botão direito enquanto move o mouse. |
 
-**Na versão em desenvolvimento no Unity**, escolha **Iniciar** e ouça o professor. Quando a sala apagar, mire no interruptor iluminado em âmbar e confirme. Para pausar, olhe para baixo e confirme em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e quantos cartões você já encontrou.
+**Olhe por três segundos para ativar.** Quando o anel se completa, a ação acontece uma vez. Desvie o olhar para cancelar ou para selecionar a mesma tecla de novo. No Cardboard, mire com o centro do visor.
 
-Para se deslocar, mire em um marcador no chão e confirme. Nos teclados, **LIM** apaga o último dígito e **OK** envia o código. Em **Opções**, você pode ajustar o volume e reduzir a variação da luz.
+Comece em **Iniciar** e ouça o professor. Quando a sala apagar, olhe para o interruptor iluminado em âmbar. Os círculos no chão levam você de uma área a outra. Nos teclados, **LIM** apaga o último dígito e **OK** envia o código.
+
+Para pausar, olhe para baixo e mantenha a mira em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e os cartões coletados. Em **Opções**, você pode ajustar o volume e suavizar as mudanças de luz.
 
 ## Estado da beta
 

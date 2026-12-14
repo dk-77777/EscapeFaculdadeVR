@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class ClassroomOpening : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class ClassroomOpening : MonoBehaviour
     [SerializeField] private AudioClip accusation;
     [SerializeField] private AudioClip challenge;
     [SerializeField] private AudioClip latch;
+    [SerializeField] private AudioClip powerCut;
     [SerializeField] private VRActionTarget lightSwitch;
     [SerializeField] private Transform rocker;
     [SerializeField] private TMP_Text caption;
@@ -22,11 +24,33 @@ public class ClassroomOpening : MonoBehaviour
     private Stage stage;
     private float elapsed;
     private bool paused;
+    private float danger;
+    private AudioSource impact;
+    public bool IsPowerCutPlaying => impact != null && impact.isPlaying;
+    private static readonly int NightId = Shader.PropertyToID("_Night");
     public bool Complete => stage == Stage.Complete;
     public bool WaitingForLight => stage == Stage.Waiting;
 
+    private void LateUpdate()
+    {
+        bool alert = lighting.CurrentMood == CampusLighting.Mood.Alert;
+        danger = Mathf.MoveTowards(danger, alert ? 1f : 0f, Time.deltaTime * 1.4f);
+        bool gentle = lighting.ReduceLightingChanges;
+        float strength = gentle ? .965f : 1f;
+        float pulse = 1f + Mathf.Sin(Time.time * 1.18f) * .045f;
+        if (lighting.CurrentMood != CampusLighting.Mood.Normal) pulse *= .81f;
+        if (alert) pulse += .12f * Mathf.Sin(Time.time * 5.5f);
+        properties.SetVector(NightId, new Vector4(strength, danger * (gentle ? .55f : .88f), pulse, 0));
+        veil.SetPropertyBlock(properties);
+    }
+
     private void Awake()
     {
+        veil.GetComponentInParent<Camera>().GetUniversalAdditionalCameraData().requiresDepthTexture = true;
+        impact = gameObject.AddComponent<AudioSource>();
+        impact.playOnAwake = false;
+        impact.clip = powerCut;
+        impact.volume = .39f;
         professor.enabled = false;
         SetSwitchEnabled(false);
         SetDarkness(.98f);
@@ -52,12 +76,14 @@ public class ClassroomOpening : MonoBehaviour
         if (paused)
         {
             voice.Pause();
+            impact?.Pause();
             professor.enabled = false;
             SetDarkness(.98f);
         }
         else
         {
             voice.UnPause();
+            impact?.UnPause();
             professor.enabled = stage == Stage.Accusation || stage == Stage.Challenge;
             if (Complete || stage == Stage.Entrance) SetDarkness(0f);
         }
@@ -89,7 +115,7 @@ public class ClassroomOpening : MonoBehaviour
                 }
                 break;
             case Stage.Accusation:
-                SetDarkness(.94f);
+                SetDarkness(Mathf.Lerp(.77f,.94f,Mathf.SmoothStep(0,1,elapsed / .52f)));
                 if (elapsed < 2.45f) caption.text = "Então, vocês realmente acharam";
                 else if (elapsed < 5.22f) caption.text = "que podiam usar inteligência artificial\npara fazer o trabalho";
                 else caption.text = "e que ninguém perceberia?";
@@ -97,7 +123,7 @@ public class ClassroomOpening : MonoBehaviour
                     StartLine(Stage.Challenge, challenge);
                 break;
             case Stage.Challenge:
-                SetDarkness(.94f);
+                SetDarkness(.94f + .06f * Mathf.SmoothStep(0,1,elapsed - challenge.length + 1));
                 caption.text = elapsed < 4.35f
                     ? "Se vocês realmente aprenderam\nalguma coisa durante o semestre,"
                     : "vão conseguir sair.";
@@ -106,6 +132,7 @@ public class ClassroomOpening : MonoBehaviour
                     professor.enabled = false;
                     caption.text = "";
                     voice.PlayOneShot(latch, .8f);
+                    if (powerCut != null) impact.Play();
                     stage = Stage.Blackout;
                     elapsed = 0;
                 }
@@ -121,7 +148,7 @@ public class ClassroomOpening : MonoBehaviour
                 break;
             case Stage.Waiting:
                 SetDarkness(.995f, Mathf.Clamp01(elapsed * 2f));
-                caption.text = elapsed > 1f ? "Mire no interruptor e confirme para acender a luz." : "";
+                caption.text = elapsed > 1f ? "Olhe para o interruptor por 3 segundos." : "";
                 break;
             case Stage.Restoring:
                 float duration = lighting.ReduceLightingChanges ? .95f : .48f;
@@ -147,7 +174,7 @@ public class ClassroomOpening : MonoBehaviour
     private void SetDarkness(float amount, float beacon = 0)
     {
         properties ??= new MaterialPropertyBlock();
-        veil.enabled = amount > 0;
+        veil.enabled = true;
         Vector4 target = lightSwitch.transform.position;
         target.w = beacon;
         properties.SetVector("_Beacon", target);

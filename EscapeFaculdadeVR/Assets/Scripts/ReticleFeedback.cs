@@ -7,6 +7,7 @@ public class ReticleFeedback : MonoBehaviour
     private static readonly int InnerId=Shader.PropertyToID("_InnerDiameter");
     private static readonly int OuterId=Shader.PropertyToID("_OuterDiameter");
     private static readonly int DistanceId=Shader.PropertyToID("_DistanceInMeters");
+    private static readonly int ProgressId=Shader.PropertyToID("_Progress");
 
     [SerializeField] private VRGazeInteractor gaze;
     private Renderer ring;
@@ -61,6 +62,7 @@ public class ReticleFeedback : MonoBehaviour
         float distance = Mathf.Max(.45f, ringMaterial.GetFloat(DistanceId));
         float radius = Mathf.Clamp(outer * scale, .0055f * distance, .012f * distance);
         properties.SetFloat(DistanceId, distance);
+        properties.SetFloat(ProgressId, gaze.DwellProgress);
         properties.SetColor(ColorId,color);
         properties.SetFloat(InnerId, radius * (outer > 0f ? inner / outer : 0f));
         properties.SetFloat(OuterId, radius);

@@ -41,6 +41,7 @@ public class CampusMenus : MonoBehaviour
 
     public Page CurrentPage { get; private set; }=Page.Home;
     public bool IsPlaying => CurrentPage==Page.Playing;
+    public bool AnnouncementPlaying => speaking != null && speaking.isPlaying;
     public int VolumePercent => volume;
     public string CurrentObjective => objective!=null ? objective.text : "";
 

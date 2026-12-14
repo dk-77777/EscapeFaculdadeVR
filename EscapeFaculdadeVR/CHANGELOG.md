@@ -2,6 +2,10 @@
 
 ## Em desenvolvimento · 14 de dezembro de 2026
 
+- Na cena Game, mantenha a mira no alvo por três segundos para ativar. O anel mostra quanto falta. Para repetir uma tecla, desvie a mira e volte a olhar para ela.
+- A iluminação acompanha a direção do olhar e muda durante a perseguição. O aviso do professor agora dura pelo menos 4,25 segundos para dar tempo de mirar na rota de fuga.
+- O menu ganhou uma ilustração noturna. A lousa mostra as mesmas contas escritas a giz. A porta, os teclados e as luzes de emergência receberam novas peças feitas no Blender.
+- A trilha original *Depois da aula* toca durante a exploração. O volume diminui durante os avisos. As duas falas de abertura usam as gravações do Gustavo com reverberação de sala.
 - O professor aparece na sala de aula e fala com a turma. Depois do apagão, o jogador precisa acender a luz no interruptor ao lado do teclado.
 - O monitor da abertura e os painéis de configuração saíram da sala. Para pausar, olhe para baixo e confirme ou use Esc no Editor. O objetivo e a quantidade de cartões ficam no menu de pausa.
 - A mira ocupa menos espaço sobre as letras. O início, a pausa e os finais de partida usam texto sobre o próprio cenário escurecido.

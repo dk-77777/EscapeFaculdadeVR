@@ -14,6 +14,7 @@ public abstract class VRInteractable : VRPointerMessageReceiver
 
     public float MaxDistance => maxDistance;
     public string Prompt => prompt;
+    protected virtual Color FocusColor => new Color(.12f, .75f, .85f);
     public virtual bool IsAvailable => isActiveAndEnabled &&
         (GameManager.Instance == null ||
             ((allowAfterCampaignEnd || !GameManager.Instance.IsFinished) &&
@@ -40,7 +41,7 @@ public abstract class VRInteractable : VRPointerMessageReceiver
             return;
         focusRenderer.GetPropertyBlock(properties);
         properties.SetColor(BaseColor, focused
-            ? (available ? new Color(0.12f, 0.75f, 0.85f) : new Color(0.9f, 0.25f, 0.12f))
+            ? (available ? FocusColor : new Color(0.9f, 0.25f, 0.12f))
             : originalColor);
         focusRenderer.SetPropertyBlock(properties);
     }

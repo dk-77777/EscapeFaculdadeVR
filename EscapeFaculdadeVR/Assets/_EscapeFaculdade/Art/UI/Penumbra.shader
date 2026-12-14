@@ -4,12 +4,71 @@ Shader "EscapeFaculdade/Penumbra"
     {
         _Darkness ("Darkness", Range(0,1)) = 0
         _Beacon ("Switch direction and strength", Vector) = (0,0,1,0)
+        _Night ("Night, danger and heartbeat", Vector) = (0,0,0,0)
     }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Transparent+100" }
         Pass
         {
+            Cull Front ZWrite Off ZTest Always
+            Blend DstColor Zero
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            float4 _Night;
+            struct InData { float4 pos : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct OutData
+            {
+                float4 pos : SV_POSITION;
+                float3 view : TEXCOORD0;
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+            OutData Vert(InData v)
+            {
+                OutData o;
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                float3 world = TransformObjectToWorld(v.pos.xyz);
+                o.pos = TransformWorldToHClip(world);
+                o.view = TransformWorldToView(world);
+                return o;
+            }
+            half4 Frag(OutData i) : SV_Target
+            {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
+                float2 uv = i.pos.xy / _ScaledScreenParams.xy;
+                float depth = SampleSceneDepth(uv);
+                #if !UNITY_REVERSED_Z
+                    depth = lerp(UNITY_NEAR_CLIP_VALUE,1,depth);
+                #endif
+                float3 p = ComputeWorldSpacePosition(uv,depth,UNITY_MATRIX_I_VP);
+                float3 delta = p - GetCameraPositionWS();
+                half beam = smoothstep(.78,1,-normalize(i.view).z);
+                half reach = rcp(1+.058*dot(delta,delta));
+                // Alternate pools of fluorescent light and shade down the corridor.
+                float cell = frac((p.z-1.5)*.2+.5)-.5;
+                half strip = saturate(1-5*abs(cell));
+                half falloff = .13+.87*smoothstep(.0,2.96,p.y);
+                half ambient = strip*strip*falloff;
+                half light = (.045+.87*beam*beam)*reach + .34*ambient;
+                half3 cool = half3(.008,.027,.045) + half3(.36,.80,.94)*light;
+                half3 alarm = half3(.21,.021,.012) + half3(.85,.50,.44)*light;
+                half3 grade = lerp(cool,alarm,_Night.y) * _Night.z;
+                // Red spill anchored at the two end doors, independent of the view.
+                float3 door = float3(p.x,p.y-2.45,min(abs(p.z-3.1),abs(p.z-29.85)));
+                half glow = exp2(-3.6*dot(door,door));
+                grade += half3(1,.043,.01)*glow;
+                return half4(lerp(half3(1,1,1),grade,_Night.x),1);
+            }
+            ENDHLSL
+        }
+        Pass
+        {
+            Tags { "LightMode"="UniversalForward" }
             Cull Front
             ZWrite Off
             ZTest Always

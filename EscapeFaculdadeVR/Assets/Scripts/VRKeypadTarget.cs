@@ -4,6 +4,7 @@ using UnityEngine;
 public class VRKeypadTarget : VRInteractable
 {
     private KeypadButton key;
+    protected override Color FocusColor => new Color(.045f, .43f, .52f);
 
     protected override void Awake()
     {

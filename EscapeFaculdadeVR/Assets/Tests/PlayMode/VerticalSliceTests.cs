@@ -301,15 +301,21 @@ public class VerticalSliceTests
             return;
         var obj = new GameObject("Temporary validation camera");
         var camera = obj.AddComponent<Camera>();
+        var data = obj.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+        data.requiresDepthTexture = true;
         camera.transform.position = position;
         camera.transform.LookAt(lookAt);
         camera.nearClipPlane = 0.05f;
-        camera.stereoTargetEye = StereoTargetEyeMask.None;
+        data.allowXRRendering = false;
         var target = new RenderTexture(1280, 720, 24);
         var texture = new Texture2D(1280, 720, TextureFormat.RGB24, false);
         var previous = RenderTexture.active;
+        var veil = GameObject.Find("Penumbra")?.transform;
+        Vector3 previousPosition = veil != null ? veil.position : default;
         try
         {
+            // A free validation camera also needs the camera-centred night overlay.
+            if (veil != null) veil.position = position;
             camera.targetTexture = target;
             camera.Render();
             RenderTexture.active = target;
@@ -320,6 +326,7 @@ public class VerticalSliceTests
         }
         finally
         {
+            if (veil != null) veil.position = previousPosition;
             camera.enabled = false;
             camera.targetTexture = null;
             RenderTexture.active = previous;

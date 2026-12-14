@@ -103,7 +103,8 @@ public class CampusProfessor : MonoBehaviour
             if (visible && Time.time >= graceUntil)
             {
                 CurrentPhase = Phase.Alert;
-                alertUntil = Time.time + warningSeconds;
+                // Even at close range, allow time to choose a route and hold the gaze.
+                alertUntil = Time.time + Mathf.Max(warningSeconds, VRGazeInteractor.DwellSeconds + 1.25f);
                 lighting.SetAlert();
                 gaze.SetFeedback("O professor avistou você. Use o retículo para entrar em uma sala.");
             }

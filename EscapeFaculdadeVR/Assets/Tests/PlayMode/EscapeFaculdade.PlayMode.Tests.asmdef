@@ -1,6 +1,6 @@
 {
     "name": "EscapeFaculdade.PlayMode.Tests",
-    "references": [],
+    "references": ["Unity.RenderPipelines.Universal.Runtime"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

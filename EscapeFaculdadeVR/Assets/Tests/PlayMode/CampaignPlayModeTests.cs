@@ -25,8 +25,118 @@ public class CampaignPlayModeTests
         gaze=FindComponent("VRGazeInteractor");
         manager=FindComponent("GameManager");
         network=FindComponent("TeleportNetwork");
-        if (TestContext.CurrentContext.Test.MethodName != nameof(ProfessorOpensOnceAndResumesAfterPause))
+        if (TestContext.CurrentContext.Test.MethodName != nameof(ProfessorOpensOnceAndResumesAfterPause)
+            && TestContext.CurrentContext.Test.MethodName != nameof(ThreeSecondsWithoutClicksMovesTypesAndPauses))
             yield return MenuTestAccess.DismissIntro(gaze);
+    }
+
+    private void AimAt(Transform target)
+    {
+        Physics.SyncTransforms();
+        var collider = target.GetComponentInChildren<Collider>();
+        Assert.NotNull(collider, target.name);
+        gaze.transform.LookAt(collider.bounds.center);
+        Call(gaze, "RefreshFocus");
+        Assert.AreEqual(target.gameObject, ((MonoBehaviour)Get(gaze, "Focused"))?.gameObject, target.name);
+        Assert.IsTrue((bool)Get(gaze, "FocusAvailable"),target.name);
+    }
+
+    [UnityTest]
+    public IEnumerator ThreeSecondsWithoutClicksMovesTypesAndPauses()
+    {
+        var menus = FindComponent("CampusMenus");
+        var opening = FindComponent("ClassroomOpening");
+        var start = GameObject.Find("Menu_Iniciar").transform;
+        var home = gaze.transform.position;
+        yield return new WaitForSecondsRealtime(.45f);
+        Capture("09_capa.png",home,home + Vector3.forward);
+        Assert.IsTrue(GameObject.Find("Suspense").GetComponent<AudioSource>().isPlaying);
+        AimAt(start);
+        yield return new WaitForSecondsRealtime(2.45f);
+        Assert.AreEqual("Home",Get(menus,"CurrentPage").ToString());
+        gaze.transform.rotation = Quaternion.Euler(-35f,0,0);
+        yield return null;
+        Assert.AreEqual(0f, Get(gaze,"DwellProgress"));
+        AimAt(start);
+        yield return new WaitForSecondsRealtime(2.82f);
+        Assert.AreEqual("Home",Get(menus,"CurrentPage").ToString());
+        yield return new WaitForSecondsRealtime(.42f);
+        Assert.IsTrue((bool)Get(menus,"IsPlaying"));
+        gaze.transform.rotation = Quaternion.identity;
+        yield return new WaitForSecondsRealtime(2f);
+        Capture("09_sombra.png",home,home + Vector3.forward);
+        var deadline = Time.realtimeSinceStartup + 20;
+        while (!(bool)Get(opening,"WaitingForLight") && Time.realtimeSinceStartup < deadline)
+            yield return null;
+        Assert.IsTrue((bool)Get(opening,"WaitingForLight"));
+        yield return new WaitForSecondsRealtime(1.3f);
+        Capture("09_escuro.png",home,home + Vector3.forward);
+        AimAt(GameObject.Find("Interruptor_Sala").transform);
+        yield return new WaitForSecondsRealtime(4.25f);
+        Assert.IsTrue((bool)Get(opening,"Complete"));
+        gaze.transform.rotation = Quaternion.identity;
+        yield return new WaitForSecondsRealtime(.35f);
+        Capture("09_noite.png",home,home + Vector3.forward);
+        AimAt(GameObject.Find("Node_painel").transform);
+        yield return new WaitForSecondsRealtime(1.6f);
+        Assert.AreEqual("start",Get(network,"CurrentNode"));
+        Capture("09_viagem.png",home,home + gaze.transform.forward);
+        yield return new WaitForSecondsRealtime(1.7f);
+        Assert.AreEqual("painel",Get(network,"CurrentNode"));
+        var pad = GameObject.Find("Keypad_01").transform;
+        AimAt(pad.Find("Button_4"));
+        yield return new WaitForSecondsRealtime(1.55f);
+        Assert.That((float)Get(gaze,"DwellProgress"),Is.InRange(.45f,.61f));
+        Capture("09_anel.png",gaze.transform.position,gaze.transform.position+gaze.transform.forward);
+        yield return new WaitForSecondsRealtime(4.9f);
+        Assert.AreEqual("4---",LabelText("Keypad_01","Display"));
+        AimAt(pad.Find("Button_3"));
+        yield return new WaitForSecondsRealtime(1.8f);
+        AimAt(pad.Find("Button_2"));
+        yield return new WaitForSecondsRealtime(1.7f);
+        Assert.AreEqual("4---",LabelText("Keypad_01","Display"));
+        yield return new WaitForSecondsRealtime(1.65f);
+        Assert.AreEqual("42--",LabelText("Keypad_01","Display"));
+        AimAt(pad.Find("Button_LIM"));
+        yield return new WaitForSecondsRealtime(3.25f);
+        Assert.AreEqual("4---",LabelText("Keypad_01","Display"));
+        AimAt(GameObject.Find("Abrir_Menu").transform);
+        yield return new WaitForSecondsRealtime(3.3f);
+        Assert.AreEqual("Pause",Get(menus,"CurrentPage").ToString());
+        Assert.AreEqual(0f, Time.timeScale);
+        AimAt(GameObject.Find("Menu_Continuar").transform);
+        yield return new WaitForSecondsRealtime(3.3f);
+        Assert.AreEqual("Playing",Get(menus,"CurrentPage").ToString());
+        foreach (string key in new[] { "3","6","2","OK" })
+            yield return Hold(pad.Find("Button_" + key));
+        yield return new WaitForSeconds(.8f);
+        Assert.IsTrue((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
+        foreach (string node in new[] { "entrada","lab_hub","lab_entrada","lab_puzzle" })
+        {
+            yield return Hold(GameObject.Find("Node_" + node).transform);
+            Assert.AreEqual(node, Get(network,"CurrentNode"));
+            if (node == "entrada")
+            {
+                gaze.transform.rotation = Quaternion.identity;
+                yield return new WaitForSeconds(.3f);
+                Capture("09_noturno.png", gaze.transform.position, gaze.transform.position + Vector3.forward);
+            }
+        }
+        yield return Hold(GameObject.Find("Keyboard_LabPuzzle").transform);
+        yield return new WaitForSeconds(.4f);
+        var lab = GameObject.Find("Keypad_Lab").transform;
+        foreach (string key in new[] { "8","2","1","7","OK" })
+            yield return Hold(lab.Find("Button_" + key));
+        yield return new WaitForSeconds(.45f);
+        Assert.IsTrue(Solved("Keypad_Lab"));
+        yield return Hold(GameObject.Find("Cartao_LAB").transform);
+        Assert.AreEqual(1,Get(manager,"CollectedCards"));
+    }
+
+    private IEnumerator Hold(Transform target)
+    {
+        AimAt(target);
+        yield return new WaitForSecondsRealtime(3.25f);
     }
 
     [UnityTest]
@@ -68,14 +178,17 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(6.9f);
         Assert.IsFalse(professor.enabled);
         Assert.IsFalse(speaker.isPlaying);
+        Assert.IsTrue((bool)Get(opening,"IsPowerCutPlaying"));
         Assert.IsTrue((bool)Get(opening,"WaitingForLight"));
         Assert.IsFalse((bool)Get(Component("Node_painel","VRTeleportPoint"),"IsAvailable"));
         gaze.transform.rotation = Quaternion.identity;
         yield return null;
         Capture("09_apagao.png",origin,forward);
         yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
+        Assert.IsFalse((bool)Get(opening,"IsPowerCutPlaying"));
         Assert.IsFalse((bool)Get(Component("Interruptor_Sala","VRActionTarget"),"IsAvailable"));
         yield return MenuTestAccess.Click(gaze, "Menu_Continuar");
+        Assert.IsTrue((bool)Get(opening,"IsPowerCutPlaying"));
         Assert.IsTrue((bool)Get(opening,"WaitingForLight"));
         yield return MenuTestAccess.RestoreLight(gaze);
         gaze.transform.rotation = Quaternion.identity;
@@ -113,7 +226,11 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
         yield return EnterCode("Keypad_01","4362");
         yield return new WaitForSeconds(.80f);
-        yield return Travel("entrada","lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+        yield return Travel("entrada");
+        gaze.transform.rotation = Quaternion.identity;
+        yield return new WaitForSeconds(.35f);
+        Capture("09_noturno.png",gaze.transform.position,gaze.transform.position+Vector3.forward);
+        yield return Travel("lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
         yield return EnterCode("Keypad_Biblioteca","7529");
         Assert.IsFalse(Solved("Keypad_Biblioteca"),"The library requires the laboratory card.");
         Assert.That(LabelText("Keypad_Biblioteca","FeedbackLocal/Text"),Does.Contain("Falta"));

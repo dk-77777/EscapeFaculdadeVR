@@ -1,6 +1,30 @@
 # Resultados de teste
 
-## Abertura na sala · 14 de dezembro de 2026
+## Depois da aula · 14 de dezembro de 2026
+
+Na cena `Game`, o centro do visor controla a mira. O [anel de progresso](evidence/noite-anel.png) fecha em três segundos de foco contínuo. O jogo aceita uma ação por foco. Quem quiser repetir uma tecla precisa desviar a mira e voltar. Os menus usam o relógio real para que a seleção funcione mesmo com o tempo da campanha congelado. O protótipo separado preserva o teste legado de toque.
+
+| Cena no Editor | O que conferir |
+|---|---|
+| [Menu](evidence/noite-capa.png) | Título, controles e instrução do olhar na ilustração noturna |
+| [Aparição](evidence/noite-sombra.png) e [apagão](evidence/noite-escuro.png) | As duas falas do professor, o corte de energia e o interruptor em âmbar |
+| [Sala inicial](evidence/noite-sala.png) | Equações em giz na mesma ordem, porta com barra e teclado em relevo |
+| [Teleporte](evidence/noite-viagem.png) e [corredor](evidence/noite-corredor.png) | Círculos pulsantes no chão e iluminação de emergência |
+| [Laboratório](evidence/noite-lab.png) e [perseguição](evidence/noite-alerta.png) | Contraste das pistas e mudança de luz quando o professor avista o jogador |
+
+A música original `DepoisDaAula.wav` tem 64 segundos e foi importada em Vorbis estéreo. A abertura usa as gravações de Gustavo com reverberação. O som do apagão tem um canal separado, para que a pausa funcione tanto durante a fala quanto durante o efeito. A análise das amostras de áudio não encontrou saturação nos arquivos da trilha, do apagão ou das duas falas.
+
+As peças editáveis estão em [Noturno.blend](../../../SourceArt/Environment/Noturno.blend). O [script do Blender](../../../Tools/Production/night_props.py) gera as cinco malhas. O [script da trilha](../../../Tools/Production/night_score.py) reproduz a composição e o efeito sonoro com Python e NumPy.
+
+### Resultado no Editor
+
+O Unity 6000.6.7f1 aprovou os [17 testes em Play Mode](evidence/noite.xml). O cenário `ThreeSecondsWithoutClicksMovesTypesAndPauses` orienta a câmera para os alvos e espera o tempo real de seleção. Cobre o início, o interruptor, o cancelamento, a troca de alvo, uma tecla sob foco por mais de seis segundos, a correção do último dígito, pausa e retomada, a abertura da porta, os deslocamentos até o laboratório, a pista escondida, o segundo teclado e a coleta do primeiro cartão.
+
+O restante da campanha foi verificado com a confirmação programática da mira. A rota até a vitória desliga a caça para isolar os enigmas. Testes separados cobrem o alerta, a perseguição, a derrota e o reinício. A regressão da abertura verifica que a voz parou ao fim da fala e que o efeito sonoro do apagão pausa e retoma separadamente.
+
+As capturas são monoculares. O runtime OpenXR do PC não iniciou e não havia celular conectado ao ADB. Faltam medições de desempenho do efeito de profundidade no Android e avaliação de legibilidade em estéreo, mira por movimento da cabeça e volume no visor. O APK da beta.2 continua sendo a versão anterior.
+
+## Histórico da abertura com confirmação por toque · 14 de dezembro de 2026
 
 A cena `Game` começa no [menu inicial](evidence/abertura-inicio.png). Ao confirmar **Iniciar**, a [sala fica iluminada](evidence/abertura-luzes.png) por um instante. [O professor aparece](evidence/abertura-aparicao.png) diante da porta. A figura é um PNG transparente fixo no espaço da sala. As falas usam as gravações `Professor_01_Intro.wav.mp3` e `Professor_05_IntroPorta.wav.mp3` da pasta Audios - Gustavo. A perseguição continua usando a silhueta da campanha.
 
