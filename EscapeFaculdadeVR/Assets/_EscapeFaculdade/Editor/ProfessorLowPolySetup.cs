@@ -24,7 +24,8 @@ namespace EscapeFaculdade.EditorTools
             importer.importLights = false;
             importer.useFileScale = true;
             importer.SaveAndReimport();
-            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            var shader = Shader.Find("EscapeFaculdade/Vigia");
+            if (shader == null) throw new InvalidOperationException("Shader do professor ausente.");
             var textureFolder = Art + "/Texturas";
             Directory.CreateDirectory(textureFolder);
             AssetDatabase.Refresh();
@@ -164,9 +165,10 @@ namespace EscapeFaculdade.EditorTools
             var texture = filename == null ? null : AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "/Texturas/" + filename);
             if (filename != null && texture == null)
                 throw new InvalidOperationException($"Textura do professor ausente: {filename}");
+            material.shader = shader;
             material.SetTexture("_BaseMap", texture);
             material.SetColor("_BaseColor", texture == null ? source.color : Color.white);
-            material.SetFloat("_Smoothness", .22f);
+            material.SetFloat("_Fabric", baseName == "Oliva" || baseName == "Grafite" ? 1f : 0f);
             EditorUtility.SetDirty(material);
             return material;
         }

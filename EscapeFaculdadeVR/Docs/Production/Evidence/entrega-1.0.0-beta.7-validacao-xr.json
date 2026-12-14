@@ -1,0 +1,15 @@
+{
+    "activeCameras": 1,
+    "activeAudioListeners": 1,
+    "androidLoaders": [
+        "Google.XR.Cardboard.XRLoader"
+    ],
+    "standaloneLoaders": [
+        "UnityEngine.XR.OpenXR.OpenXRLoader"
+    ],
+    "architectures": "ARMv7, ARM64",
+    "errors": [],
+    "warnings": [
+        "[XR Interaction Toolkit] [Hands Interaction Demo] HandVisualizer sample from XR Hands (com.unity.xr.hands) package must be imported or updated to use this sample."
+    ]
+}

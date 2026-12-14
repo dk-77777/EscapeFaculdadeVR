@@ -20,6 +20,24 @@ public class CampusMenus : MonoBehaviour
     [SerializeField] private AudioSource labSpeaker;
     [SerializeField] private AudioSource librarySpeaker;
     [SerializeField] private AudioSource exitSpeaker;
+    [SerializeField] private AudioSource professorRadio;
+    [SerializeField] private AudioClip[] wrongCodeLines;
+    [SerializeField] private AudioClip openedDoorLine;
+    [SerializeField] private AudioClip emptyHallLine;
+    [SerializeField] private AudioClip waitingLine;
+
+    private static readonly string[] WrongCodeCaptions =
+    {
+        "Errado.",
+        "Não. Tenta de novo.",
+        "Essa resposta, eu espero que\nnão tenha vindo de uma IA.",
+        "Talvez vocês deveriam ter prestado\num pouco mais de atenção nas aulas."
+    };
+    private int nextRemark;
+    private float nextRemarkAt;
+    private float timeInRoom;
+    private bool warnedOnce;
+    private bool heardHall;
 
     private const string VolumeKey="EscapeFaculdade.VolumePercent";
     private static readonly float[] PlacementAngles = { 0f, 34f, -34f, 68f, -68f, 110f, -110f, 180f };
@@ -103,8 +121,13 @@ public class CampusMenus : MonoBehaviour
 
     public void OnNodeChanged(string node)
     {
+        timeInRoom = 0f;
         RefreshObjective();
         if (!IsPlaying || manager.IsFinished) return;
+        if (!heardHall && node == "lab_hub" && manager.CollectedCards == 0)
+        {
+            heardHall = TryRadio(emptyHallLine, "Corredores vazios, luzes apagadas...\nNinguém por perto pra ajudar.");
+        }
         if (node == "lab_hub" && manager.CollectedCards == 1 && !leftLab)
         {
             leftLab = true;
@@ -128,6 +151,29 @@ public class CampusMenus : MonoBehaviour
     public void OnInitialDoorOpened()
     {
         RefreshObjective();
+        TryRadio(openedDoorLine, "Uma porta aberta não significa que\nvocês estão perto da saída.");
+    }
+
+    public void OnWrongCode()
+    {
+        if (wrongCodeLines == null || wrongCodeLines.Length == 0 || Time.time < nextRemarkAt)
+            return;
+        if (TryRadio(wrongCodeLines[nextRemark], WrongCodeCaptions[nextRemark], true))
+        {
+            timeInRoom = 0f;
+            nextRemarkAt = Time.time + professorRadio.clip.length + .5f;
+            nextRemark = (nextRemark + 1) % Mathf.Min(wrongCodeLines.Length, WrongCodeCaptions.Length);
+        }
+    }
+
+    private bool TryRadio(AudioClip clip, string text, bool priority = false)
+    {
+        if (!IsPlaying || manager.IsGameplaySuspended || manager.IsFinished ||
+            lighting.CurrentMood == CampusLighting.Mood.Alert || professorRadio == null || clip == null)
+            return false;
+        if (AnnouncementPlaying && (!priority || speaking != professorRadio)) return false;
+        Speak(professorRadio, text, clip);
+        return true;
     }
 
     public void EnterOutcome()
@@ -157,6 +203,12 @@ public class CampusMenus : MonoBehaviour
 #endif
         if (showCaptionUntil>0f && Time.time>=showCaptionUntil)
             HideCaption();
+        if (!warnedOnce && IsPlaying && opening.Complete && !initialOpened && !manager.IsFinished)
+        {
+            timeInRoom += Time.deltaTime;
+            if (timeInRoom >= 65f)
+                warnedOnce = TryRadio(waitingLine, "Tá difícil? Interessante... Achei que com\ninteligência artificial tudo fosse mais fácil.");
+        }
     }
 
     private void LateUpdate()
@@ -264,10 +316,11 @@ public class CampusMenus : MonoBehaviour
     [SerializeField] private DoorController initialDoor;
     private bool initialOpened => initialDoor!=null && initialDoor.IsOpen;
 
-    private void Speak(AudioSource speaker, string text)
+    private void Speak(AudioSource speaker, string text, AudioClip clip = null)
     {
         if (speaker == null) return;
         HideCaption();
+        if (clip != null) speaker.clip = clip;
         speaking = speaker;
         speaker.Play();
         ShowCaption(text, speaker.clip.length + .45f);

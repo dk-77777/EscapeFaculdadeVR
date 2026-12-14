@@ -18,8 +18,11 @@ public class KeypadController : MonoBehaviour
     public UnityEvent onWrongCode;
     public UnityEvent onPrerequisiteMissing;
     public UnityEvent onDigitAccepted;
+    public UnityEvent onDigitErased;
 
     private string currentInput = "";
+    private Coroutine feedback;
+    private Color displayColor;
     private bool solved = false;
     public bool IsSolved => solved;
 
@@ -35,6 +38,7 @@ public class KeypadController : MonoBehaviour
 
     private void Start()
     {
+        if (displayText != null) displayColor = displayText.color;
         RefreshDisplay();
     }
 
@@ -48,6 +52,7 @@ public class KeypadController : MonoBehaviour
 
         currentInput += digit;
         RefreshDisplay();
+        Flash(Color.white, .14f);
         onDigitAccepted?.Invoke();
     }
 
@@ -60,13 +65,18 @@ public class KeypadController : MonoBehaviour
         {
             solved = true;
             if (displayText != null)
+            {
+                if (feedback != null) StopCoroutine(feedback);
+                displayText.color = new Color(.42f, 1f, .76f);
                 displayText.text = "OK";
+            }
             onCorrectCode?.Invoke();
         }
         else
         {
             onWrongCode?.Invoke();
             ClearAll();
+            Flash(new Color(1f, .28f, .16f), .62f);
         }
     }
 
@@ -76,7 +86,11 @@ public class KeypadController : MonoBehaviour
             return;
 
         if (currentInput.Length > 0)
+        {
             currentInput = currentInput.Substring(0, currentInput.Length - 1);
+            Flash(new Color(1f, .74f, .35f), .2f);
+            onDigitErased?.Invoke();
+        }
         RefreshDisplay();
     }
 
@@ -87,6 +101,24 @@ public class KeypadController : MonoBehaviour
 
         currentInput = "";
         RefreshDisplay();
+    }
+
+    private void Flash(Color color, float duration)
+    {
+        if (displayText == null || !isActiveAndEnabled) return;
+        if (feedback != null) StopCoroutine(feedback);
+        feedback = StartCoroutine(FadeDisplay(color, duration));
+    }
+
+    private System.Collections.IEnumerator FadeDisplay(Color color, float duration)
+    {
+        for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+        {
+            displayText.color = Color.Lerp(color, displayColor, elapsed / duration);
+            yield return null;
+        }
+        displayText.color = displayColor;
+        feedback = null;
     }
 
     private void RefreshDisplay()

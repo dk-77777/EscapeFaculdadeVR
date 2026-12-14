@@ -1,5 +1,17 @@
 # Revisão visual
 
+## Patrulha e coleta na versão 1.0.0-beta.7
+
+As três imagens do teste em Cardboard mostravam o professor de costas no corredor, a bandeja do laboratório e a patrulha vista pelo vidro da sala. O prefab do professor usava materiais de cenário. O cartão ficava atrás da borda frontal da gaveta.
+
+| Captura em Play Mode | O que conferir |
+| --- | --- |
+| [Corredor](evidence/beta7-corredor.png) e [aproximação](evidence/beta7-professor.png) | Óculos, barba, camiseta oliva, braços e calça. A legenda do interfone deve permanecer legível na frente do modelo. |
+| [Alerta](evidence/beta7-alerta.png) | A fala do corredor dá lugar ao aviso de perseguição. |
+| [Laboratório](evidence/beta7-cartao.png) e [biblioteca](evidence/beta7-biblioteca.png) | A bandeja sai, o cartão se ergue e a identificação fica acima da borda da gaveta. |
+
+As imagens são monoculares. O teste posiciona o professor de frente para a câmera para conferir seus materiais. A luminosidade e a leitura em estéreo pelo vidro ainda precisam de verificação em aparelho Android.
+
 ## Informática básica na versão 1.0.0-beta.6
 
 A [lousa inicial](evidence/beta6-informatica.png) apresenta dois equipamentos e um código para cada um. A pergunta pode ser resolvida por quem ainda não estudou programação. O [teste de campanha no Editor](evidence/beta6-efvrFacil06.xml) confirmou que a escolha do monitor mantém a porta fechada e que a tentativa seguinte com o código do teclado permite avançar. O percurso terminou na vitória.

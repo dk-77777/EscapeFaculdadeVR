@@ -1,5 +1,11 @@
 # Puzzles planejados
 
+## Interação na campanha Game a partir da beta.7
+
+Mantenha a mira por três segundos em cada tecla. O visor pisca ao registrar um dígito e fica âmbar ao apagar um dígito com LIM ou DEL. Uma resposta errada limpa a entrada, acende o visor em vermelho e toca um bipe. O professor pode comentar pelo interfone. Acertar deixa o OK verde e aciona a porta ou a gaveta.
+
+Nas três gavetas, aguarde a bandeja deslizar e a credencial se levantar. Olhe para o cartão de faixa dourada até o anel completar. Os rótulos 01 LAB, 02 BIB e 03 PROF identificam o setor de origem. O som de coleta confirma que o cartão foi registrado.
+
 ## Puzzle 1 - Sala inicial
 Objetivo: abrir a porta da sala.
 

@@ -1,5 +1,18 @@
 # Dialogos e eventos sugeridos
 
+## Eventos implementados na beta.7
+
+| Evento | Gravação de Gustavo |
+| --- | --- |
+| Espera de 65 segundos na sala inicial depois da introdução, com a porta ainda fechada | 07 |
+| Código incorreto em qualquer um dos quatro painéis | 09, 10, 11 e 08, em sequência cíclica |
+| Primeira porta aberta | 13 |
+| Chegada ao corredor do laboratório antes do primeiro cartão | 15 |
+
+O bipe de erro começa antes da resposta do professor. O jogo preserva as falas da história e o aviso de perseguição. Uma nova provocação de erro só entra depois da anterior e de meio segundo adicional. A falta de um cartão exigido pelo painel não conta como erro de código.
+
+As demais seções abaixo são sugestões de roteiro.
+
 ## Abertura
 Professor: "Entao voces acharam que podiam usar inteligencia artificial para fazer o trabalho?"
 

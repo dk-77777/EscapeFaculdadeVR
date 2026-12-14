@@ -1,5 +1,28 @@
 # Resultados de teste
 
+## Patrulha, credenciais e som · 1.0.0-beta.7
+
+O Unity 6000.6.7f1 executou [18 testes de Play Mode](evidence/beta7-final07.xml) em 14 de dezembro de 2026. Todos passaram. Veja também as [capturas do corredor e das gavetas](VISUAL_REVIEW.md).
+
+| Verificação | Resultado no Editor |
+| --- | --- |
+| Rádio do professor | Quatro códigos incorretos seguidos de nova tentativa correta. O primeiro erro acionou o bipe e a gravação “Errado”. A pausa preservou a posição do áudio. A porta e o corredor acionaram as falas seguintes. |
+| Patrulha | Os materiais das malhas animadas usam o shader Vigia. A cabeça tem a textura Professor_Mint_Base. O alerta aciona o pulso e interrompe o anúncio do corredor. |
+| Credencial | No laboratório, o teste verifica ocultação antes da solução, altura e orientação depois da abertura, sigla LAB e remoção de visuais e colisores após a coleta. |
+| Campanha | O teste de foco contínuo chegou ao primeiro cartão sem clicar. A rota com confirmação programática da mira exigiu três cartões distintos para a vitória. A perseguição e a derrota foram testadas separadamente. |
+
+Os 17 arquivos novos são WAV mono de 16 bits a 32 kHz. Os picos individuais medidos ficaram entre 0,44 e 0,73 da escala máxima. A cena tem um evento de erro e um de retrocesso por teclado. O teste não mede o nível da mistura final nos alto-falantes do celular.
+
+O Editor registrou ausência do runtime OpenXR de desktop e o ADB não encontrou dispositivo. Ainda falta conferir no Cardboard os dois olhos, o contraste pelo vidro, a mira sobre a credencial, a direção das batidas e o equilíbrio entre voz e efeitos.
+
+### APK Android de teste
+
+O [build](../Production/Evidence/entrega-1.0.0-beta.7-build.json) terminou com 0 erros e 350 avisos, dos quais 320 em ConvGeneric. A [validação XR](../Production/Evidence/entrega-1.0.0-beta.7-validacao-xr.json) encontrou uma câmera e um ouvinte ativos, o carregador do Cardboard e um aviso da amostra de mãos. O APK de código 8 tem 89.338.479 bytes. O manifesto indica API mínima 26, ARMv7 e ARM64. A assinatura v2, o alinhamento de 4 bytes e a integridade dos arquivos compactados passaram na verificação.
+
+A inspeção de `sharedassets0.assets` e `level0` encontrou a textura Professor_Mint_Base, o shader Vigia, os dois materiais das credenciais, os três setores, os 17 áudios novos e quatro referências a cada um dos eventos OnWrongCode e EraseDigit. A beta.6 não incluía a textura da cabeça nesses dados.
+
+SHA-256 do APK `24c303d9d370b438d322c5a478deee404b59096da7727089bad53f153d03038b`.
+
 ## Depois da aula · 14 de dezembro de 2026
 
 Na cena `Game`, o centro do visor controla a mira. O [anel de progresso](evidence/noite-anel.png) fecha em três segundos de foco contínuo. O jogo aceita uma ação por foco. Quem quiser repetir uma tecla precisa desviar a mira e voltar. Os menus usam o relógio real para que a seleção funcione mesmo com o tempo da campanha congelado. O protótipo separado preserva o teste legado de toque.

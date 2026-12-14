@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.0.0-beta.7 · 14 de dezembro de 2026
+
+- O professor volta a patrulhar o corredor com a textura do rosto e as cores da roupa. Os passos têm uma sombra de contato e as legendas continuam visíveis de perto.
+- As gavetas apresentam as credenciais inclinadas na direção do jogador. Cada uma tem o número, a sigla do setor e uma faixa luminosa.
+- Um bipe e uma das quatro falas do Gustavo respondem às tentativas erradas. Mais três gravações acompanham a espera na sala inicial, a abertura da porta e a chegada ao corredor.
+- O teclado dá retorno visual e sonoro. Teleporte, gavetas, portas e cartões têm sons próprios. Ouvem-se batidas distantes na biblioteca e na sala do professor, e o pulso acelera a tensão durante o alerta.
+
 ## Em desenvolvimento · 14 de dezembro de 2026
 
 - Na cena Game, mantenha a mira no alvo por três segundos para ativar. O anel mostra quanto falta. Para repetir uma tecla, desvie a mira e volte a olhar para ela.

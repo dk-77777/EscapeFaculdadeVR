@@ -217,6 +217,58 @@ public class CampaignPlayModeTests
     }
 
     [UnityTest]
+    public IEnumerator WrongCodesPlayRadioAndPauseWithTheGame()
+    {
+        var radio = GameObject.Find("RadioProfessor").GetComponent<AudioSource>();
+        var travel = GameObject.Find("TP").GetComponent<AudioSource>();
+        var menu = FindComponent("CampusMenus");
+        yield return Travel("painel");
+        Assert.IsTrue(travel.isPlaying);
+        Assert.AreEqual("Deslocamento",travel.clip.name);
+        var keypad = GameObject.Find("Keypad_01").transform;
+        var key = keypad.Find("Keypad").GetComponent<AudioSource>();
+        yield return Click(keypad.Find("Button_8").gameObject);
+        Assert.IsTrue(key.isPlaying);
+        yield return new WaitForSeconds(.44f);
+        yield return Click(keypad.Find("Button_LIM").gameObject);
+        Assert.IsTrue(travel.isPlaying);
+        for (int i = 1; i <= 4; i++)
+        {
+            yield return EnterCode("Keypad_01","8157");
+            Assert.IsTrue(radio.isPlaying);
+            Assert.AreEqual("ProfessorErro"+i,radio.clip.name);
+            Assert.IsFalse(Solved("Keypad_01"));
+            Assert.AreEqual("----",LabelText("Keypad_01","Display"));
+            Assert.IsNotEmpty(ProfessorCaption());
+            if (i == 1)
+            {
+                Assert.That(ProfessorCaption(), Does.Contain("Errado"));
+                Assert.IsTrue(GameObject.Find("Denied").GetComponent<AudioSource>().isPlaying);
+                yield return new WaitForSeconds(.26f);
+                Call(menu,"OpenPause");
+                int sample = radio.timeSamples;
+                yield return new WaitForSecondsRealtime(.2f);
+                Assert.IsFalse(radio.isPlaying);
+                Assert.AreEqual(sample,radio.timeSamples);
+                Call(menu,"Resume");
+                Assert.IsTrue(radio.isPlaying);
+            }
+            gaze.transform.rotation = Quaternion.identity;
+            yield return new WaitForSeconds(radio.clip.length + .61f);
+            Assert.IsFalse(radio.isPlaying);
+            Assert.IsEmpty(ProfessorCaption());
+        }
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.86f);
+        Assert.IsTrue(radio.isPlaying);
+        Assert.AreEqual("ProfessorPorta",radio.clip.name);
+        yield return new WaitForSeconds(radio.clip.length + .3f);
+        yield return Travel("entrada","lab_hub");
+        Assert.AreEqual("ProfessorVazio",radio.clip.name);
+        Assert.IsTrue(radio.isPlaying);
+    }
+
+    [UnityTest]
     public IEnumerator CampaignRequiresDistinctCardsAndCompletesThroughGaze()
     {
         var professor = FindComponent("CampusProfessor");
@@ -260,12 +312,23 @@ public class CampaignPlayModeTests
         Assert.NotNull(GameObject.Find("Lab_Debaixo_7"));
         Capture("09_lab_clues.png",new Vector3(-6.6f,1.54f,9.22f),new Vector3(-6.94f,1.17f,10.64f));
         Assert.IsFalse((bool)Get(Component("Cartao_LAB","VRKeycardTarget"),"IsAvailable"));
+        Assert.IsFalse(GameObject.Find("Cartao_LAB").GetComponentsInChildren<Renderer>().Any(x=>x.enabled));
         yield return EnterCode("Keypad_Lab","8127");
         Assert.IsFalse(Solved("Keypad_Lab"));
         yield return EnterCode("Keypad_Lab","8217");
         Assert.IsTrue(Solved("Keypad_Lab"));
-        yield return new WaitForSeconds(.4f);
+        yield return new WaitForSeconds(.53f);
+        var card = GameObject.Find("Cartao_LAB");
+        Assert.IsTrue(card.GetComponent<Collider>().enabled);
+        var badge = card.GetComponentsInChildren<MonoBehaviour>().Single(x=>x.GetType().Name=="TextMeshPro");
+        Assert.That((string)Get(badge,"text"), Does.Contain("LAB"));
+        Assert.IsTrue(card.GetComponentsInChildren<Renderer>().All(x=>x.enabled));
+        Assert.Greater(card.transform.position.y,GameObject.Find("Gaveta_Lab").transform.position.y+.10f);
+        Assert.Greater(Vector3.Dot(card.transform.up,(gaze.transform.position-card.transform.position).normalized),.70f);
+        Capture("09_cartao_lab.png",gaze.transform.position,card.transform.position+Vector3.up*.07f);
         yield return Click(GameObject.Find("Cartao_LAB"));
+        Assert.IsFalse(card.GetComponentsInChildren<Renderer>(true).Any(x=>x.enabled));
+        Assert.IsFalse(card.GetComponent<Collider>().enabled);
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
         Assert.AreEqual("Suspense",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
         Assert.That(ProfessorCaption(),Does.Contain("Você não deveria"));
@@ -539,10 +602,18 @@ public class CampaignPlayModeTests
         yield return Travel("entrada","lab_hub","lab_entrada","lab_puzzle");
         Assert.IsTrue((bool)Call(manager,"TryCollectCard","LAB"));
         Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
+        var outfit = professor.GetComponentsInChildren<SkinnedMeshRenderer>();
+        Assert.IsTrue(outfit.Length >= 5);
+        Assert.IsTrue(outfit.SelectMany(x=>x.sharedMaterials).All(m=>m.shader.name=="EscapeFaculdade/Vigia"));
+        Assert.NotNull(outfit.SelectMany(x=>x.sharedMaterials).Single(m=>m.name=="Professor_Mint").GetTexture("_BaseMap"));
+        Assert.That(GameObject.Find("LegendaProfessor").GetComponent<Renderer>().sharedMaterial.shader.name, Does.EndWith("Overlay"));
         Assert.IsFalse((bool)Get(professor,"SeesPlayer"),"The puzzle room must be a safe area.");
         yield return Travel("lab_entrada","lab_hub","biblioteca_hub","professor_hub","refeitorio_hub");
         professor.transform.position = new Vector3(0,0,24f);
+        professor.transform.rotation = Quaternion.Euler(0,180,0);
         yield return null;
+        Capture("09_professor_corredor.png",new Vector3(.14f,1.56f,21.94f),new Vector3(0,1.04f,24));
+        Capture("09_professor_perto.png",new Vector3(.18f,1.56f,23f),new Vector3(0,1.46f,24));
         Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
         Assert.IsFalse((bool)Get(manager,"IsFinished"),"A nearby professor cannot defeat the player on arrival.");
 
@@ -554,6 +625,7 @@ public class CampaignPlayModeTests
         Call(menus,"Resume");
         yield return WaitForProfessor(professor,"Alert",5f);
         yield return null;
+        Assert.IsTrue(GameObject.Find("Pulso").GetComponent<AudioSource>().isPlaying);
         Assert.That(ProfessorCaption(), Is.Empty);
         Assert.IsFalse(GameObject.Find("Interfone_Laboratorio").GetComponent<AudioSource>().isPlaying);
         Capture("09_professor_proxy_alert.png",new Vector3(.25f,1.62f,20.3f),

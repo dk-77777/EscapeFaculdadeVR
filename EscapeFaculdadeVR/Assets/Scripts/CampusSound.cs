@@ -13,10 +13,15 @@ public class CampusSound : MonoBehaviour
     [SerializeField] private GameManager manager;
     [SerializeField] private AudioOneShot notice;
     [SerializeField] private CampusMenus menus;
+    [SerializeField] private AudioSource travel;
+    [SerializeField] private AudioSource heartbeat;
+    [SerializeField] private AudioSource knock;
+    [SerializeField] private AudioClip erase;
 
     private AudioSource activeAmbience;
     private bool playing;
     private CampusLighting.Mood previousMood;
+    private float nextKnock;
 
     public Area CurrentArea { get; private set; }
     public bool LoopsRunning => playing;
@@ -30,6 +35,15 @@ public class CampusSound : MonoBehaviour
 
     public void EnterNode(string node)
     {
+        if (travel != null && !manager.IsGameplaySuspended && !manager.IsFinished)
+            travel.Play();
+        if (knock != null && Time.time >= nextKnock && manager.CollectedCards > 0 &&
+            (node == "biblioteca_puzzle" || node == "professor_puzzle"))
+        {
+            knock.panStereo = node == "biblioteca_puzzle" ? -.45f : .45f;
+            knock.PlayDelayed(1.2f);
+            nextKnock = Time.time + 32f;
+        }
         Area area = AreaForNode(node);
         if (area == CurrentArea)
             return;
@@ -46,6 +60,11 @@ public class CampusSound : MonoBehaviour
         activeAmbience = other;
     }
 
+    public void EraseDigit()
+    {
+        if (travel != null && erase != null) travel.PlayOneShot(erase, 1.36f);
+    }
+
     private void Update()
     {
         bool shouldPlay = !manager.IsGameplaySuspended && !manager.IsFinished;
@@ -57,6 +76,9 @@ public class CampusSound : MonoBehaviour
                 StopLoop(ambienceA);
                 StopLoop(ambienceB);
                 StopLoop(pursuit);
+                if (heartbeat != null) StopLoop(heartbeat);
+                if (travel != null) travel.Stop();
+                if (knock != null) knock.Stop();
             }
         }
         if (!playing)
@@ -80,9 +102,11 @@ public class CampusSound : MonoBehaviour
         float fade = Time.deltaTime * .11f;
         Fade(ambienceA, activeAmbience == ambienceA ? .25f : 0, fade);
         Fade(ambienceB, activeAmbience == ambienceB ? .25f : 0, fade);
+        bool speaking = menus != null && menus.AnnouncementPlaying;
         float volume = mood == CampusLighting.Mood.Suspense ? .20f : .12f;
-        if (menus != null && menus.AnnouncementPlaying) volume = .055f;
-        Fade(suspense, volume, fade);
+        Fade(suspense, speaking ? .045f : volume, speaking ? Time.deltaTime * 1.6f : fade);
+        if (heartbeat != null)
+            Fade(heartbeat, mood == CampusLighting.Mood.Alert ? .24f : 0f, Time.deltaTime * .56f);
         Fade(pursuit, mood == CampusLighting.Mood.Alert ? .22f : 0, fade);
     }
 

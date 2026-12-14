@@ -20,5 +20,8 @@
 | [Classic Laptop](https://polyhaven.com/a/classic_laptop) | Arrangemonk | [Poly Haven CC0](https://polyhaven.com/en/license) | Notebook do refeitório, 2.859 triângulos, tela própria. |
 | [Stationery Supplies](https://polyhaven.com/a/stationery_supplies) | Mateusz Sadek | [Poly Haven CC0](https://polyhaven.com/en/license) | Porta-canetas e caneta, 260 e 120 triângulos. |
 | Equipamentos de acesso, balcão, gavetas, bilhete, pranchetas, etiquetas e placa de saída | Modelagem própria no Blender | Licença do projeto | Malhas em `Art/Environment/Oficina`. |
+| Professor da patrulha | Modelo e textura facial já presentes em `Art/Professor/Referencia` | Mantida a procedência dos originais | Materiais religados ao prefab e iluminação pelo shader Vigia. |
+| Voz do professor na beta.7 | Gravações fornecidas por Gustavo, arquivos 07 a 11, 13 e 15 | Uso no jogo. A gravação original permanece fora do repositório. | Filtragem, volume e reverberação curta. Os derivados em `Audio/Campus` usam WAV mono a 32 kHz. |
+| Dez efeitos da beta.7 | Síntese própria em `Tools/Production/feedback_campus.py` | Licença do projeto | Tecla, retrocesso, erro, acerto, fechadura, trilho, credencial, deslocamento, pulso e batida distante. |
 
 Pacotes Unity herdados e assets do template não tiveram licença reclassificada. Bibliotecas Android transitivas mantêm suas licenças próprias; esta tabela não substitui os avisos dos distribuidores. Não foi comprado ou gerado asset pago.
