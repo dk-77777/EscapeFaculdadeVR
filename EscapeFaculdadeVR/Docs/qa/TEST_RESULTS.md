@@ -1,8 +1,24 @@
 # Resultados de teste
 
-## Professor nos interfones · 14 de dezembro de 2026
+## Abertura na sala · 14 de dezembro de 2026
 
-Na cena `Game`, o monitor mostra o personagem em estilo low poly com o indicador “AO VIVO” por até 12 segundos ou até abrir a porta. A arte estática ocupa a tela inteira. O professor aparece como silhueta durante a perseguição. Na vitória, a fala sai pelo interfone do hall.
+A cena `Game` começa no [menu inicial](evidence/abertura-inicio.png). Ao confirmar **Iniciar**, a [sala fica iluminada](evidence/abertura-luzes.png) por um instante. [O professor aparece](evidence/abertura-aparicao.png) diante da porta. A figura é um PNG transparente fixo no espaço da sala. As falas usam as gravações `Professor_01_Intro.wav.mp3` e `Professor_05_IntroPorta.wav.mp3` da pasta Audios - Gustavo. A perseguição continua usando a silhueta da campanha.
+
+Após a segunda fala, o professor some. No [apagão](evidence/abertura-apagao.png), o jogador precisa mirar no interruptor à direita do teclado e confirmar. A cena mantém a iluminação pré-calculada e usa o shader `EscapeFaculdade/Penumbra` para escurecer o ambiente e destacar a chave em âmbar. Só depois de [acender a luz](evidence/abertura-sala.png) ficam disponíveis os pontos de teleporte e os enigmas.
+
+Para pausar, [olhe para baixo](evidence/abertura-olhar_baixo.png) e confirme em **Pausa** ou pressione **Esc** no Editor. O [menu de pausa](evidence/abertura-menu_pause.png) reúne o objetivo e a contagem de cartões. Os ajustes de áudio e luz ficam em [Opções](evidence/abertura-menu_options.png). As telas de [vitória](evidence/abertura-victory.png) e [derrota](evidence/abertura-derrota.png) oferecem o reinício da campanha.
+
+### Verificações no Unity 6000.6.7f1
+
+Os [16 testes em Play Mode](evidence/abertura.xml) passaram. A campanha completa foi testada com a caça desligada. Testes separados cobriram perseguição, derrota e reinício. O teste da abertura conferiu a pausa durante a fala, a retomada do áudio, a troca de legenda, o interruptor, o bloqueio de teleporte e a abertura da porta pelo teclado.
+
+Depois do ajuste final no tamanho da mira, [três testes foram repetidos](evidence/abertura-mira.xml). Eles verificaram a abertura, os controles, as preferências e 50 ciclos de pausa e retomada. A verificação da pausa também mede o tamanho do retículo em relação à distância e confere que o texto do botão não aparece na parede.
+
+As capturas são de uma câmera mono no Editor. O runtime OpenXR do PC não inicializou e o ADB não encontrou aparelho conectado. A leitura em estéreo, a posição da mira, o conforto ao olhar para baixo e o desempenho no Cardboard ainda precisam de teste físico.
+
+## Histórico da versão com monitor · 14 de dezembro de 2026
+
+Antes da abertura com o apagão, o monitor mostrava o personagem com o indicador “AO VIVO” por até 12 segundos ou até abrir a porta. Os interfones do corredor e do hall continuam na campanha.
 
 Após a troca da arte, o teste da abertura passou novamente em Play Mode. As capturas da sala e do monitor abaixo são dessa rodada. [Teste da abertura](evidence/professor-monitor.xml)
 

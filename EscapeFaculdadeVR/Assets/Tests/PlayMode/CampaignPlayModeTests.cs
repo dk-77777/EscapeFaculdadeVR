@@ -25,55 +25,78 @@ public class CampaignPlayModeTests
         gaze=FindComponent("VRGazeInteractor");
         manager=FindComponent("GameManager");
         network=FindComponent("TeleportNetwork");
-        yield return MenuTestAccess.DismissIntro(gaze);
+        if (TestContext.CurrentContext.Test.MethodName != nameof(ProfessorOpensOnceAndResumesAfterPause))
+            yield return MenuTestAccess.DismissIntro(gaze);
     }
 
     [UnityTest]
     public IEnumerator ProfessorOpensOnceAndResumesAfterPause()
     {
-        var speaker = GameObject.Find("Interfone_Sala").GetComponent<AudioSource>();
-        var monitor = GameObject.Find("ComunicadoProfessor");
-        Assert.NotNull(monitor);
-        Assert.AreEqual("RetratoProfessor", monitor.transform.Find("Retrato")
-            .GetComponent<Renderer>().sharedMaterial.mainTexture.name);
-        Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
-        Assert.IsFalse((bool)Get(Component("Node_entrada","VRTeleportPoint"),"IsAvailable"));
-        Assert.That(ProfessorCaption(), Does.Contain("aprenderam"));
-        yield return new WaitForSeconds(.5f);
-        Assert.IsTrue(speaker.isPlaying);
-        Assert.Greater(speaker.timeSamples, 0);
-        Capture("09_sala.png", gaze.transform.position, gaze.transform.position + Vector3.forward);
-        gaze.transform.LookAt(monitor.transform);
+        var speaker = GameObject.Find("Voz_Abertura").GetComponent<AudioSource>();
+        var professor = GameObject.Find("Professor_Abertura").GetComponent<Renderer>();
+        var opening = FindComponent("ClassroomOpening");
+        var lightSwitch = GameObject.Find("Interruptor_Sala");
+        var origin = gaze.transform.position;
+        var forward = origin + Vector3.forward;
+        Assert.IsNull(GameObject.Find("ComunicadoProfessor"));
+        Assert.IsNull(GameObject.Find("ConfortoDeLuz"));
+        Capture("09_inicio.png",origin,forward);
+        yield return MenuTestAccess.Click(gaze, "Menu_Iniciar");
+        Assert.IsFalse(professor.enabled);
+        gaze.transform.rotation = Quaternion.identity;
         yield return null;
-        Capture("09_interfone.png", gaze.transform.position, monitor.transform.position);
+        Capture("09_luzes.png",origin,forward);
+        Assert.IsFalse((bool)Get(Component("Node_painel","VRTeleportPoint"),"IsAvailable"));
+        Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
+        yield return new WaitForSeconds(1.6f);
+        Assert.IsTrue(professor.enabled);
+        Assert.IsTrue(speaker.isPlaying);
+        Assert.That(ProfessorCaption(), Does.Contain("acharam"));
+        Capture("09_aparicao.png",origin,forward);
+        Assert.IsFalse(lightSwitch.GetComponent<Collider>().enabled);
         yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
         Assert.IsFalse(speaker.isPlaying);
         int cursor = speaker.timeSamples;
         yield return new WaitForSecondsRealtime(.35f);
-        Assert.AreEqual(cursor, speaker.timeSamples);
+        Assert.AreEqual(cursor,speaker.timeSamples);
         yield return MenuTestAccess.Click(gaze, "Menu_Continuar");
         Assert.IsTrue(speaker.isPlaying);
-        Assert.GreaterOrEqual(speaker.timeSamples, cursor);
-        Assert.That(ProfessorCaption(), Does.Contain("aprenderam"));
-        yield return Travel("painel", "start");
-        yield return new WaitForSeconds(Mathf.Max(0f, 4.7f - speaker.time));
-        Assert.That(ProfessorCaption(), Does.Contain("conseguir sair"));
-        yield return new WaitForSeconds(2f);
+        Assert.GreaterOrEqual(speaker.timeSamples,cursor);
+        yield return new WaitForSeconds(8f);
+        Assert.AreEqual("ProfessorSala",speaker.clip.name);
+        Assert.That(ProfessorCaption(),Does.Contain("aprenderam"));
+        yield return new WaitForSeconds(6.9f);
+        Assert.IsFalse(professor.enabled);
         Assert.IsFalse(speaker.isPlaying);
-        Assert.That(ProfessorCaption(), Is.Empty);
+        Assert.IsTrue((bool)Get(opening,"WaitingForLight"));
+        Assert.IsFalse((bool)Get(Component("Node_painel","VRTeleportPoint"),"IsAvailable"));
+        gaze.transform.rotation = Quaternion.identity;
+        yield return null;
+        Capture("09_apagao.png",origin,forward);
+        yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
+        Assert.IsFalse((bool)Get(Component("Interruptor_Sala","VRActionTarget"),"IsAvailable"));
+        yield return MenuTestAccess.Click(gaze, "Menu_Continuar");
+        Assert.IsTrue((bool)Get(opening,"WaitingForLight"));
+        yield return MenuTestAccess.RestoreLight(gaze);
+        gaze.transform.rotation = Quaternion.identity;
+        yield return new WaitForSeconds(.35f);
+        Capture("09_sala.png",origin,forward);
+        Assert.IsFalse(lightSwitch.GetComponent<Collider>().enabled);
+        yield return Travel("painel","start");
+        Assert.IsFalse(speaker.isPlaying);
+        Assert.That(ProfessorCaption(),Is.Empty);
         yield return Travel("painel");
         yield return EnterCode("Keypad_01","4362");
         yield return new WaitForSeconds(.85f);
         Assert.IsTrue((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
-        Assert.IsFalse(monitor.activeSelf);
         yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
         yield return MenuTestAccess.Click(gaze, "Menu_Reiniciar");
         yield return null;
         AssertReset();
-        Assert.IsNull(GameObject.Find("ComunicadoProfessor"));
-        yield return MenuTestAccess.DismissIntro(FindComponent("VRGazeInteractor"));
-        Assert.NotNull(GameObject.Find("ComunicadoProfessor"));
-        Assert.That(ProfessorCaption(), Does.Contain("aprenderam"));
+        yield return MenuTestAccess.Click(FindComponent("VRGazeInteractor"),"Menu_Iniciar");
+        yield return new WaitForSeconds(1.4f);
+        Assert.IsTrue(GameObject.Find("Professor_Abertura").GetComponent<Renderer>().enabled);
+        Assert.That(ProfessorCaption(),Does.Contain("acharam"));
     }
 
     [UnityTest]
@@ -251,6 +274,7 @@ public class CampaignPlayModeTests
         Assert.IsTrue((bool)Get(manager,"IsFinished"));
         Assert.IsFalse((bool)Get(manager,"HasWon"));
         Assert.IsFalse((bool)Get(Component("Node_painel","VRTeleportPoint"),"IsAvailable"));
+        Capture("09_derrota.png",gaze.transform.position,GameObject.Find("CampaignOutcome").transform.position);
         yield return Click(GameObject.Find("Reiniciar"));
         yield return null;
         AssertReset();
@@ -293,6 +317,18 @@ public class CampaignPlayModeTests
         int pauseCount = Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include)
             .Count(x => x.GetType().Name == "VRActionTarget" && x.name == "Abrir_Menu");
         Assert.AreEqual(1, pauseCount);
+        var pause = GameObject.Find("Abrir_Menu").transform;
+        gaze.transform.LookAt(pause);
+        // Wait for the Cardboard ring to settle after the instantaneous camera turn.
+        yield return new WaitForSecondsRealtime(.45f);
+        Assert.AreEqual("Abrir_Menu", ((MonoBehaviour)Get(gaze, "Focused")).name);
+        Assert.That(Get(status, "text"), Is.Empty, "Pause should never be copied to the wall.");
+        var ring = FindComponent("ReticleFeedback").GetComponent<Renderer>();
+        var block = new MaterialPropertyBlock();
+        ring.GetPropertyBlock(block);
+        float radius = block.GetFloat("_OuterDiameter") / block.GetFloat("_DistanceInMeters");
+        Assert.That(radius, Is.InRange(.005f, .0121f), "The focus ring should stay smaller than the pause label.");
+        Capture("09_olhar_baixo.png", gaze.transform.position, pause.position);
         for (int cycle = 0; cycle < 50; cycle++)
         {
             yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
@@ -444,7 +480,11 @@ public class CampaignPlayModeTests
             Assert.That(LightmapSettings.lightmaps.Length,Is.GreaterThan(0),"The campaign must load its baked lightmaps.");
             yield return Travel("painel");
             bool reduced=(bool)Get(lighting,"ReduceLightingChanges");
-            yield return Click(GameObject.Find("ConfortoDeLuz"));
+            yield return MenuTestAccess.Click(gaze,"Abrir_Menu");
+            yield return MenuTestAccess.Click(gaze,"Menu_PausaOpcoes");
+            yield return MenuTestAccess.Click(gaze,"Menu_AlternarLuz");
+            yield return MenuTestAccess.Click(gaze,"Menu_OpcoesVoltar");
+            yield return MenuTestAccess.Click(gaze,"Menu_Continuar");
             Assert.AreEqual(!reduced,Get(lighting,"ReduceLightingChanges"));
             var fill=GameObject.Find("Luz_Fill").GetComponent<Light>();
             var guide=GameObject.Find("Luz_Guia_Hall").GetComponent<Light>();

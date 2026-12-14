@@ -9,12 +9,12 @@ public class CampaignOutcomePanel : MonoBehaviour
 
     public void ShowVictory()
     {
-        Show("VOCÊ ESCAPOU\nHum, muito bem.\n\nO trabalho ainda é\npra dia 4.");
+        Show("<b><color=#FFBE61>VOCÊ ESCAPOU</color></b>\n\nHum, muito bem.\nO trabalho ainda é pra dia 4.");
     }
 
     public void ShowDefeat()
     {
-        Show("O professor encontrou você.\n\nTente outra vez.");
+        Show("<b><color=#FFBE61>FIM DA FUGA</color></b>\n\nO professor encontrou você.\nTente outra vez.");
     }
 
     private void Show(string content)

@@ -11,7 +11,19 @@ public static class MenuTestAccess
     {
         if (GameObject.Find("Menu_Iniciar")==null) yield break;
         yield return Click(gaze,"Menu_Iniciar");
-        yield return Click(gaze,"Menu_Entendi");
+        yield return RestoreLight(gaze);
+    }
+
+    public static IEnumerator RestoreLight(MonoBehaviour gaze)
+    {
+        var opening = Find("ClassroomOpening");
+        float deadline = Time.realtimeSinceStartup + 24f;
+        while (!(bool)Read(opening, "WaitingForLight") && Time.realtimeSinceStartup < deadline)
+            yield return null;
+        Assert.IsTrue((bool)Read(opening, "WaitingForLight"));
+        yield return Click(gaze, "Interruptor_Sala");
+        yield return new WaitForSeconds(1.1f);
+        Assert.IsTrue((bool)Read(opening, "Complete"));
     }
 
     public static IEnumerator Click(MonoBehaviour gaze,string name)
@@ -84,9 +96,7 @@ public class CampusMenusTests
             yield return MenuTestAccess.Click(gaze,"Menu_CreditosVoltar");
 
             yield return MenuTestAccess.Click(gaze,"Menu_Iniciar");
-            AssertPage(menu,"Intro");
-            Capture(gaze,"11_menu_intro.png");
-            yield return MenuTestAccess.Click(gaze,"Menu_Entendi");
+            yield return MenuTestAccess.RestoreLight(gaze);
             AssertPage(menu,"Playing");
             Assert.AreEqual(1f,Time.timeScale);
             Assert.That((string)MenuTestAccess.Read(menu,"CurrentObjective"),Does.Contain("Cartões: 0/3"));

@@ -32,7 +32,9 @@ Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas gu
 | Android com Cardboard | Instale o APK em um celular com Android 8 ou superior, OpenGL ES 3 e sensores compatíveis. Configure o visor no Cardboard. Mire com o retículo e confirme com o botão do visor ou com um toque na tela. |
 | Unity sem visor | Abra a subpasta `EscapeFaculdadeVR/` no Unity 6000.6.7f1. Selecione a cena `Assets/_EscapeFaculdade/Scenes/Game.unity` e pressione **Play**. Na aba **Game**, use as setas para mirar ou segure o botão direito enquanto move o mouse. Confirme com o clique esquerdo. |
 
-Para se deslocar, mire em um marcador no chão e confirme. Nos teclados, **LIM** apaga o último dígito e **OK** envia o código. Pelo menu de pausa você pode retomar ou reiniciar a partida, consultar os controles, ajustar o volume e reduzir a variação da luz.
+**Na versão em desenvolvimento no Unity**, escolha **Iniciar** e ouça o professor. Quando a sala apagar, mire no interruptor iluminado em âmbar e confirme. Para pausar, olhe para baixo e confirme em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e quantos cartões você já encontrou.
+
+Para se deslocar, mire em um marcador no chão e confirme. Nos teclados, **LIM** apaga o último dígito e **OK** envia o código. Em **Opções**, você pode ajustar o volume e reduzir a variação da luz.
 
 ## Estado da beta
 

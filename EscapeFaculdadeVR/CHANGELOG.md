@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## Em desenvolvimento · 14 de dezembro de 2026
+
+- O professor aparece na sala de aula e fala com a turma. Depois do apagão, o jogador precisa acender a luz no interruptor ao lado do teclado.
+- O monitor da abertura e os painéis de configuração saíram da sala. Para pausar, olhe para baixo e confirme ou use Esc no Editor. O objetivo e a quantidade de cartões ficam no menu de pausa.
+- A mira ocupa menos espaço sobre as letras. O início, a pausa e os finais de partida usam texto sobre o próprio cenário escurecido.
+
 ## 1.0.0-beta.2 — 2026-12-11
 
 - Confirmação por toque no Cardboard ignora a repetição do mesmo toque e aceita toques distintos em sequência.

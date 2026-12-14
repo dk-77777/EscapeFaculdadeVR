@@ -19,6 +19,7 @@ public class VRGazeInteractor : MonoBehaviour
     private readonly RaycastHit[] hits = new RaycastHit[32];
     private VRInteractable focused;
     private bool focusAvailable;
+    private bool showingPrompt;
     private int lastConfirmationFrame = -1;
     private int lastTouchId;
     private double lastTouchStart = double.NegativeInfinity;
@@ -102,10 +103,15 @@ public class VRGazeInteractor : MonoBehaviour
         focusAvailable = available;
         if (focused != null)
             focused.SetFocused(true, available);
-        if (GameManager.Instance != null && GameManager.Instance.IsGameplaySuspended)
+        if (GameManager.Instance != null && (GameManager.Instance.IsGameplaySuspended || GameManager.Instance.IsFinished))
             SetFeedback(string.Empty);
         else if (focused != null)
+        {
             SetFeedback(available ? focused.Prompt : "Bloqueado ou fora de alcance");
+            showingPrompt = true;
+        }
+        else if (showingPrompt)
+            SetFeedback(string.Empty);
     }
 
     private VRInteractable FindTarget(out bool available)
@@ -164,6 +170,7 @@ public class VRGazeInteractor : MonoBehaviour
 
     public void SetFeedback(string message)
     {
+        showingPrompt = false;
         if (feedbackText != null)
             feedbackText.text = message;
     }
