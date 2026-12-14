@@ -1,5 +1,13 @@
 # Revisão visual
 
+## Professor na versão 1.0.0-beta.3
+
+Na [captura de Play Mode](evidence/beta3-professor.png), a malha plana do professor mantém o queixo na mesma altura e reduz a largura da cabeça em 11%. A faixa entre a linha do cabelo e as sobrancelhas tem 67% da altura anterior. O ajuste termina na base do pescoço. O PNG, a câmera, a pose e as falas foram preservados.
+
+O [teste da abertura](evidence/beta3-professor.xml) passou com pausa, retomada, apagão, interruptor e reinício. O [build Android](../Production/Evidence/entrega-1.0.0-beta.3-build.json) e a [validação XR](../Production/Evidence/entrega-1.0.0-beta.3-validacao-xr.json) terminaram sem erros. O log inclui avisos de shaders de inferência. O APK inclui a malha ProfessorProporcoes, a textura e as bibliotecas Cardboard para ARMv7 e ARM64. A assinatura v2 tem o mesmo certificado da beta.2. Não houve teste em aparelho físico.
+
+SHA-256 do APK `a5b08a42f8b4c9b2ea1923d8e103b8fc354a6a3ed0ba71c47a11815c84ae9c92`.
+
 ## Pausa e mensagens
 
 - Menu principal e pausa foram inspecionados em capturas reais de Play Mode. Os botões têm contraste e os painéis mantêm uma ação principal em destaque.
