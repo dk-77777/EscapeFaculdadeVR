@@ -10,6 +10,7 @@ public class ReticleFeedback : MonoBehaviour
     private static readonly int ProgressId=Shader.PropertyToID("_Progress");
 
     [SerializeField] private VRGazeInteractor gaze;
+    [SerializeField] private Renderer openingProfessor;
     private Renderer ring;
     private Material ringMaterial;
     private MaterialPropertyBlock properties;
@@ -26,6 +27,8 @@ public class ReticleFeedback : MonoBehaviour
     private void LateUpdate()
     {
         if (gaze==null || ringMaterial==null) return;
+        // Keep the pause target usable even while the professor is speaking.
+        ring.forceRenderingOff = openingProfessor != null && openingProfessor.enabled && !gaze.FocusAvailable;
         float outer=ringMaterial.GetFloat(OuterId);
         float inner=ringMaterial.GetFloat(InnerId);
         Color color=Color.white;

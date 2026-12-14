@@ -162,12 +162,15 @@ public class CampaignPlayModeTests
         Assert.IsTrue(professor.enabled);
         Assert.IsTrue(speaker.isPlaying);
         Assert.That(ProfessorCaption(), Does.Contain("acharam"));
+        var ring = FindComponent("ReticleFeedback").GetComponent<Renderer>();
+        Assert.IsTrue(ring.forceRenderingOff, "The idle pointer must not cover the portrait.");
         Capture("09_aparicao.png",origin,forward);
         Assert.IsFalse(lightSwitch.GetComponent<Collider>().enabled);
         yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
         Assert.IsFalse(speaker.isPlaying);
         int cursor = speaker.timeSamples;
         yield return new WaitForSecondsRealtime(.35f);
+        Assert.IsFalse(ring.forceRenderingOff, "Pause needs a visible pointer.");
         Assert.AreEqual(cursor,speaker.timeSamples);
         yield return MenuTestAccess.Click(gaze, "Menu_Continuar");
         Assert.IsTrue(speaker.isPlaying);
@@ -184,6 +187,7 @@ public class CampaignPlayModeTests
         gaze.transform.rotation = Quaternion.identity;
         yield return null;
         Capture("09_apagao.png",origin,forward);
+        Assert.IsFalse(ring.forceRenderingOff, "The player must be able to aim at the light switch.");
         yield return MenuTestAccess.Click(gaze, "Abrir_Menu");
         Assert.IsFalse((bool)Get(opening,"IsPowerCutPlaying"));
         Assert.IsFalse((bool)Get(Component("Interruptor_Sala","VRActionTarget"),"IsAvailable"));

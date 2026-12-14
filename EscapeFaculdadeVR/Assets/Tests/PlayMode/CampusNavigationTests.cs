@@ -68,7 +68,13 @@ public class CampusNavigationTests
         foreach (string id in route)
         {
             yield return Travel(id);
-            visited.Add(id);
+            bool firstVisit = visited.Add(id);
+            if (firstVisit && id == "professor_hub")
+                VerticalSliceTests.Capture(evidencePrefix+"_armarios.png", gaze.transform.position, new Vector3(1.3f, 1.27f, 21.24f));
+            if (firstVisit && id == "biblioteca_entrada")
+                VerticalSliceTests.Capture(evidencePrefix+"_estudo.png", gaze.transform.position, new Vector3(5.15f, .88f, 11.78f));
+            if (firstVisit && id == "professor_puzzle")
+                VerticalSliceTests.Capture(evidencePrefix+"_mesa.png", gaze.transform.position, new Vector3(-5.87f, 1.1f, 22f));
             if (id == "lab_puzzle") VerticalSliceTests.Capture(evidencePrefix+"_laboratorio.png", new Vector3(-3f, 1.6f, 9f), new Vector3(-7.5f, 1.2f, 9f));
             if (id == "biblioteca_puzzle") VerticalSliceTests.Capture(evidencePrefix+"_biblioteca.png", new Vector3(3f, 1.6f, 14f), new Vector3(7.5f, 1.2f, 15.5f));
             if (id == "professor_puzzle") VerticalSliceTests.Capture(evidencePrefix+"_professor.png", new Vector3(-3f, 1.6f, 20.5f), new Vector3(-6f, 1.2f, 22f));

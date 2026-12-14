@@ -10,5 +10,11 @@
 | Mapas PBR e materiais da etapa 07 | Autoria original, gerada localmente pelo script Tools/Production/build_surface_textures.py | Mapas originais sob a licença geral do repositório | 19 mapas de ruído periódico e relevo, sem uso de pixels das referências. Paleta e grau de acabamento interpretados a partir dos vídeos. |
 | Tons temporários da etapa 09 | Autoria original, sintetizada localmente por Tools/Production/build_placeholder_tones.py | Áudio original sob a licença geral do repositório | Três WAVs mono para erro, abertura e coleta. |
 | Sons e loops da etapa 12 | Autoria original, sintetizada localmente por Tools/Production/build_campus_audio.py | Áudio original sob a licença geral do repositório | 20 WAVs mono. Sem música de terceiros, voz clonada ou áudio das gravações acadêmicas. |
+| Professor da abertura | Arte criada com ImageGen a partir do retrato fornecido pelo usuário | Uso no personagem do projeto | PNG transparente. O retrato de referência não foi adicionado nesta revisão. |
+| Armários da circulação do refeitório | Modelagem própria no Blender a partir dos vídeos da faculdade | Licença geral do projeto | 16 portas em uma malha de 2.692 triângulos. Dimensões e posição aproximadas. |
+| [Potted Plant 02](https://polyhaven.com/a/potted_plant_02) | Rico Cilliers | [Poly Haven CC0](https://polyhaven.com/en/license) | Vaso, terra e folhas reduzidos a 2.175 triângulos. |
+| [Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01) | Yann Kervran e Kuutti Siitonen | [Poly Haven CC0](https://polyhaven.com/en/license) | Luminária articulada de 2.399 triângulos com material próprio para a lâmpada. |
+| [Office Notepads](https://polyhaven.com/a/office_notepads) | Ulan Cabanilla | [Poly Haven CC0](https://polyhaven.com/en/license) | Pilha A4 de 12 triângulos. |
+| [Book Encyclopedia Set 01](https://polyhaven.com/a/book_encyclopedia_set_01) | John Malcolm | [Poly Haven CC0](https://polyhaven.com/en/license) | Primeiro volume, 380 triângulos, usado nas mesas de estudo. |
 
 Pacotes Unity herdados e assets do template não tiveram licença reclassificada. Bibliotecas Android transitivas mantêm suas licenças próprias; esta tabela não substitui os avisos dos distribuidores. Não foi comprado ou gerado asset pago.

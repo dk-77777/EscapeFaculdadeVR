@@ -62,6 +62,10 @@ Shader "EscapeFaculdade/Penumbra"
                 float3 door = float3(p.x,p.y-2.45,min(abs(p.z-3.1),abs(p.z-29.85)));
                 half glow = exp2(-3.6*dot(door,door));
                 grade += half3(1,.043,.01)*glow;
+                // Small warm pool under the office lamp, using the existing depth pass.
+                float3 desk = (p - float3(-5.96,.775,22.04)) * float3(2.6,6,3.4);
+                half pool = saturate(1 - dot(desk,desk));
+                grade += half3(.92,.46,.115) * pool * pool;
                 return half4(lerp(half3(1,1,1),grade,_Night.x),1);
             }
             ENDHLSL
