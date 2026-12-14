@@ -46,7 +46,15 @@ public class ClassroomOpening : MonoBehaviour
 
     private void Awake()
     {
-        veil.GetComponentInParent<Camera>().GetUniversalAdditionalCameraData().requiresDepthTexture = true;
+        var eye = veil.GetComponentInParent<Camera>();
+        eye.GetUniversalAdditionalCameraData().requiresDepthTexture = true;
+        // Keep the night multiplier in floating point until URP resolves each eye.
+        // Some GLES drivers expose float storage but cannot blend into it.
+        var format = UnityEngine.Experimental.Rendering.GraphicsFormat.B10G11R11_UFloatPack32;
+        eye.allowHDR = SystemInfo.IsFormatSupported(format, UnityEngine.Experimental.Rendering.GraphicsFormatUsage.Blend)
+            && SystemInfo.IsFormatSupported(format, UnityEngine.Experimental.Rendering.GraphicsFormatUsage.Render);
+        properties ??= new MaterialPropertyBlock();
+        properties.SetFloat("_LowPrecision", eye.allowHDR ? 0f : 1f);
         impact = gameObject.AddComponent<AudioSource>();
         impact.playOnAwake = false;
         impact.clip = powerCut;
@@ -173,6 +181,7 @@ public class ClassroomOpening : MonoBehaviour
 
     private void SetDarkness(float amount, float beacon = 0)
     {
+        // The menu may call this before ClassroomOpening.Awake.
         properties ??= new MaterialPropertyBlock();
         veil.enabled = true;
         Vector4 target = lightSwitch.transform.position;

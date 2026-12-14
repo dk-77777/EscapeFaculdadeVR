@@ -3,11 +3,15 @@
 ## Puzzle 1 - Sala inicial
 Objetivo: abrir a porta da sala.
 
-No quadro:
-- 2 + 2 = 4
-- 5 - 2 = 3
-- 3 x 2 = 6
-- 8 / 4 = 2
+O quadro pergunta o que o programa Java imprime.
+
+```java
+int[] v = { 2, 6, 3, 4 };
+for (int i = 3; i >= 0; i--)
+    System.out.print(v[i]);
+```
+
+A dica na lousa orienta a percorrer o vetor do último valor ao primeiro.
 
 Codigo: 4362
 
@@ -37,16 +41,20 @@ Pista de ordem: JAVA -> REDES -> BANCO DE DADOS -> IA.
 
 Solucao: 7529.
 
-Pode ser feito como keypad OU como puzzle fisico de sequencia usando `SequencePuzzle.cs`.
+Consulte as etiquetas das estantes e digite a sequência no balcão do acervo.
 
 Recompensa: Cartao 2.
 
 ## Puzzle 4 - Sala do professor
 O jogador encontra uma pista que leva ao computador do professor. Depois de resolver uma senha curta, um arquivo informa onde esta o Cartao 3.
 
-Sugestao: senha baseada em uma referencia da disciplina, mas sem depender de conhecimento que o jogador nao recebeu dentro do jogo.
+A ficha de entrega no quadro indica o dia 4 e o caderno 03. Digite 403 e consulte o monitor para descobrir a gaveta 03.
 
 Recompensa: Cartao 3.
+
+## Refeitório e saída
+
+O notebook na mesa central indica o próximo destino a partir dos cartões coletados. A parada é opcional. O leitor no hall mostra cada credencial e exige os três cartões distintos antes de liberar a passagem.
 
 ## Regra de design dos puzzles
 Todo puzzle deve ter a resposta dentro do proprio jogo. Nunca obrigar o jogador a adivinhar informacao externa.

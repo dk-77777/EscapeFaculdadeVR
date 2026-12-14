@@ -225,6 +225,15 @@ public class CampaignPlayModeTests
         Call(manager,"CollectCard");
         Assert.AreEqual(0,Get(manager,"CollectedCards"),"Anonymous legacy calls must not grant campaign cards.");
         Assert.IsFalse((bool)Call(manager,"TryCollectCard","unregistered"));
+        Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Laboratório"));
+        Assert.That(LabelText("PuzzleClue","Vetor"), Does.Contain("2, 6, 3, 4"));
+        Capture("09_java.png",new Vector3(0,1.6f,1.1f),new Vector3(-2,1.7f,2.95f));
+        Capture("09_cafe.png",new Vector3(7.5f,1.6f,22.5f),new Vector3(12.2f,1.04f,22.39f));
+        Capture("09_consulta.png",new Vector3(7.5f,1.6f,22.5f),new Vector3(7.5f,1.05f,24f));
+        Capture("09_cantina.png",new Vector3(7.5f,1.6f,22.5f),new Vector3(7.5f,1.54f,24.3f));
+        Capture("09_escritorio.png",new Vector3(-5.5f,1.6f,20.5f),new Vector3(-5.6f,1.38f,22f));
+        Capture("09_acervo.png",new Vector3(6.3f,1.6f,14f),new Vector3(6.65f,1.38f,16f));
+        Capture("09_bancada.png",new Vector3(-6.5f,1.6f,9f),new Vector3(-6.66f,1.34f,10.75f));
         yield return Travel("painel");
         yield return EnterCode("Keypad_01","0000");
         Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
@@ -235,6 +244,8 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(.35f);
         Capture("09_noturno.png",gaze.transform.position,gaze.transform.position+Vector3.forward);
         yield return Travel("lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+        foreach (var button in GameObject.Find("Keypad_Biblioteca").GetComponentsInChildren<Collider>())
+            if (button.name.StartsWith("Button_")) AimAt(button.transform);
         yield return EnterCode("Keypad_Biblioteca","7529");
         Assert.IsFalse(Solved("Keypad_Biblioteca"),"The library requires the laboratory card.");
         Assert.That(LabelText("Keypad_Biblioteca","FeedbackLocal/Text"),Does.Contain("Falta"));
@@ -257,6 +268,8 @@ public class CampaignPlayModeTests
         Assert.AreEqual("Suspense",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
         Assert.That(ProfessorCaption(),Does.Contain("Você não deveria"));
         Assert.IsFalse((bool)Call(manager,"TryCollectCard","LAB"));
+        Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Biblioteca"));
+        Assert.AreEqual("OK",LabelText("Leitor","Estado0"));
         Assert.IsFalse((bool)Call(Component("Cartao_LAB","KeycardCollectible"),"TryCollect"));
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
         yield return Travel("lab_entrada","lab_hub");
@@ -278,6 +291,8 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(.4f);
         Capture("09_library_reward.png",new Vector3(6.3f,1.6f,14f),new Vector3(7.35f,1.40f,15.7f));
         yield return Click(GameObject.Find("Cartao_BIB"));
+        Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Sala do professor"));
+        Assert.AreEqual("OK",LabelText("Leitor","Estado1"));
         Assert.AreEqual(2,Get(manager,"CollectedCards"));
         Assert.That(ProfessorCaption(),Is.Empty,"The first-card message must not cover the exit later.");
 
@@ -300,6 +315,7 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(manager,"IsFinished"));
         yield return new WaitForSeconds(.35f);
         Assert.That(ReaderColor().r,Is.GreaterThan(ReaderColor().g));
+        Assert.IsFalse(GameObject.Find("Confirmar_Fuga").transform.Find("Text").gameObject.activeInHierarchy);
         Capture("09_reader_denied.png",new Vector3(.1f,1.5f,28.1f),new Vector3(1.48f,1.14f,29.37f));
         yield return Click(GameObject.Find("Confirmar_Fuga"),false);
         yield return Travel("refeitorio_hub","professor_hub","professor_entrada","professor_puzzle");
@@ -315,6 +331,8 @@ public class CampaignPlayModeTests
         yield return Click(GameObject.Find("Abrir_Gaveta_03"));
         yield return new WaitForSeconds(.4f);
         yield return Click(GameObject.Find("Cartao_PROF"));
+        Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Saída do campus"));
+        Assert.AreEqual("OK",LabelText("Leitor","Estado2"));
         Assert.AreEqual(3,Get(manager,"CollectedCards"));
         Assert.IsTrue((bool)Get(manager,"HasAllCards"));
 
@@ -322,6 +340,7 @@ public class CampaignPlayModeTests
         yield return Click(GameObject.Find("TerminalSaida"));
         yield return new WaitForSeconds(.85f);
         Assert.IsTrue((bool)Get(exit,"IsOpen"));
+        Assert.IsTrue(GameObject.Find("Confirmar_Fuga").transform.Find("Text").gameObject.activeInHierarchy);
         Assert.IsFalse((bool)Get(manager,"IsFinished"),"Opening the terminal is not yet victory.");
         Assert.That(ReaderColor().g,Is.GreaterThan(ReaderColor().r));
         Capture("09_reader_granted.png",new Vector3(.1f,1.5f,28.1f),new Vector3(1.48f,1.14f,29.37f));

@@ -1,5 +1,31 @@
 # Revisão visual
 
+## Bancadas e iluminação na versão 1.0.0-beta.5
+
+As seis capturas do celular mostram degraus de cor nas regiões escuras, inclusive em objetos. A perda de precisão na renderização em baixa luminosidade é uma hipótese. A câmera dos testes do Editor usa uma textura própria e desativa o XR. Ela não reproduz a conversão de cor e a distorção do visor do aparelho.
+
+No perfil Android, a câmera pede uma textura intermediária HDR quando a GPU permite renderizar e misturar cores em B10G11R11. O MSAA passou de 4 para 2 amostras para limitar o custo. O efeito de noite usa um piso de luz mais neutro e ruído espacial estável, com compensação maior em LDR. As novas sombras de contato usam malhas pequenas, sem luzes dinâmicas adicionais. O comportamento relevante pode ser conferido na [implementação GLES do Cardboard 1.36](https://github.com/googlevr/cardboard/blob/v1.36.0/sdk/unity/xr_unity_plugin/opengl_es3_renderer.cc) e no pacote URP instalado, em `UniversalRenderPipeline.UpdateCameraData` e `UniversalCameraData.requireSrgbConversion`.
+
+Como controle numérico, foram amostrados 2.048 valores lineares equidistantes entre 0,001 e 0,025. Arredondar para UNorm8 antes de converter para sRGB de 8 bits preservou 7 níveis, com salto máximo de 13. Simular a mantissa de 5 e 6 bits do formato flutuante antes da mesma conversão preservou 42 níveis, com salto máximo de 1. Esse ensaio isola a quantização. Ele não mede a tela, o formato efetivamente escolhido pelo driver ou o desempenho do aparelho.
+
+| Local | Conferência no Editor |
+| --- | --- |
+| [Abertura](evidence/beta5-abertura.png) | Retrato original sobre uma superfície com relevo e movimento sutil de respiração. A profundidade do rosto e do corpo é estimada. |
+| [Sala inicial](evidence/beta5-java.png) | Percurso inverso de um vetor em Java, com a dica na lousa e a combinação anterior. |
+| [Laboratório](evidence/beta5-bancada.png) | Bilhete no monitor, ordem na lousa, teclado e [pista revelada](evidence/beta5-laboratorio.png) na mesa. |
+| [Biblioteca](evidence/beta5-biblioteca.png) | Prancheta e terminal sobre o balcão. As etiquetas ficam acima dos livros. |
+| [Sala do professor](evidence/beta5-escritorio.png) | Calendário preso ao quadro, teclado na mesa e mensagem no monitor após acertar a senha. |
+| [Refeitório](evidence/beta5-refeitorio.png) | Notebook indica a sala seguinte e o total de cartões. [Carrinho de café](evidence/beta5-cafe.png) e louça nas mesas. |
+| [Saída fechada](evidence/beta5-porta.png) | O [leitor de parede](evidence/beta5-leitor.png) sinaliza cada cartão. A [confirmação](evidence/beta5-saida.png) fica visível quando a porta termina de abrir. |
+
+A [suíte de Play Mode](evidence/beta5-efvrFinal05.xml) passou em 17 de 17 testes. Após alinhar os textos da cantina, o contador do leitor e afastar mais a prancheta, a [campanha foi repetida](evidence/beta5-efvrLayout05.xml) até a vitória com uma verificação de foco em todas as teclas da biblioteca.
+
+No celular, repetir a abertura e observar o [corredor](evidence/beta5-corredor.png), as paredes do laboratório e as laterais da biblioteca com a cabeça parada e em movimento. Comparar os dois olhos, a legibilidade no limite do feixe, os degraus azulados, o conforto da aparição e a taxa de quadros após aquecimento. ADB sem aparelho conectado durante esta revisão.
+
+O [build Android](../Production/Evidence/entrega-1.0.0-beta.5-build.json) gerou 88.474.081 bytes, sem erros e com 350 avisos, dos quais 320 em ConvGeneric. Os shaders Presenca, Contato e Penumbra compilaram para GLES3. A [validação XR](../Production/Evidence/entrega-1.0.0-beta.5-validacao-xr.json) registrou um aviso na amostra de mãos. A conferência com aapt, apksigner e zipalign confirmou o código 6, ARMv7 e ARM64, assinatura v2 com o certificado da beta.4 e alinhamento de 4 bytes.
+
+SHA-256 do APK `19bc7f4766413698f34446d085c3388acdde8fa3dc2c92b7caefc4aec5a0c971`.
+
 ## Professor na versão 1.0.0-beta.4
 
 O [retrato em cena](evidence/beta4-professor.png) conserva o rosto e a malha da [beta.3](evidence/beta3-professor.png). O ajuste do PNG dá volume aos braços cruzados e suaviza o reflexo claro no antebraço. A comparação dos pixels RGBA confirmou que a área acima das mangas e a parte inferior do corpo ficaram intactas.

@@ -16,5 +16,9 @@
 | [Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01) | Yann Kervran e Kuutti Siitonen | [Poly Haven CC0](https://polyhaven.com/en/license) | Luminária articulada de 2.399 triângulos com material próprio para a lâmpada. |
 | [Office Notepads](https://polyhaven.com/a/office_notepads) | Ulan Cabanilla | [Poly Haven CC0](https://polyhaven.com/en/license) | Pilha A4 de 12 triângulos. |
 | [Book Encyclopedia Set 01](https://polyhaven.com/a/book_encyclopedia_set_01) | John Malcolm | [Poly Haven CC0](https://polyhaven.com/en/license) | Primeiro volume, 380 triângulos, usado nas mesas de estudo. |
+| [Coffee Cart 01](https://polyhaven.com/a/CoffeeCart_01) | Joe Seabuhr | [Poly Haven CC0](https://polyhaven.com/en/license) | Carrinho, acessórios e canecas no refeitório, 7.128 triângulos por conjunto. |
+| [Classic Laptop](https://polyhaven.com/a/classic_laptop) | Arrangemonk | [Poly Haven CC0](https://polyhaven.com/en/license) | Notebook do refeitório, 2.859 triângulos, tela própria. |
+| [Stationery Supplies](https://polyhaven.com/a/stationery_supplies) | Mateusz Sadek | [Poly Haven CC0](https://polyhaven.com/en/license) | Porta-canetas e caneta, 260 e 120 triângulos. |
+| Equipamentos de acesso, balcão, gavetas, bilhete, pranchetas, etiquetas e placa de saída | Modelagem própria no Blender | Licença do projeto | Malhas em `Art/Environment/Oficina`. |
 
 Pacotes Unity herdados e assets do template não tiveram licença reclassificada. Bibliotecas Android transitivas mantêm suas licenças próprias; esta tabela não substitui os avisos dos distribuidores. Não foi comprado ou gerado asset pago.

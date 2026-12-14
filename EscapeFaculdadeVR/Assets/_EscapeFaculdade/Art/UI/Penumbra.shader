@@ -5,6 +5,7 @@ Shader "EscapeFaculdade/Penumbra"
         _Darkness ("Darkness", Range(0,1)) = 0
         _Beacon ("Switch direction and strength", Vector) = (0,0,1,0)
         _Night ("Night, danger and heartbeat", Vector) = (0,0,0,0)
+        _LowPrecision ("LDR fallback", Float) = 0
     }
     SubShader
     {
@@ -20,6 +21,7 @@ Shader "EscapeFaculdade/Penumbra"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             float4 _Night;
+            float _LowPrecision;
             struct InData { float4 pos : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct OutData
             {
@@ -55,7 +57,7 @@ Shader "EscapeFaculdade/Penumbra"
                 half falloff = .13+.87*smoothstep(.0,2.96,p.y);
                 half ambient = strip*strip*falloff;
                 half light = (.045+.87*beam*beam)*reach + .34*ambient;
-                half3 cool = half3(.008,.027,.045) + half3(.36,.80,.94)*light;
+                float3 cool = float3(.032,.052,.069) + float3(.51,.82,.93)*light;
                 half3 alarm = half3(.21,.021,.012) + half3(.85,.50,.44)*light;
                 half3 grade = lerp(cool,alarm,_Night.y) * _Night.z;
                 // Red spill anchored at the two end doors, independent of the view.
@@ -66,7 +68,12 @@ Shader "EscapeFaculdade/Penumbra"
                 float3 desk = (p - float3(-5.96,.775,22.04)) * float3(2.6,6,3.4);
                 half pool = saturate(1 - dot(desk,desk));
                 grade += half3(.92,.46,.115) * pool * pool;
-                return half4(lerp(half3(1,1,1),grade,_Night.x),1);
+                // Keep a neutral shadow floor on low precision GLES devices.
+                // Anchored to pixels, never animated or seeded by eye index.
+                float grain = frac(52.982 * frac(dot(i.pos.xy,float2(.06711056,.00583715)))) - .5;
+                float floorLift = _LowPrecision * .056;
+                float3 shaded = grade + floorLift + grain * (.006 + .036 * _LowPrecision);
+                return half4(lerp(float3(1,1,1),max(shaded,.005),_Night.x),1);
             }
             ENDHLSL
         }
