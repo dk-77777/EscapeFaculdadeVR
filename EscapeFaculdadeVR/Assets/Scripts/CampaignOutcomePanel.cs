@@ -9,7 +9,7 @@ public class CampaignOutcomePanel : MonoBehaviour
 
     public void ShowVictory()
     {
-        Show("VOCÊ ESCAPOU\n\nO trabalho ainda é pra dia 4.");
+        Show("VOCÊ ESCAPOU\nHum, muito bem.\n\nO trabalho ainda é\npra dia 4.");
     }
 
     public void ShowDefeat()

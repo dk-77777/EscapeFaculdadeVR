@@ -16,6 +16,13 @@ public class CampusMenus : MonoBehaviour
     [SerializeField] private GameManager manager;
     [SerializeField] private CampusLighting lighting;
     [SerializeField] private TeleportNetwork network;
+    [SerializeField] private GameObject announcement;
+    [SerializeField] private AudioSource classroomSpeaker;
+    [SerializeField] private AudioSource labSpeaker;
+    [SerializeField] private AudioSource librarySpeaker;
+    [SerializeField] private AudioSource exitSpeaker;
+    [SerializeField] private GameObject captionPanel;
+    [SerializeField] private AudioClip latch;
 
     private const string VolumeKey="EscapeFaculdade.VolumePercent";
     private static readonly float[] PlacementAngles = { 0f, 34f, -34f, 68f, -68f, 110f, -110f, 180f };
@@ -31,6 +38,12 @@ public class CampusMenus : MonoBehaviour
     private bool holdsPause;
     private float previousScale=1f;
     private VRGazeInteractor gaze;
+    private bool introduced;
+    private bool leftLab;
+    private bool leftLibrary;
+    private AudioSource speaking;
+    private bool secondIntroCaption;
+    private float monitorUntil;
 
     public Page CurrentPage { get; private set; }=Page.Home;
     public bool IsPlaying => CurrentPage==Page.Playing;
@@ -47,7 +60,17 @@ public class CampusMenus : MonoBehaviour
     }
 
     public void Begin() => Show(Page.Intro,false);
-    public void FinishIntro() => Show(Page.Playing,false);
+    public void FinishIntro()
+    {
+        if (CurrentPage != Page.Intro || manager.IsFinished) return;
+        Show(Page.Playing, false);
+        if (introduced || initialOpened || classroomSpeaker == null) return;
+        introduced = true;
+        announcement.SetActive(true);
+        monitorUntil = Time.time + 12f;
+        Speak(classroomSpeaker, "Se vocês realmente aprenderam\nalguma coisa durante o semestre,");
+        classroomSpeaker.PlayOneShot(latch, .6f);
+    }
     public void OpenPause() => Show(Page.Pause,true);
     public void Resume() => Show(Page.Playing, false, preserveWorldControls: true);
 
@@ -91,19 +114,30 @@ public class CampusMenus : MonoBehaviour
     {
         if (IsPlaying) MoveWorldControls();
         RefreshObjective();
+        if (!IsPlaying || manager.IsFinished) return;
+        if (node == "lab_hub" && manager.CollectedCards == 1 && !leftLab)
+        {
+            leftLab = true;
+            Speak(labSpeaker, "A faculdade fica diferente quando\ntodo mundo vai embora, não fica?");
+        }
+        if (node == "biblioteca_hub" && manager.CollectedCards == 2 && !leftLibrary)
+        {
+            leftLibrary = true;
+            Speak(librarySpeaker, "Escolham bem para onde vão.");
+        }
     }
 
     public void OnCardCollected()
     {
         RefreshObjective();
+        HideCaption();
         if (manager.CollectedCards==1)
             ShowCaption("Você não deveria estar aqui.\nEu sei onde vocês estão.",7f);
-        else
-            HideCaption();
     }
 
     public void OnInitialDoorOpened()
     {
+        if (announcement != null) announcement.SetActive(false);
         RefreshObjective();
     }
 
@@ -115,14 +149,44 @@ public class CampusMenus : MonoBehaviour
         SetVisible(pauseControl.gameObject,false);
         SetVisible(guidance.gameObject,false);
         HideCaption();
+        if (manager.HasWon && exitSpeaker != null)
+            exitSpeaker.Play();
         manager.SetGameplaySuspended(false);
         network.RefreshMarkers();
     }
 
     private void Update()
     {
-        if (showCaptionUntil>0f && Time.unscaledTime>=showCaptionUntil)
+        if (IsPlaying && !secondIntroCaption && speaking != null &&
+            speaking == classroomSpeaker && speaking.time >= 4.35f)
+        {
+            secondIntroCaption = true;
+            caption.text = "vão conseguir sair.";
+        }
+        if (monitorUntil > 0f && Time.time >= monitorUntil)
+        {
+            announcement.SetActive(false);
+            monitorUntil = 0f;
+        }
+        if (showCaptionUntil>0f && Time.time>=showCaptionUntil)
             HideCaption();
+    }
+
+    private void LateUpdate()
+    {
+        if (!IsPlaying || showCaptionUntil <= 0f) return;
+        // Give the pursuit warning priority over announcements in the corridor.
+        if (lighting.CurrentMood == CampusLighting.Mood.Alert)
+        {
+            HideCaption();
+            return;
+        }
+        // Follow elevated speakers, but leave floor markers clear when looking down.
+        Vector3 heading = view.forward;
+        heading.y = Mathf.Max(0f, heading.y);
+        if (Vector3.Cross(heading, Vector3.up).sqrMagnitude < .001f) return;
+        Quaternion facing = Quaternion.LookRotation(heading, Vector3.up);
+        caption.transform.SetPositionAndRotation(view.position + facing * new Vector3(0f, -.45f, 1.18f), facing);
     }
 
     private void Show(Page page, bool reposition, bool preserveWorldControls = false)
@@ -131,8 +195,10 @@ public class CampusMenus : MonoBehaviour
         bool leavingGameplay = IsPlaying && page != Page.Playing;
         CurrentPage=page;
         bool inGame=page==Page.Playing;
-        if (leavingGameplay)
+        if (leavingGameplay && speaking == null)
             HideCaption();
+        if (leavingGameplay && speaking != null)
+            speaking.Pause();
         gaze?.SetFeedback(string.Empty);
         if (!inGame && reposition) Place(surface,1.92f,0f,0f);
         for (int i=0;i<pages.Length;i++) SetVisible(pages[i],!inGame && i==(int)page-1);
@@ -143,6 +209,7 @@ public class CampusMenus : MonoBehaviour
         if (inGame)
         {
             ReleasePause();
+            if (speaking != null) speaking.UnPause();
             if (!preserveWorldControls)
                 MoveWorldControls();
             RefreshObjective();
@@ -205,14 +272,27 @@ public class CampusMenus : MonoBehaviour
     [SerializeField] private DoorController initialDoor;
     private bool initialOpened => initialDoor!=null && initialDoor.IsOpen;
 
+    private void Speak(AudioSource speaker, string text)
+    {
+        if (speaker == null) return;
+        HideCaption();
+        speaking = speaker;
+        speaker.Play();
+        ShowCaption(text, speaker.clip.length + .45f);
+    }
+
     private void ShowCaption(string text,float seconds)
     {
-        caption.text=text;
-        showCaptionUntil=Time.unscaledTime+seconds;
+        caption.text = text;
+        if (captionPanel != null) captionPanel.SetActive(true);
+        showCaptionUntil=Time.time+seconds;
     }
 
     private void HideCaption()
     {
+        if (speaking != null) speaking.Stop();
+        speaking = null;
+        if (captionPanel != null) captionPanel.SetActive(false);
         showCaptionUntil=0f;
         caption.text="";
     }
@@ -220,7 +300,7 @@ public class CampusMenus : MonoBehaviour
     private void MoveWorldControls()
     {
         Place(guidance,1.75f,-.62f,.46f);
-        Place(pauseControl,1.45f,.61f,.27f);
+        Place(pauseControl,1.45f,.61f,network.CurrentNode == "start" ? .48f : .27f);
     }
 
     private void Place(Transform target,float requestedDistance,float lateral,float elevation)

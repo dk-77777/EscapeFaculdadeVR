@@ -616,35 +616,35 @@ PrefabInstance:
     - target: {fileID: -8495317472597574538, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bda76dc8a6c687848a768cedd2abeb72, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     - target: {fileID: -8495317472597574538, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 2fe667fd10bc365478727056a61dda0b, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     - target: {fileID: -6860261257985859780, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 49586e4f42382264b8f3deeedd3eab4b, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     - target: {fileID: -6860261257985859780, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 81c5165d5329c164083b9d828e079bf8, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     - target: {fileID: -6276091417220063713, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 0c4902eba213c12469b51e8949927f9f, type: 2}
+      objectReference: {fileID: 2100000, guid: 066ae18f652e3214c90c85aa37848326, type: 2}
     - target: {fileID: -6276091417220063713, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: bc5871323cc4735488c751bb2903b325, type: 2}
+      objectReference: {fileID: 2100000, guid: 066ae18f652e3214c90c85aa37848326, type: 2}
     - target: {fileID: -5739671634504203433, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 30ea09e1b8c765d45b588c1326f2e51a, type: 2}
+      objectReference: {fileID: 2100000, guid: 066ae18f652e3214c90c85aa37848326, type: 2}
     - target: {fileID: -5739671634504203433, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: f484d0afa22446a40898302e5fd049a0, type: 2}
+      objectReference: {fileID: 2100000, guid: 066ae18f652e3214c90c85aa37848326, type: 2}
     - target: {fileID: 919132149155446097, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: m_Name
       value: ProfessorLowPoly
@@ -652,19 +652,19 @@ PrefabInstance:
     - target: {fileID: 1687342514814547061, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: b62571829a0acf745ac9e5f81d117e95, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     - target: {fileID: 1687342514814547061, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 49819a804faaf5a48a54ccd3da60c99f, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     - target: {fileID: 1687342514814547061, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
-      objectReference: {fileID: 2100000, guid: 1de5da6360311e844b2518b98904f2f1, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     - target: {fileID: 1687342514814547061, guid: 8d4932345cd71144184f1b500ca9b8e1, type: 3}
       propertyPath: 'm_Materials.Array.data[3]'
       value: 
-      objectReference: {fileID: 2100000, guid: c6314ee4b5d511e428b953e0ac1fabd0, type: 2}
+      objectReference: {fileID: 2100000, guid: 42de2d1dab6f72644b5283f02cc0e2c3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

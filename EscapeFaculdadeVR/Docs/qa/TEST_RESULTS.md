@@ -1,5 +1,22 @@
 # Resultados de teste
 
+## Professor nos interfones · 14 de dezembro de 2026
+
+Na cena `Game`, o monitor apresenta o retrato editado a partir da foto original por até 12 segundos ou até abrir a porta. A abertura acompanha a entrada na sala, que já começa trancada. O professor aparece como silhueta durante a perseguição. Na vitória, a fala sai pelo interfone do hall.
+
+| Evento | Arquivo em Audios - Gustavo | Evidência no Editor |
+|---|---|---|
+| Entrar na sala | `Professor_05_IntroPorta.wav.mp3` | [Sala](evidence/professor-sala.png) e [monitor](evidence/professor-monitor.png) |
+| Voltar ao corredor com o cartão do laboratório | `Professor_14_Corredor.wav.mp3` | [Laboratório](evidence/professor-laboratorio.png) |
+| Voltar ao corredor com o segundo cartão | `Professor_16_CorredorAviso.wav.mp3` | [Biblioteca](evidence/professor-biblioteca.png) |
+| Confirmar a fuga | `Professor_12_CodigoCerto.wav.mp3` | [Vitória](evidence/professor-vitoria.png) |
+
+As quatro falas foram convertidas para WAV mono a 22,05 kHz e niveladas. A fala final começa após o sinal de vitória. O teste de abertura acompanha a posição de reprodução ao pausar e retomar, a troca de legenda, a reentrada na sala, o teclado e o reinício. A rota completa testa os dois retornos ao corredor e a vitória com a caça desativada. O alerta interrompe a fala do corredor para dar prioridade ao aviso de perseguição. Um teste separado cobre [alerta, perseguição e captura](evidence/professor-alerta.png).
+
+O Unity 6000.6.7f1 aprovou os 16 testes de Play Mode. O Editor registrou a indisponibilidade do runtime OpenXR no PC. A leitura em estéreo, a direção percebida das falas e o conforto no Cardboard aguardam um aparelho conectado via ADB. [Relatório do Unity](evidence/professor-interfones.xml)
+
+## Histórico da beta.2
+
 | Cenário | Estado antes da correção | Evidência |
 |---|---|---|
 | Linha de base da campanha | PASS, 12 testes de Play Mode | Logs locais da retomada |
