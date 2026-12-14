@@ -3,15 +3,14 @@
 ## Puzzle 1 - Sala inicial
 Objetivo: abrir a porta da sala.
 
-O quadro pergunta o que o programa Java imprime.
+O quadro pergunta **“O que usamos para digitar?”** e apresenta duas opções de informática básica.
 
-```java
-int[] v = { 2, 6, 3, 4 };
-for (int i = 3; i >= 0; i--)
-    System.out.print(v[i]);
-```
+| Equipamento | Código |
+| --- | --- |
+| Monitor | 8157 |
+| Teclado | 4362 |
 
-A dica na lousa orienta a percorrer o vetor do último valor ao primeiro.
+O jogador digita o código do teclado e confirma em OK. Se escolher o monitor, a porta fica fechada e ele pode tentar novamente.
 
 Codigo: 4362
 

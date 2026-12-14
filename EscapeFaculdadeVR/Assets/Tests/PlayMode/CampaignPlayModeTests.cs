@@ -226,8 +226,10 @@ public class CampaignPlayModeTests
         Assert.AreEqual(0,Get(manager,"CollectedCards"),"Anonymous legacy calls must not grant campaign cards.");
         Assert.IsFalse((bool)Call(manager,"TryCollectCard","unregistered"));
         Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Laboratório"));
-        Assert.That(LabelText("PuzzleClue","Vetor"), Does.Contain("2, 6, 3, 4"));
-        Capture("09_java.png",new Vector3(0,1.6f,1.1f),new Vector3(-2,1.7f,2.95f));
+        Assert.That(LabelText("PuzzleClue","Clue"), Does.Contain("digitar?"));
+        Assert.That(LabelText("PuzzleClue","OpcaoMonitor"), Does.Contain("MONITOR").And.Contain("8157"));
+        Assert.That(LabelText("PuzzleClue","OpcaoTeclado"), Does.Contain("TECLADO").And.Contain("4362"));
+        Capture("09_informatica.png",new Vector3(0,1.6f,1.1f),new Vector3(-2,1.7f,2.95f));
         Capture("09_cafe.png",new Vector3(7.5f,1.6f,22.5f),new Vector3(12.2f,1.04f,22.39f));
         Capture("09_consulta.png",new Vector3(7.5f,1.6f,22.5f),new Vector3(7.5f,1.05f,24f));
         Capture("09_cantina.png",new Vector3(7.5f,1.6f,22.5f),new Vector3(7.5f,1.54f,24.3f));
@@ -235,7 +237,7 @@ public class CampaignPlayModeTests
         Capture("09_acervo.png",new Vector3(6.3f,1.6f,14f),new Vector3(6.65f,1.38f,16f));
         Capture("09_bancada.png",new Vector3(-6.5f,1.6f,9f),new Vector3(-6.66f,1.34f,10.75f));
         yield return Travel("painel");
-        yield return EnterCode("Keypad_01","0000");
+        yield return EnterCode("Keypad_01","8157");
         Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
         yield return EnterCode("Keypad_01","4362");
         yield return new WaitForSeconds(.80f);

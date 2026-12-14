@@ -37857,7 +37857,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: A D S     /     J A V A                                     01    ARRAYS
+  m_text: "A D S     /     INFORM\xC1TICA B\xC1SICA"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -149844,7 +149844,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Leia do \xFAltimo valor at\xE9 o primeiro."
+  m_text: "Digite o c\xF3digo da resposta certa."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -154742,7 +154742,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <b>O que o programa imprime?</b>
+  m_text: <b>O que usamos para digitar?</b>
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -165797,7 +165797,7 @@ GameObject:
   - component: {fileID: 1703885238}
   - component: {fileID: 1703885237}
   m_Layer: 0
-  m_Name: Vetor
+  m_Name: OpcaoMonitor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -165842,7 +165842,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <color=#88E9DE>int[]</color> v = { <color=#FFDE8D>2, 6, 3, 4</color> };
+  m_text: "<size=115%><mspace=0.76em><color=#88E9DE>MONITOR</color>   <b>8157</b></mspace></size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -192037,7 +192037,7 @@ GameObject:
   - component: {fileID: 1949393795}
   - component: {fileID: 1949393794}
   m_Layer: 0
-  m_Name: Laco
+  m_Name: OpcaoTeclado
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -192082,7 +192082,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#88E9DE>for</color> (int i = 3; i >= 0; i--)\n    System.out.print(v[i]);"
+  m_text: "<size=119%><mspace=0.76em><color=#88E9DE>TECLADO</color>   <b>4362</b></mspace></size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

@@ -1,5 +1,13 @@
 # Revisão visual
 
+## Informática básica na versão 1.0.0-beta.6
+
+A [lousa inicial](evidence/beta6-informatica.png) apresenta dois equipamentos e um código para cada um. A pergunta pode ser resolvida por quem ainda não estudou programação. O [teste de campanha no Editor](evidence/beta6-efvrFacil06.xml) confirmou que a escolha do monitor mantém a porta fechada e que a tentativa seguinte com o código do teclado permite avançar. O percurso terminou na vitória.
+
+O [build Android](../Production/Evidence/entrega-1.0.0-beta.6-build.json) terminou sem erros e com 347 avisos, 320 deles em ConvGeneric. A [validação XR](../Production/Evidence/entrega-1.0.0-beta.6-validacao-xr.json) registrou um aviso da amostra de mãos. O APK de código 7 contém ARMv7 e ARM64 e usa a mesma assinatura v2 da beta.5. Sem dispositivo conectado para validar a leitura em estéreo.
+
+SHA-256 do APK `0002734cb1a5ffd89ea3b51f1a6d9f6e355a4e685dae7faa059474416a8554b1`.
+
 ## Bancadas e iluminação na versão 1.0.0-beta.5
 
 As seis capturas do celular mostram degraus de cor nas regiões escuras, inclusive em objetos. A perda de precisão na renderização em baixa luminosidade é uma hipótese. A câmera dos testes do Editor usa uma textura própria e desativa o XR. Ela não reproduz a conversão de cor e a distorção do visor do aparelho.
