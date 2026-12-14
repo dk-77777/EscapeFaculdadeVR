@@ -29,7 +29,7 @@ public class KeypadController : MonoBehaviour
     private bool CheckPrerequisite()
     {
         var manager = GameManager.Instance;
-        if (manager != null && manager.IsFinished) return false;
+        if (manager != null && (manager.IsFinished || manager.IsGameplaySuspended)) return false;
         if (string.IsNullOrEmpty(requiredCardId) || (manager != null && manager.HasCard(requiredCardId)))
             return true;
         onPrerequisiteMissing?.Invoke();

@@ -26,6 +26,7 @@ public class CampaignPlayModeTests
         manager=FindComponent("GameManager");
         network=FindComponent("TeleportNetwork");
         if (TestContext.CurrentContext.Test.MethodName != nameof(ProfessorOpensOnceAndResumesAfterPause)
+            && TestContext.CurrentContext.Test.MethodName != nameof(ActiveHuntFromStartToVictoryByGazeOnly)
             && TestContext.CurrentContext.Test.MethodName != nameof(ThreeSecondsWithoutClicksMovesTypesAndPauses))
             yield return MenuTestAccess.DismissIntro(gaze);
     }
@@ -217,6 +218,232 @@ public class CampaignPlayModeTests
     }
 
     [UnityTest]
+    public IEnumerator PauseRejectsPendingEventsAndFreezesWorldEffects()
+    {
+        var menu = FindComponent("CampusMenus");
+        yield return Travel("painel");
+        var pad = GameObject.Find("Keypad_01").transform;
+        Capture("09_primeiro_painel.png", gaze.transform.position, pad.position);
+        yield return Click(pad.Find("Button_4").gameObject);
+        var audio = pad.Find("Keypad").GetComponent<AudioSource>();
+        Assert.IsTrue(audio.isPlaying);
+        Call(menu, "OpenPause");
+        yield return null;
+        bool keyAudible = audio.isPlaying && !AudioListener.pause;
+        Call(Component("Keypad_01", "KeypadController"), "PressDigit", "3");
+        string digits = LabelText("Keypad_01", "Display");
+        Call(network, "EnterNode", "start");
+        string node = (string)Get(network,"CurrentNode");
+        bool collected = (bool)Call(manager,"TryCollectCard","LAB");
+        Call(menu,"Resume");
+        yield return null;
+        Debug.Log($"QA_PAUSE keyAudible={keyAudible} digits={digits} node={node} collected={collected}");
+        Assert.IsFalse(keyAudible, "Key sound leaked into pause");
+        Assert.AreEqual("4---", digits, "Queued digit accepted");
+        Assert.AreEqual("painel", node, "Travel accepted");
+        Assert.IsFalse(collected, "Pickup accepted");
+    }
+
+    [UnityTest]
+    public IEnumerator FirstCardFeedbackExpiresAndKeyboardsMatch()
+    {
+        var padNames = new[] { "Keypad_01", "Keypad_Lab", "Keypad_Biblioteca", "Keypad_Professor" };
+        var labels = padNames.Select(n => LabelText(n,"Label_LIM")).ToArray();
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.86f);
+        yield return Travel("entrada","lab_hub","lab_entrada","lab_puzzle");
+        yield return EnterCode("Keypad_Lab","8217");
+        yield return new WaitForSeconds(.6f);
+        var card = GameObject.Find("Cartao_LAB");
+        yield return Click(card);
+        gaze.transform.rotation = Quaternion.identity;
+        yield return new WaitForSeconds(.35f);
+        string notice = ProfessorCaption();
+        Capture("09_coleta.png",gaze.transform.position,gaze.transform.position+Vector3.forward);
+        yield return new WaitForSeconds(3.2f);
+        var status = GameObject.Find("Status").GetComponents<MonoBehaviour>().Single(x=>x.GetType().Name=="TextMeshPro");
+        Debug.Log($"QA_CARD labels={string.Join(",",labels)} caption={notice} status={Get(status,"text")}");
+        Assert.That(labels, Is.All.EqualTo("DEL"));
+        Assert.That(notice,Does.Contain("Biblioteca"));
+        Assert.That(ProfessorCaption(),Is.Empty, "Pickup message must expire");
+        Assert.That(Get(status,"text"),Is.Empty, "Stale HUD text");
+    }
+
+    private static string InterfaceSignature()
+    {
+        var components = Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include);
+        var events = components.SelectMany(c => c.GetType().GetFields(BindingFlags.Instance | BindingFlags.Public)
+                .Where(f => typeof(UnityEngine.Events.UnityEventBase).IsAssignableFrom(f.FieldType))
+                .Select(f => f.GetValue(c) as UnityEngine.Events.UnityEventBase))
+            .Where(e => e != null).ToArray();
+        int controls = components.Count(c => c.GetType().Name == "VRActionTarget");
+        int captions = components.Count(c => c.GetType().Name == "TextMeshPro" && c.name == "LegendaProfessor");
+        int listeners = Object.FindObjectsByType<AudioListener>(FindObjectsInactive.Include).Length;
+        int canvases = Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include).Length;
+        int sources = Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include).Length;
+        Assert.AreEqual(1, captions);
+        Assert.AreEqual(1, listeners);
+        return $"controls={controls} captions={captions} listeners={listeners} canvases={canvases} sources={sources} events={events.Length} persistent={events.Sum(e=>e.GetPersistentEventCount())}";
+    }
+
+    [UnityTest]
+    public IEnumerator SeededMenuStressPreservesFocusAndProgress()
+    {
+        const int seed = 140726;
+        var random = new System.Random(seed);
+        var menu = FindComponent("CampusMenus");
+        var pause = (System.Action)System.Delegate.CreateDelegate(typeof(System.Action),menu,menu.GetType().GetMethod("OpenPause"));
+        var resume = (System.Action)System.Delegate.CreateDelegate(typeof(System.Action),menu,menu.GetType().GetMethod("Resume"));
+        yield return Travel("painel");
+        var pad = GameObject.Find("Keypad_01").transform;
+        var target = pad.Find("Button_4");
+        AimAt(target);
+        yield return new WaitForSecondsRealtime(.44f);
+        Assert.Greater((float)Get(gaze,"DwellProgress"),.05f);
+        pause();
+        yield return null;
+        Assert.IsFalse((bool)Get(Component("Node_start","VRTeleportPoint"),"IsAvailable"));
+        resume();
+        yield return null;
+        Assert.Less((float)Get(gaze,"DwellProgress"),.1f);
+        string before = InterfaceSignature();
+        string input = "";
+        long memoryBefore = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
+        for (int i=0; i<120; ++i)
+        {
+            switch (random.Next(5))
+            {
+                case 0:
+                    yield return Click(pad.Find("Button_LIM").gameObject);
+                    if (input.Length>0) input = input.Substring(0,input.Length-1);
+                    break;
+                case 1:
+                    pause();
+                    Call(menu,"OpenControls");
+                    yield return null;
+                    Call(menu,"Back");
+                    Assert.AreEqual("Pause",Get(menu,"CurrentPage").ToString());
+                    resume();
+                    break;
+                case 2:
+                    pause();
+                    pause();
+                    resume();
+                    resume();
+                    break;
+                case 3:
+                    yield return Travel("start","painel");
+                    break;
+                default:
+                    string digit = random.Next(10).ToString();
+                    yield return Click(pad.Find("Button_"+digit).gameObject);
+                    if (input.Length<4) input+=digit;
+                    break;
+            }
+            Assert.AreEqual(input.PadRight(4,'-'),LabelText("Keypad_01","Display"),"Iteration "+i);
+            Assert.AreEqual(1f, Time.timeScale);
+            Assert.AreEqual("Playing",Get(menu,"CurrentPage").ToString());
+            Assert.AreEqual(0,Get(manager,"CollectedCards"));
+            yield return null;
+        }
+        gaze.transform.rotation = Quaternion.identity;
+        yield return null;
+        var timer = new System.Diagnostics.Stopwatch();
+        pause();
+        resume();
+        long start = System.GC.GetAllocatedBytesForCurrentThread();
+        timer.Start();
+        for (int i=0; i<100; i++)
+        {
+            pause();
+            resume();
+        }
+        timer.Stop();
+        long allocated = System.GC.GetAllocatedBytesForCurrentThread()-start;
+        long memoryAfter = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
+        string after = InterfaceSignature();
+        Debug.Log($"QA_STRESS seed={seed} before=[{before}] after=[{after}] cycles=100 ms={timer.Elapsed.TotalMilliseconds:F2} allocated={allocated} editorMemory={memoryBefore}/{memoryAfter}");
+        Assert.AreEqual(before,after);
+        Assert.AreEqual("painel",Get(network,"CurrentNode"));
+        Assert.AreEqual(1f,Time.timeScale);
+        Assert.IsTrue((bool)Get(menu,"IsPlaying"));
+    }
+
+    [UnityTest, Timeout(300000)]
+    public IEnumerator ActiveHuntFromStartToVictoryByGazeOnly()
+    {
+        var professor = FindComponent("CampusProfessor");
+        var opening = FindComponent("ClassroomOpening");
+        yield return Hold(GameObject.Find("Menu_Iniciar").transform);
+        gaze.transform.rotation = Quaternion.identity;
+        float timeout = Time.realtimeSinceStartup + 24f;
+        while (!(bool)Get(opening, "WaitingForLight") && Time.realtimeSinceStartup < timeout)
+            yield return null;
+        Assert.IsTrue((bool)Get(opening, "WaitingForLight"));
+        yield return Hold(GameObject.Find("Interruptor_Sala").transform);
+        yield return new WaitForSeconds(1.1f);
+        Assert.IsTrue((bool)Get(opening,"Complete"));
+        Assert.That(gaze.transform.position.y, Is.InRange(1.5f,1.7f));
+        yield return LookRoute("painel");
+        yield return LookCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.9f);
+        yield return LookRoute("entrada","lab_hub","lab_entrada","lab_puzzle");
+        yield return Hold(GameObject.Find("Keyboard_LabPuzzle").transform);
+        yield return LookCode("Keypad_Lab","8217");
+        yield return new WaitForSeconds(.6f);
+        yield return Hold(GameObject.Find("Cartao_LAB").transform);
+        Assert.AreEqual(1,Get(manager,"CollectedCards"));
+        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
+
+        yield return LookRoute("lab_entrada","lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+        yield return LookCode("Keypad_Biblioteca","7529");
+        yield return new WaitForSeconds(.6f);
+        yield return Hold(GameObject.Find("Cartao_BIB").transform);
+        Assert.AreEqual(2,Get(manager,"CollectedCards"));
+        yield return LookRoute("biblioteca_entrada","biblioteca_hub","professor_hub","professor_entrada","professor_puzzle");
+        yield return LookCode("Keypad_Professor","403");
+        yield return Hold(GameObject.Find("Abrir_Gaveta_03").transform);
+        yield return new WaitForSeconds(.6f);
+        var lastCard = GameObject.Find("Cartao_PROF").transform;
+        Capture("09_final_card.png", gaze.transform.position, lastCard.position);
+        yield return Hold(lastCard);
+        Assert.IsTrue((bool)Get(manager,"HasAllCards"));
+        yield return LookRoute("professor_entrada","professor_hub","refeitorio_hub","hall");
+        yield return Hold(GameObject.Find("TerminalSaida").transform);
+        yield return new WaitForSeconds(.9f);
+        yield return Hold(GameObject.Find("Confirmar_Fuga").transform);
+        Assert.IsTrue((bool)Get(manager,"HasWon"));
+        Assert.AreEqual("Finished",Get(professor,"CurrentPhase").ToString());
+        Assert.IsNull(GameObject.Find("Confirmar_Fuga"));
+        Capture("09_fuga.png",gaze.transform.position,GameObject.Find("CampaignOutcome").transform.position);
+        yield return Hold(GameObject.Find("Reiniciar").transform);
+        yield return null;
+        AssertReset();
+    }
+
+    private IEnumerator LookRoute(params string[] nodes)
+    {
+        foreach (string id in nodes)
+        {
+            yield return Hold(GameObject.Find("Node_"+id).transform);
+            Assert.AreEqual(id,Get(network,"CurrentNode"));
+            Assert.IsFalse((bool)Get(manager,"IsFinished"),id);
+            yield return new WaitForSeconds(.35f);
+        }
+    }
+
+    private IEnumerator LookCode(string name, string digits)
+    {
+        var pad = GameObject.Find(name).transform;
+        foreach (char digit in digits)
+            yield return Hold(pad.Find("Button_"+digit));
+        yield return Hold(pad.Find("Button_OK"));
+        Assert.IsTrue(Solved(name),name);
+        Debug.Log("QA_GAZE solved="+name);
+    }
+
+    [UnityTest]
     public IEnumerator WrongCodesPlayRadioAndPauseWithTheGame()
     {
         var radio = GameObject.Find("RadioProfessor").GetComponent<AudioSource>();
@@ -331,7 +558,7 @@ public class CampaignPlayModeTests
         Assert.IsFalse(card.GetComponent<Collider>().enabled);
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
         Assert.AreEqual("Suspense",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
-        Assert.That(ProfessorCaption(),Does.Contain("Você não deveria"));
+        Assert.That(ProfessorCaption(),Does.Contain("Cartão 1/3").And.Contain("Biblioteca"));
         Assert.IsFalse((bool)Call(manager,"TryCollectCard","LAB"));
         Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Biblioteca"));
         Assert.AreEqual("OK",LabelText("Leitor","Estado0"));
@@ -422,6 +649,7 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(Component("Node_refeitorio_hub","VRTeleportPoint"),"IsAvailable"));
         var panel=GameObject.Find("CampaignOutcome");
         Assert.NotNull(panel);
+        Assert.IsNull(GameObject.Find("Confirmar_Fuga"),"The exit prompt must retire before showing the outcome.");
         Capture("09_victory.png",gaze.transform.position,panel.transform.position);
         yield return Click(GameObject.Find("Reiniciar"));
         yield return null;
@@ -478,6 +706,7 @@ public class CampaignPlayModeTests
         yield return null;
         Assert.IsTrue((bool)Get(manager,"IsFinished"));
         Assert.IsFalse((bool)Get(manager,"HasWon"));
+        Assert.IsNull(GameObject.Find("Confirmar_Fuga"));
         Assert.IsFalse((bool)Get(Component("Node_painel","VRTeleportPoint"),"IsAvailable"));
         Capture("09_derrota.png",gaze.transform.position,GameObject.Find("CampaignOutcome").transform.position);
         yield return Click(GameObject.Find("Reiniciar"));

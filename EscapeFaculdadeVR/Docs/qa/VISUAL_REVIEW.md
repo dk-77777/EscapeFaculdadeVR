@@ -1,5 +1,20 @@
 # Revisão visual
 
+## Leitura e consistência na beta.8
+
+| Estado | Antes | Depois |
+| --- | --- | --- |
+| Coleta no laboratório | [Mensagem em duas linhas](evidence/qa8-antes-coleta.png) sobre a bancada, sem gravação associada | [Confirmação em uma linha](evidence/qa8-coleta.png) abaixo do monitor. A mensagem informa o cartão e a próxima sala e desaparece antes da próxima seleção por olhar. |
+| Teclado inicial | [LIM](evidence/qa8-antes-teclado.png) divergia dos outros painéis | [DEL](evidence/qa8-teclado.png) ocupa a mesma posição nos quatro teclados. |
+
+As comparações usam câmeras monoculares de Play Mode, com o mesmo enquadramento por par.
+
+Na [pausa](evidence/qa8-pausa.png), apenas um painel mostra o objetivo e a quantidade de cartões. A [retomada](evidence/qa8-retomada.png) não exibe a legenda interrompida. Os [controles](evidence/qa8-controles.png) usam o mesmo rótulo do teclado.
+
+Ao registrar os três cartões, a [placa de saída](evidence/qa8-porta.png) aparece no vão da porta. O texto permanecia visível [atrás da vitória](evidence/qa8-antes-vitoria.png). A [captura após o ajuste](evidence/qa8-vitoria.png) mostra a mensagem final e a opção de reiniciar sem a placa.
+
+A revisão incluiu a abertura, apagão, sala inicial, corredor, armários, laboratório, biblioteca, [gaveta 03](evidence/qa8-professor.png), refeitório, leitor, vitória e derrota. As câmeras auxiliares de inspeção de ambiente podem mostrar textos do jogador de lado ou à distância. O teste de mira usa a orientação da câmera do jogador.
+
 ## Patrulha e coleta na versão 1.0.0-beta.7
 
 As três imagens do teste em Cardboard mostravam o professor de costas no corredor, a bandeja do laboratório e a patrulha vista pelo vidro da sala. O prefab do professor usava materiais de cenário. O cartão ficava atrás da borda frontal da gaveta.

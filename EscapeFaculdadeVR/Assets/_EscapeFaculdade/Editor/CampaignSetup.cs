@@ -224,6 +224,8 @@ namespace EscapeFaculdade.EditorTools
             config.FindProperty("view").objectReferenceValue=gaze.transform;
             config.FindProperty("panel").objectReferenceValue=panel.gameObject;
             config.FindProperty("message").objectReferenceValue=message.GetComponentInChildren<TextMeshPro>();
+            config.FindProperty("exitConfirmation").objectReferenceValue=
+                ui.parent.Find("Gameplay/Campaign/Saida/Confirmar_Fuga").gameObject;
             config.ApplyModifiedPropertiesWithoutUndo();
             UnityEventTools.AddPersistentListener(manager.onVictory,presenter.ShowVictory);
             UnityEventTools.AddPersistentListener(manager.onGameOver,presenter.ShowDefeat);

@@ -18,4 +18,10 @@ public class AudioOneShot : MonoBehaviour
 
         audioSource.PlayOneShot(clip);
     }
+
+    public void Stop()
+    {
+        if (audioSource != null && audioSource.isPlaying)
+            audioSource.Stop();
+    }
 }

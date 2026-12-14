@@ -53,6 +53,7 @@ public class CampusMenus : MonoBehaviour
     private bool holdsPause;
     private float previousScale=1f;
     private VRGazeInteractor gaze;
+    private CampusSound sound;
     private bool leftLab;
     private bool leftLibrary;
     private AudioSource speaking;
@@ -66,6 +67,7 @@ public class CampusMenus : MonoBehaviour
     private void Awake()
     {
         gaze = view.GetComponent<VRGazeInteractor>();
+        sound = FindAnyObjectByType<CampusSound>();
         volume=Mathf.Clamp(PlayerPrefs.GetInt(VolumeKey,80),0,100);
         AudioListener.volume=volume/100f;
         Show(Page.Home,true);
@@ -80,8 +82,15 @@ public class CampusMenus : MonoBehaviour
     }
 
     public void FinishIntro() => Begin();
-    public void OpenPause() => Show(Page.Pause,true);
-    public void Resume() => Show(Page.Playing, false);
+    public void OpenPause()
+    {
+        if (IsPlaying) Show(Page.Pause, true);
+    }
+
+    public void Resume()
+    {
+        if (CurrentPage == Page.Pause) Show(Page.Playing, false);
+    }
 
     public void OpenControls()
     {
@@ -144,8 +153,8 @@ public class CampusMenus : MonoBehaviour
     {
         RefreshObjective();
         HideCaption();
-        if (manager.CollectedCards==1)
-            ShowCaption("Você não deveria estar aqui.\nEu sei onde vocês estão.",7f);
+        if (manager.CollectedCards == 1)
+            ShowCaption("Cartão 1/3  ·  Próxima parada: Biblioteca", 2.6f);
     }
 
     public void OnInitialDoorOpened()
@@ -234,6 +243,7 @@ public class CampusMenus : MonoBehaviour
     {
         if (manager.IsFinished) return;
         bool leavingGameplay = IsPlaying && page != Page.Playing;
+        if (leavingGameplay && sound != null) sound.SilenceWorldEffects();
         CurrentPage=page;
         bool inGame=page==Page.Playing;
         if (leavingGameplay && speaking == null && opening.Complete)

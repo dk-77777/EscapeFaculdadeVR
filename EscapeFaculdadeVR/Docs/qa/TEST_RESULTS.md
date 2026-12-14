@@ -1,5 +1,24 @@
 # Resultados de teste
 
+## Prompt Master V2 · 14 de dezembro de 2026
+
+| Rodada | Cenários | Resultado |
+| --- | --- | --- |
+| [Base](evidence/qa8-base.xml) | 50 pausas, porta em movimento e interrupção do rádio | PASS 3/3. Sem reprodução de balões duplicados. |
+| [Reprodução](evidence/qa8-repro.xml) | Eventos tardios e som da tecla na pausa, mensagem do cartão e rótulos | FAIL 2/2 antes da correção. Os logs QA_CARD e QA_PAUSE registram os estados individuais. |
+| [Regressão](evidence/qa8-foco.xml) | Mesmos casos corrigidos, 50 ciclos via retículo e estresse determinístico | PASS 4/4. Nenhum cartão entregue e nenhum deslocamento aceito durante a pausa. |
+| [Integral](evidence/qa8-integral.xml) | Campanha, protótipo de toque, menus, alertas, navegação, física, portas, derrota, vitória e reinício | PASS 22/22. A revisão visual subsequente identificou QA-08. |
+| [Saída](evidence/qa8-saida.xml) | Nova execução dos dois caminhos afetados após QA-08. Confirmação de saída, vitória, derrota e reinício. | PASS 2/2. A placa fica inativa nos dois resultados. |
+| [Áudio](evidence/qa8-som.xml) | Regressão depois de substituir FindFirstObjectByType por FindAnyObjectByType na busca do único CampusSound. | PASS 2/2. O efeito de tecla parou e a fala do professor retomou do ponto pausado. |
+
+O teste ActiveHuntFromStartToVictoryByGazeOnly orientou a câmera por script e sustentou a mira por 3,25 segundos por alvo. Com a patrulha habilitada, completou a introdução, o interruptor, os quatro códigos, a gaveta da sala do professor, os três cartões, a saída e o reinício em 183,62 segundos. A partida usa os tempos do jogo. Não simula o tempo que uma pessoa leva para descobrir as pistas.
+
+O teste de percurso alternativo usa confirmação programática do retículo, com a patrulha desligada para isolar os pré-requisitos. Os testes de navegação e perseguição cobrem os 16 nós, salas seguras, colisão, oclusão por parede e porta, alerta e captura.
+
+O NUnit incluído no projeto não oferecia Assert.Multiple. A execução inicial das novas reproduções parou na compilação do teste. Os casos passaram a registrar as observações antes das asserções individuais.
+
+O log da suíte integral registrou o carregador OpenXR de desktop sem runtime e avisos CS0618 de API antiga em VerticalSliceTests. As capturas usam URP sem estéreo. O teste integral antecede o ajuste da placa final. Os dois testes focados usam a cena atualizada.
+
 ## Patrulha, credenciais e som · 1.0.0-beta.7
 
 O Unity 6000.6.7f1 executou [18 testes de Play Mode](evidence/beta7-final07.xml) em 14 de dezembro de 2026. Todos passaram. Veja também as [capturas do corredor e das gavetas](VISUAL_REVIEW.md).

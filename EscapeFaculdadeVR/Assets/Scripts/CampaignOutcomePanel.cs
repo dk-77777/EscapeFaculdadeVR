@@ -6,6 +6,7 @@ public class CampaignOutcomePanel : MonoBehaviour
     [SerializeField] private Transform view;
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text message;
+    [SerializeField] private GameObject exitConfirmation;
 
     public void ShowVictory()
     {
@@ -20,6 +21,7 @@ public class CampaignOutcomePanel : MonoBehaviour
     private void Show(string content)
     {
         if (view == null || panel == null || message == null) return;
+        if (exitConfirmation != null) exitConfirmation.SetActive(false);
         Vector3 forward = Vector3.ProjectOnPlane(view.forward,Vector3.up);
         if (forward.sqrMagnitude < .001f) forward = Vector3.forward;
         forward.Normalize();

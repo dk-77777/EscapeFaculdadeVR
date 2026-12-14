@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
 
     public void CollectCard()
     {
-        if (UsesCardIds || IsFinished || collectedCards >= totalCardsRequired)
+        if (UsesCardIds || IsFinished || IsGameplaySuspended || collectedCards >= totalCardsRequired)
             return;
 
         collectedCards++;
@@ -59,7 +59,7 @@ public class GameManager : MonoBehaviour
 
     public bool TryCollectCard(string cardId)
     {
-        if (IsFinished || !UsesCardIds || string.IsNullOrEmpty(cardId) ||
+        if (IsFinished || IsGameplaySuspended || !UsesCardIds || string.IsNullOrEmpty(cardId) ||
             Array.IndexOf(requiredCardIds, cardId) < 0 || !cardIds.Add(cardId))
             return false;
         collectedCards = cardIds.Count;
@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
     {
         if (UsesCardIds)
         {
-            if (IsFinished || !HasAllCards) return;
+            if (IsFinished || IsGameplaySuspended || !HasAllCards) return;
             IsFinished = true;
             HasWon = true;
         }

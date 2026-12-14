@@ -19,6 +19,7 @@ public class CampusSound : MonoBehaviour
     [SerializeField] private AudioClip erase;
 
     private AudioSource activeAmbience;
+    private AudioOneShot[] worldEffects;
     private bool playing;
     private CampusLighting.Mood previousMood;
     private float nextKnock;
@@ -28,6 +29,7 @@ public class CampusSound : MonoBehaviour
 
     private void Awake()
     {
+        worldEffects = FindObjectsByType<AudioOneShot>(FindObjectsInactive.Include);
         activeAmbience = ambienceA;
         ambienceA.clip = areaClips[(int)Area.Lab];
         CurrentArea = Area.Lab;
@@ -35,7 +37,8 @@ public class CampusSound : MonoBehaviour
 
     public void EnterNode(string node)
     {
-        if (travel != null && !manager.IsGameplaySuspended && !manager.IsFinished)
+        if (manager.IsGameplaySuspended || manager.IsFinished) return;
+        if (travel != null)
             travel.Play();
         if (knock != null && Time.time >= nextKnock && manager.CollectedCards > 0 &&
             (node == "biblioteca_puzzle" || node == "professor_puzzle"))
@@ -63,6 +66,15 @@ public class CampusSound : MonoBehaviour
     public void EraseDigit()
     {
         if (travel != null && erase != null) travel.PlayOneShot(erase, 1.36f);
+    }
+
+    public void SilenceWorldEffects()
+    {
+        // Short mechanical cues should not resume out of sync with their animation.
+        foreach (var effect in worldEffects)
+            if (effect != null) effect.Stop();
+        if (travel != null) travel.Stop();
+        if (knock != null) knock.Stop();
     }
 
     private void Update()

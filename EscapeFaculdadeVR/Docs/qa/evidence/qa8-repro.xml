@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 19:41:00Z" end-time="2026-12-14 19:41:39Z" duration="39,2755258">
+  <test-suite type="TestSuite" id="1029" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-14 19:41:00Z" end-time="2026-12-14 19:41:39Z" duration="39.275526" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1025" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="Project/Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="20" result="Failed" site="Child" start-time="2026-12-14 19:41:00Z" end-time="2026-12-14 19:41:39Z" duration="39.258444" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21752" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="13" result="Failed" site="Child" start-time="2026-12-14 19:41:00Z" end-time="2026-12-14 19:41:39Z" duration="39.253842" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1005" name="FirstCardFeedbackExpiresAndKeyboardsMatch" fullname="CampaignPlayModeTests.FirstCardFeedbackExpiresAndKeyboardsMatch" methodname="FirstCardFeedbackExpiresAndKeyboardsMatch" classname="CampaignPlayModeTests" runstate="Runnable" seed="2105126756" result="Failed" start-time="2026-12-14 19:41:00Z" end-time="2026-12-14 19:41:22Z" duration="22.383500" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Expected: all items equal to "DEL"
+  But was:  < "LIM", "DEL", "DEL", "DEL" >
+]]></message>
+            <stack-trace><![CDATA[at CampaignPlayModeTests+<FirstCardFeedbackExpiresAndKeyboardsMatch>d__9.MoveNext () [0x002b8] in Project\Assets\Tests\PlayMode\CampaignPlayModeTests.cs:266
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+QA_CARD labels=LIM,DEL,DEL,DEL caption=Você não deveria estar aqui.
+Eu sei onde vocês estão. status=Cartoes: 1/3
+]]></output>
+        </test-case>
+        <test-case id="1004" name="PauseRejectsPendingEventsAndFreezesWorldEffects" fullname="CampaignPlayModeTests.PauseRejectsPendingEventsAndFreezesWorldEffects" methodname="PauseRejectsPendingEventsAndFreezesWorldEffects" classname="CampaignPlayModeTests" runstate="Runnable" seed="1364260682" result="Failed" start-time="2026-12-14 19:41:22Z" end-time="2026-12-14 19:41:39Z" duration="16.845117" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[  Key sound leaked into pause
+  Expected: False
+  But was:  True
+]]></message>
+            <stack-trace><![CDATA[at CampaignPlayModeTests+<PauseRejectsPendingEventsAndFreezesWorldEffects>d__8.MoveNext () [0x0025d] in Project\Assets\Tests\PlayMode\CampaignPlayModeTests.cs:240
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@ee3fe9477490\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:52
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[QA_PAUSE keyAudible=True digits=43-- node=start collected=True
+Saving results to: USER/AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

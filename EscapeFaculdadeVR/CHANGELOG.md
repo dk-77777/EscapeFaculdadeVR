@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.0.0-beta.8 · 14 de dezembro de 2026
+
+- Pausar corta efeitos curtos e impede que eventos atrasados mudem o código, o local ou os cartões.
+- DEL apaga um dígito em todos os teclados. A primeira credencial indica o caminho para a biblioteca.
+- A placa de confirmação da saída desaparece ao encerrar a partida.
+- O [relatório de QA](Docs/qa/QA_AUDIT_REPORT.md) inclui o percurso completo com seleção por olhar e patrulha ativa.
+
 ## 1.0.0-beta.7 · 14 de dezembro de 2026
 
 - O professor volta a patrulhar o corredor com a textura do rosto e as cores da roupa. Os passos têm uma sombra de contato e as legendas continuam visíveis de perto.

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 20:45:47Z" end-time="2026-12-14 20:46:45Z" duration="57,3100353">
+  <test-suite type="TestSuite" id="1031" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-14 20:45:47Z" end-time="2026-12-14 20:46:45Z" duration="57.310035" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1027" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="Project/Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-14 20:45:47Z" end-time="2026-12-14 20:46:45Z" duration="57.293843" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2140" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-14 20:45:47Z" end-time="2026-12-14 20:46:45Z" duration="57.289204" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1004" name="PauseRejectsPendingEventsAndFreezesWorldEffects" fullname="CampaignPlayModeTests.PauseRejectsPendingEventsAndFreezesWorldEffects" methodname="PauseRejectsPendingEventsAndFreezesWorldEffects" classname="CampaignPlayModeTests" runstate="Runnable" seed="713968447" result="Passed" start-time="2026-12-14 20:45:47Z" end-time="2026-12-14 20:46:05Z" duration="18.038037" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+QA_PAUSE keyAudible=False digits=4--- node=painel collected=False
+]]></output>
+        </test-case>
+        <test-case id="1008" name="WrongCodesPlayRadioAndPauseWithTheGame" fullname="CampaignPlayModeTests.WrongCodesPlayRadioAndPauseWithTheGame" methodname="WrongCodesPlayRadioAndPauseWithTheGame" classname="CampaignPlayModeTests" runstate="Runnable" seed="986811434" result="Passed" start-time="2026-12-14 20:46:05Z" end-time="2026-12-14 20:46:45Z" duration="39.226524" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: USER/AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

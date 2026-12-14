@@ -1,5 +1,15 @@
 # Estado da auditoria
 
+## Reaplicação do Prompt Master V2 · 14 de dezembro de 2026
+
+Base local `339ade7`, beta.7. Escopo da campanha em `Assets/_EscapeFaculdade/Scenes/Game.unity`, única cena ativa no build Android. O Editor usa o retículo da campanha. Não há Unity MCP conectado nem Android autorizado no ADB.
+
+1. Linha de base PASS nos três testes de pausa, porta e rádio. A tentativa de reproduzir os balões incluiu 50 ciclos no laboratório. Duas novas regressões falharam antes da correção. Consulte [causas](BUG_TRACKER.md).
+2. PASS 4/4 na rodada de efeitos, eventos atrasados, credenciais e sequências de pausa com semente 140726. Código em `Assets/Tests/PlayMode/CampaignPlayModeTests.cs`.
+3. PASS 22/22 na suíte integral. Depois dela, a correção visual de QA-08 passou em 2/2 regressões e a atualização da busca por CampusSound passou em 2/2. Auditoria de cena e métricas em [relatório](QA_AUDIT_REPORT.md). Próxima verificação em Android com visor.
+
+## Histórico anterior
+
 Sessão iniciada em 11 de dezembro de 2026. Unity 6000.6.7f1, cena `Game.unity`, renderização URP e entrada por retículo. Android usa Google Cardboard. O Unity MCP não estava disponível nesta sessão. A execução usa Unity Test Framework e Unity batch, com capturas reais da cena em Play Mode.
 
 ## Mapa dos sistemas

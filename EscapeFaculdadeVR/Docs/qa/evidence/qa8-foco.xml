@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-14 19:43:50Z" end-time="2026-12-14 19:45:07Z" duration="76,3802286">
+  <test-suite type="TestSuite" id="1030" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-14 19:43:50Z" end-time="2026-12-14 19:45:07Z" duration="76.380229" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1026" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="Project/Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-14 19:43:50Z" end-time="2026-12-14 19:45:07Z" duration="76.363841" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5460" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-14 19:43:50Z" end-time="2026-12-14 19:45:07Z" duration="76.358954" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1005" name="FirstCardFeedbackExpiresAndKeyboardsMatch" fullname="CampaignPlayModeTests.FirstCardFeedbackExpiresAndKeyboardsMatch" methodname="FirstCardFeedbackExpiresAndKeyboardsMatch" classname="CampaignPlayModeTests" runstate="Runnable" seed="960347744" result="Passed" start-time="2026-12-14 19:43:50Z" end-time="2026-12-14 19:44:13Z" duration="22.322285" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+QA_CARD labels=DEL,DEL,DEL,DEL caption=Cartão 1/3  ·  Próxima parada: Biblioteca status=
+]]></output>
+        </test-case>
+        <test-case id="1011" name="PauseClearsNotificationsAndReusesInterfaceForFiftyCycles" fullname="CampaignPlayModeTests.PauseClearsNotificationsAndReusesInterfaceForFiftyCycles" methodname="PauseClearsNotificationsAndReusesInterfaceForFiftyCycles" classname="CampaignPlayModeTests" runstate="Runnable" seed="2090570707" result="Passed" start-time="2026-12-14 19:44:13Z" end-time="2026-12-14 19:44:32Z" duration="19.011278" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="PauseRejectsPendingEventsAndFreezesWorldEffects" fullname="CampaignPlayModeTests.PauseRejectsPendingEventsAndFreezesWorldEffects" methodname="PauseRejectsPendingEventsAndFreezesWorldEffects" classname="CampaignPlayModeTests" runstate="Runnable" seed="1375650938" result="Passed" start-time="2026-12-14 19:44:32Z" end-time="2026-12-14 19:44:49Z" duration="16.825737" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[QA_PAUSE keyAudible=False digits=4--- node=painel collected=False
+]]></output>
+        </test-case>
+        <test-case id="1006" name="SeededMenuStressPreservesFocusAndProgress" fullname="CampaignPlayModeTests.SeededMenuStressPreservesFocusAndProgress" methodname="SeededMenuStressPreservesFocusAndProgress" classname="CampaignPlayModeTests" runstate="Runnable" seed="1622646986" result="Passed" start-time="2026-12-14 19:44:49Z" end-time="2026-12-14 19:45:07Z" duration="18.174858" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[QA_STRESS seed=140726 before=[controls=22 captions=1 listeners=1 canvases=0 sources=31 events=62 persistent=112] after=[controls=22 captions=1 listeners=1 canvases=0 sources=31 events=62 persistent=112] cycles=100 ms=8,55 allocated=0 editorMemory=985829206/986101099
+Saving results to: USER/AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -39,6 +39,9 @@ public class TeleportNetwork : MonoBehaviour
 
     public void EnterNode(string target)
     {
+        var manager = GameManager.Instance;
+        if (manager != null && (manager.IsGameplaySuspended || manager.IsFinished))
+            return;
         if (!CanTravelTo(target))
             return;
         currentNode = target;

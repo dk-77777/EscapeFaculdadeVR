@@ -28182,6 +28182,7 @@ MonoBehaviour:
   view: {fileID: 539220624}
   panel: {fileID: 1622058421}
   message: {fileID: 683185085}
+  exitConfirmation: {fileID: 1929626290}
 --- !u!114 &282163212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34963,7 +34964,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Olhe por 3 segundos para ativar.\nUse os c\xEDrculos no ch\xE3o para se mover.\nLIM apaga um d\xEDgito. OK confirma."
+  m_text: "Olhe por 3 segundos para ativar.\nUse os c\xEDrculos no ch\xE3o para se mover.\nDEL apaga um d\xEDgito. OK confirma."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c2946a16462da174aafed77e3c6a49a2, type: 2}
@@ -51470,7 +51471,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LIM
+  m_text: DEL
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

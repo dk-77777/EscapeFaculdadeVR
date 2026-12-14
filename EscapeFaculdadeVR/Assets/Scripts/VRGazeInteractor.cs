@@ -189,7 +189,8 @@ public class VRGazeInteractor : MonoBehaviour
             LastSuccessfulConfirmation=Time.unscaledTime;
         if (!result)
             SetFeedback("Acao bloqueada: confira o caminho e o destino.");
-        if (result && collectingCard && GameManager.Instance != null)
+        // In the campaign CampusMenus owns the timed pickup notice.
+        if (result && collectingCard && !gazeOnly && GameManager.Instance != null)
             SetFeedback("Cartoes: " + GameManager.Instance.CollectedCards + "/" + GameManager.Instance.TotalCardsRequired);
         return result;
     }
