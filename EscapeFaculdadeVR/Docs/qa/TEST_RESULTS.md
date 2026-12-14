@@ -2,7 +2,9 @@
 
 ## Professor nos interfones · 14 de dezembro de 2026
 
-Na cena `Game`, o monitor apresenta o retrato editado a partir da foto original por até 12 segundos ou até abrir a porta. A abertura acompanha a entrada na sala, que já começa trancada. O professor aparece como silhueta durante a perseguição. Na vitória, a fala sai pelo interfone do hall.
+Na cena `Game`, o monitor mostra o personagem em estilo low poly com o indicador “AO VIVO” por até 12 segundos ou até abrir a porta. A arte estática ocupa a tela inteira. O professor aparece como silhueta durante a perseguição. Na vitória, a fala sai pelo interfone do hall.
+
+Após a troca da arte, o teste da abertura passou novamente em Play Mode. As capturas da sala e do monitor abaixo são dessa rodada. [Teste da abertura](evidence/professor-monitor.xml)
 
 | Evento | Arquivo em Audios - Gustavo | Evidência no Editor |
 |---|---|---|
