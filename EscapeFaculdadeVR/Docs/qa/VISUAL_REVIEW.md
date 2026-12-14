@@ -1,5 +1,13 @@
 # Revisão visual
 
+## Professor na versão 1.0.0-beta.4
+
+O [retrato em cena](evidence/beta4-professor.png) conserva o rosto e a malha da [beta.3](evidence/beta3-professor.png). O ajuste do PNG dá volume aos braços cruzados e suaviza o reflexo claro no antebraço. A comparação dos pixels RGBA confirmou que a área acima das mangas e a parte inferior do corpo ficaram intactas.
+
+O [teste da abertura](evidence/beta4-professor.xml) passou no Play Mode. O [build Android](../Production/Evidence/entrega-1.0.0-beta.4-build.json) terminou com 347 avisos, dos quais 320 são do shader ConvGeneric. A [validação XR](../Production/Evidence/entrega-1.0.0-beta.4-validacao-xr.json) registrou um aviso da amostra de mãos. A assinatura v2 corresponde à da beta.3. Sem dispositivo Android conectado para testar.
+
+SHA-256 do APK `8c16b069669e912a827ff6ba0f474c2f25fd364c335c9414a4f41f605fbce3c3`.
+
 ## Professor na versão 1.0.0-beta.3
 
 Na [captura de Play Mode](evidence/beta3-professor.png), a malha plana do professor mantém o queixo na mesma altura e reduz a largura da cabeça em 11%. A faixa entre a linha do cabelo e as sobrancelhas tem 67% da altura anterior. O ajuste termina na base do pescoço. O PNG, a câmera, a pose e as falas foram preservados.
