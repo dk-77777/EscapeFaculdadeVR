@@ -14,6 +14,10 @@ A partida automatizada percorreu os quatro teclados, coletou os três cartões, 
 
 A cena carregou sem erros de shader ou de referências ausentes nos registros da rodada final. O OpenXR do computador não encontrou um runtime ativo. O ADB não listou aparelho. A imagem estéreo, o brilho real, o rastreamento e o desempenho no Cardboard continuam pendentes.
 
+O [build Android](../Production/Evidence/entrega-1.0.0-beta.9-build.json) terminou com zero erros e 350 avisos, principalmente nos shaders de inferência do Unity. O registro não mostrou erros nos shaders Vigia e Penumbra. A [validação XR](../Production/Evidence/entrega-1.0.0-beta.9-validacao-xr.json) confirmou uma câmera, um ouvinte e o carregador Google Cardboard. A amostra opcional HandVisualizer gerou um aviso.
+
+O APK 1.0.0-beta.9 tem código 10, SDK mínimo 26, ARMv7 e ARM64. O Android SDK confirmou a assinatura v2 e o alinhamento de quatro bytes. Tamanho de 89.345.415 bytes. A cópia em Downloads e o original em Builds/Android têm o mesmo SHA-256 `181C46E7AD141BECB03DD4C9E91E6FA95C6875A2EFC7E61D46E2DD50054C7DE2`.
+
 ## Prompt Master V2 · 14 de dezembro de 2026
 
 | Rodada | Cenários | Resultado |
