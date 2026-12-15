@@ -12,10 +12,21 @@ public class VRKeypadTarget : VRInteractable
         key = GetComponent<KeypadButton>();
     }
 
+    private float press;
+    private Vector3 rest;
+    private void LateUpdate()
+    {
+        if (press <= 0) return;
+        press = Mathf.Max(0,press-Time.deltaTime);
+        transform.localPosition = rest + Vector3.forward * (.012f * Mathf.Sin(press/.16f*Mathf.PI));
+    }
+
     protected override bool OnInteract(Transform player)
     {
         if (key == null)
             return false;
+        if (press <= 0) rest = transform.localPosition;
+        press = .16f;
         key.Press();
         return true;
     }

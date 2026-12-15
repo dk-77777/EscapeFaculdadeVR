@@ -17,12 +17,20 @@ public class CampaignPlayModeTests
 
     private const string ProfileKey = "EscapeFaculdade.ClassicGaze";
     private int previousProfile;
+    private float previousRecord;
+    private string recordKey;
+    private int previousLight;
+    private const string LightSetting="EscapeFaculdade.ReduceLightingChanges";
     private bool classic;
     private float inputBudget;
 
     [TearDown]
     public void RestoreProfile()
     {
+        if (previousLight < 0) PlayerPrefs.DeleteKey(LightSetting);
+        else PlayerPrefs.SetInt(LightSetting,previousLight);
+        if (previousRecord < 0) PlayerPrefs.DeleteKey(recordKey);
+        else PlayerPrefs.SetFloat(recordKey,previousRecord);
         if (previousProfile < 0) PlayerPrefs.DeleteKey(ProfileKey);
         else PlayerPrefs.SetInt(ProfileKey, previousProfile);
         PlayerPrefs.Save();
@@ -36,6 +44,10 @@ public class CampaignPlayModeTests
         classic = method == nameof(ThreeSecondsWithoutClicksMovesTypesAndPauses)
             || method == nameof(ClassicCampaignByGaze);
         PlayerPrefs.SetInt(ProfileKey,classic ? 1 : 0);
+        previousLight = PlayerPrefs.GetInt(LightSetting,-1);
+        recordKey = "EscapeFaculdade.Record."+(classic?"Classic":"Standard");
+        previousRecord = PlayerPrefs.GetFloat(recordKey,-1);
+        PlayerPrefs.DeleteKey(recordKey);
         inputBudget = 0f;
         const string path = "Assets/_EscapeFaculdade/Scenes/Game.unity";
         Assert.That(File.Exists(path),Is.True);
@@ -532,6 +544,8 @@ public class CampaignPlayModeTests
         AssertNoPatrol();
         Assert.IsNull(GameObject.Find("Confirmar_Fuga"));
         Debug.Log($"GAZE_ROUTE classic={classic} seconds={inputBudget:F1}");
+        yield return new WaitForSeconds(3.55f);
+        Assert.AreEqual(1,Get(FindComponent("CampusMenus"),"Records"));
         Capture("09_fuga.png",gaze.transform.position,GameObject.Find("CampaignOutcome").transform.position);
         yield return Hold(GameObject.Find("Reiniciar").transform);
         yield return null;
@@ -787,11 +801,26 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(FindComponent("CampusSound"),"LoopsRunning"));
         AssertNoPatrol();
         Assert.IsFalse((bool)Get(Component("Node_refeitorio_hub","VRTeleportPoint"),"IsAvailable"));
+        var end=FindComponent("CampusMenus");
+        Assert.AreEqual(1,Get(end,"Records"));
+        Assert.Greater((float)Get(end,"Elapsed"),0f);
+        Assert.GreaterOrEqual((int)Get(end,"Mistakes"),5);
+        string key=(string)Get(end,"RecordKey");
+        float record=(float)Get(end,"Best");
+        Assert.AreEqual(record, PlayerPrefs.GetFloat(key,-1));
+        Call(manager,"Victory");
+        Assert.AreEqual(1,Get(end,"Records"));
+        Assert.IsNull(GameObject.Find("CampaignOutcome"));
+        yield return new WaitForSeconds(2.45f);
+        Assert.IsFalse(exitSpeaker.isPlaying);
         var panel=GameObject.Find("CampaignOutcome");
         Assert.NotNull(panel);
         Assert.IsNull(GameObject.Find("Confirmar_Fuga"),"The exit prompt must retire before showing the outcome.");
         Capture("09_victory.png",gaze.transform.position,panel.transform.position);
-        yield return Click(GameObject.Find("Reiniciar"));
+        yield return Click(GameObject.Find("Menu_Retornar"));
+        yield return null;
+        Assert.AreEqual(record, PlayerPrefs.GetFloat(key,-1));
+        Assert.AreEqual("Home",Get(FindComponent("CampusMenus"),"CurrentPage").ToString());
         yield return null;
         AssertReset();
     }
@@ -835,6 +864,45 @@ public class CampaignPlayModeTests
         return GameObject.Find("LegendaProfessor").GetComponentsInChildren<Component>()
             .Where(x=>x.GetType().FullName=="TMPro.TextMeshPro")
             .Select(x=>(string)Get(x,"text")).Single();
+    }
+
+    [UnityTest, Timeout(180000)]
+    public IEnumerator ThreeEndingsKeepRecordAndStopClock()
+    {
+        for (int i=0;i<3;i++)
+        {
+            if (i!=0)
+            {
+                manager=FindComponent("GameManager");
+                gaze=FindComponent("VRGazeInteractor");
+                yield return MenuTestAccess.RestoreLight(gaze);
+            }
+            var menu=FindComponent("CampusMenus");
+            var lights=FindComponent("CampusLighting");
+            Call(lights,"SetReducedLightingChanges",i!=1);
+            Call(menu,"OpenPause");
+            float before=(float)Get(menu,"Elapsed");
+            yield return new WaitForSecondsRealtime(.16f);
+            Assert.AreEqual(before,Get(menu,"Elapsed"));
+            Call(menu,"Resume");
+            Assert.AreEqual(0,Get(menu,"Records"));
+            foreach (string card in new[]{"LAB","BIB","PROF"})
+                Assert.IsTrue((bool)Call(manager,"TryCollectCard",card));
+            Call(Component("TerminalSaida","ExitTerminal"),"TryOpenExit");
+            yield return new WaitForSeconds(.95f);
+            Call(manager,"Victory");
+            Call(manager,"Victory");
+            Assert.AreEqual(1,Get(menu,"Records"));
+            float end=(float)Get(menu,"Elapsed");
+            Assert.IsTrue(GameObject.Find("Interfone_Saida").GetComponent<AudioSource>().isPlaying);
+            yield return new WaitForSeconds(3.65f);
+            Assert.AreEqual(end,Get(menu,"Elapsed"));
+            Assert.IsFalse(GameObject.Find("Interfone_Saida").GetComponent<AudioSource>().isPlaying);
+            yield return Click(GameObject.Find("Reiniciar"));
+            yield return null;
+            AssertReset();
+            Assert.AreEqual(0,Get(FindComponent("CampusMenus"),"Records"));
+        }
     }
 
     [UnityTest]

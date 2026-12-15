@@ -53,7 +53,7 @@ public class VRKeycardTarget : VRInteractable
         for (float elapsed = 0f; elapsed < .34f; elapsed += Time.deltaTime)
         {
             float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.15f, .34f, elapsed));
-            transform.localPosition = Vector3.Lerp(start, raised, t);
+            transform.localPosition = Vector3.Lerp(start, raised, t) + Vector3.up * (.014f * Mathf.Sin(t * Mathf.PI));
             transform.localRotation = Quaternion.Slerp(flat, upright, t);
             yield return null;
         }

@@ -270,6 +270,15 @@ public class VRGazeInteractor : MonoBehaviour
         focusStarted = Time.unscaledTimeAsDouble;
     }
 
+    public void ReleaseFocus()
+    {
+        ResetLabel();
+        if (focused != null) focused.SetFocused(false,false);
+        focused = null;
+        focusAvailable = false;
+        ResetDwell();
+    }
+
     private void OnDisable()
     {
         ResetLabel();

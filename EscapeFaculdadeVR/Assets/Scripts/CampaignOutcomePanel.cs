@@ -8,9 +8,51 @@ public class CampaignOutcomePanel : MonoBehaviour
     [SerializeField] private TMP_Text message;
     [SerializeField] private GameObject exitConfirmation;
 
+    private bool ending;
+
     public void ShowVictory()
     {
-        Show("<b><color=#FFBE61>VOCÊ ESCAPOU</color></b>\n\nHum, muito bem.\nO trabalho ainda é pra dia 4.");
+        if (ending) return;
+        ending = true;
+        view.GetComponentInChildren<VRGazeInteractor>()?.ReleaseFocus();
+        if (exitConfirmation != null)
+        {
+            exitConfirmation.layer = LayerMask.NameToLayer("Ignore Raycast");
+            exitConfirmation.SetActive(false);
+        }
+        StartCoroutine(EndSequence());
+    }
+
+    private static string Clock(float seconds) => $"{(int)seconds/60:00}:{(int)seconds%60:00}";
+
+    private System.Collections.IEnumerator EndSequence()
+    {
+        var menus = FindAnyObjectByType<CampusMenus>();
+        var opening = FindAnyObjectByType<ClassroomOpening>();
+        yield return null;
+        while (menus.Farewell != null && menus.Farewell.isPlaying) yield return null;
+        for (float t=0; t<1; t+=Time.deltaTime*1.7f)
+        {
+            opening.CloseScene(Mathf.SmoothStep(0,.99f,t));
+            yield return null;
+        }
+        opening.SetMenuVisible(true);
+        var again = panel.transform.Find("Reiniciar");
+        var home = Instantiate(again,panel.transform);
+        home.name = "Menu_Retornar";
+        home.GetComponentInChildren<TMP_Text>(true).text="MENU";
+        again.localPosition=new Vector3(-.328f,-.412f,0);
+        home.localPosition=new Vector3(.328f,-.412f,0);
+        var target=again.GetComponent<VRActionTarget>();
+        target.onConfirmed=new UnityEngine.Events.UnityEvent();
+        target.onConfirmed.AddListener(menus.Replay);
+        message.rectTransform.sizeDelta=new Vector2(1.78f,.75f);
+        message.transform.localPosition = new Vector3(0,.095f,-.017f);
+        message.enableAutoSizing=false;
+        message.fontSize=.80f;
+        Show("<b><color=#FFBE61>VOCÊ ESCAPOU</color></b>\nHum, muito bem... O trabalho ainda é pra dia 4.\n\n"+
+            $"<color=#A1F4DF>{Clock(menus.Elapsed)}     {menus.Mistakes} erros     Mira {menus.Profile}</color>\n"+
+            $"Recorde local   {Clock(menus.Best)}\n\n<size=76%>Gustavo Henrique da Silva Barbosa Pereira\nLouize Vinciaqui Garcia</size>");
     }
 
     public void ShowDefeat()

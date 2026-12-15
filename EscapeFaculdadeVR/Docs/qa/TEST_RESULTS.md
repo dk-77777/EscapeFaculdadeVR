@@ -1,5 +1,9 @@
 # Resultados de teste
 
+## [Beta.15](../Production/BETA_15_RELATORIO.md) · 15/12/2026
+
+A rodada VR15A falhou ao instanciar MaterialPropertyBlock no inicializador. A criação foi movida para Awake. VR15B.xml passou 4/4, com pausa na abertura e na porta, campanha com erros, resposta do terminal, repetição dirigida de três finais com as duas iluminações, reinício e retorno ao menu. Sem OnPointerExit perdido no log. Recorde lido após recarregar a cena. A gravação diz “Hum, muito bem”. O prazo é exibido no texto final. Evidência VR15B_victory.png. PENDENTE reabrir o app em Android e verificar o recorde e execução em segundo plano.
+
 ## [Beta.14](../Production/BETA_14_RELATORIO.md) · 15/12/2026
 
 VR14A passou 2/2. VR14B passou 3/3 após ampliar a cobertura do terminal e remover a indicação antiga sob o teclado. Um roteiro com pré-requisitos, erros de senha, USB sem pendrive, livro repetido e fora de ordem, desfazer, pausa, dicas, coleta duplicada, terminal com 0/1/2/3 cartões e reinício. As duas partidas completas por foco contínuo chegaram à vitória sem patrulha, com e sem a visita opcional. Os tempos de mira foram 141 s na clássica com desvio e 64,4 s na padrão direta, trajetos diferentes. XML e PNG em Docs/qa/evidence. PENDENTE teste com pessoa sem conhecimento das soluções, reinício isolado de cada estado intermediário e headset.

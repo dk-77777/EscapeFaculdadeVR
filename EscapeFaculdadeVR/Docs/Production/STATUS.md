@@ -1,5 +1,9 @@
 # Estado de produção
 
+## [Beta.15](BETA_15_RELATORIO.md) · 15/12/2026
+
+VALIDADO EDITOR. O final espera a gravação, escurece e mostra os dois desenvolvedores, tempo, erros e recorde por perfil. 1.0.0-rc.1 e QA da campanha completa.
+
 ## [Beta.14](BETA_14_RELATORIO.md) · 15/12/2026
 
 VALIDADO EDITOR. Mantidos 4362 e 403. Laboratório e biblioteca agora exigem ações físicas pelo olhar. Beta.15, abertura e desfecho.

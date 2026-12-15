@@ -28,8 +28,28 @@ public class TerminalReaderFeedback : MonoBehaviour
 
     public void ShowGranted()
     {
+        StartCoroutine(Guide());
         target = Granted;
         restoreAt = 0f;
+    }
+
+    private System.Collections.IEnumerator Guide()
+    {
+        var lighting=FindAnyObjectByType<CampusLighting>();
+        for (int i=0; i<3; i++)
+        {
+            var lamp=new GameObject("Baliza da saída").AddComponent<Light>();
+            lamp.transform.position=new Vector3(0,2.62f,24.8f+2.1f*i);
+            lamp.type=LightType.Point;
+            lamp.color=new Color(.61f,.94f,.79f);
+            lamp.range=3.7f;
+            lamp.shadows=LightShadows.None;
+            for (float t=0; t<1; t+=Time.deltaTime*3.9f)
+            {
+                lamp.intensity=Mathf.SmoothStep(0,lighting.ReduceLightingChanges ? .35f : .72f,t);
+                yield return null;
+            }
+        }
     }
 
     private void Update()

@@ -50,7 +50,7 @@ public class SlidingObjectController : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            float t = duration <= 0f ? 1f : Mathf.Clamp01(elapsed / duration);
+            float t = duration <= 0f ? 1f : Mathf.SmoothStep(0f,1f,elapsed / duration);
             movingPart.localPosition = Vector3.Lerp(start, target, t);
             yield return null;
         }

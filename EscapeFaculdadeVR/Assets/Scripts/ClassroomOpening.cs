@@ -31,6 +31,9 @@ public class ClassroomOpening : MonoBehaviour
     public bool IsPowerCutPlaying => impact != null && impact.isPlaying;
     private static readonly int NightId = Shader.PropertyToID("_Night");
     public bool Complete => stage == Stage.Complete;
+    public bool Restoring => stage == Stage.Restoring;
+    public void CloseScene(float amount) => SetDarkness(amount);
+    private MaterialPropertyBlock portraitLight;
     public bool WaitingForLight => stage == Stage.Waiting;
 
     private VRGazeInteractor gaze;
@@ -58,6 +61,7 @@ public class ClassroomOpening : MonoBehaviour
 
     private void Awake()
     {
+        portraitLight = new MaterialPropertyBlock();
         var eye = veil.GetComponentInParent<Camera>();
         gaze = eye.GetComponent<VRGazeInteractor>();
         eye.GetUniversalAdditionalCameraData().requiresDepthTexture = true;
@@ -124,6 +128,12 @@ public class ClassroomOpening : MonoBehaviour
     {
         if (paused || stage == Stage.Ready || Complete) return;
         elapsed += Time.deltaTime;
+        if (professor.enabled)
+        {
+            float end = stage == Stage.Challenge ? Mathf.Clamp01(1f-(challenge.length+.12f-elapsed)/.29f) : 0;
+            portraitLight.SetVector("_Signal",new Vector4(elapsed,end,lighting.ReduceLightingChanges ? .32f : 1f,0));
+            professor.SetPropertyBlock(portraitLight);
+        }
         switch (stage)
         {
             case Stage.Entrance:

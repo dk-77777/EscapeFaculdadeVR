@@ -67,7 +67,7 @@ public class DoorController : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            float t = duration <= 0f ? 1f : Mathf.Clamp01(elapsed / duration);
+            float t = duration <= 0f ? 1f : Mathf.SmoothStep(0f,1f,elapsed / duration);
             doorPivot.localRotation = Quaternion.Slerp(start, target, t);
             yield return null;
         }

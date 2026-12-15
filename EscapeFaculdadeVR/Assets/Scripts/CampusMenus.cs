@@ -70,6 +70,35 @@ public class CampusMenus : MonoBehaviour
     private float hintProgress = -1;
     private bool hintOffered;
 
+    private bool background, lostFocus;
+    private bool finished;
+    public float Elapsed { get; private set; }
+    public int Records { get; private set; }
+    public int Mistakes => activities.Errors;
+    public float Best { get; private set; }
+    public string Profile => gaze.Classic ? "Clássica" : "Padrão";
+    public AudioSource Farewell => exitSpeaker;
+    public string RecordKey => "EscapeFaculdade.Record." + (gaze.Classic ? "Classic" : "Standard");
+
+    private void OnApplicationFocus(bool value) => lostFocus = !value;
+    private void OnApplicationPause(bool value) => background = value;
+
+    private void Start()
+    {
+        if (replay)
+        {
+            replay = false;
+            Begin();
+        }
+    }
+
+    private static bool replay;
+    public void Replay()
+    {
+        replay = true;
+        Restart();
+    }
+
     private void Awake()
     {
         gaze = view.GetComponent<VRGazeInteractor>();
@@ -221,9 +250,18 @@ public class CampusMenus : MonoBehaviour
 
     public void EnterOutcome()
     {
+        if (finished) return;
+        finished = true;
+        if (manager.HasWon)
+        {
+            Best = Mathf.Min(Elapsed,PlayerPrefs.GetFloat(RecordKey,float.MaxValue));
+            PlayerPrefs.SetFloat(RecordKey,Best);
+            PlayerPrefs.Save();
+            Records++;
+        }
         pendingNotice = null;
         CurrentPage=Page.Outcome;
-        opening.SetMenuVisible(true);
+        if (!manager.HasWon) opening.SetMenuVisible(true);
         ReleasePause();
         for (int i=0;i<pages.Length;i++) SetVisible(pages[i],false);
         SetVisible(pauseControl.gameObject,false);
@@ -245,6 +283,9 @@ public class CampusMenus : MonoBehaviour
             else if (CurrentPage == Page.Pause) Resume();
         }
 #endif
+        if (IsPlaying && !background && !lostFocus && !manager.IsFinished &&
+            (opening.WaitingForLight || opening.Complete || opening.Restoring))
+            Elapsed += Time.deltaTime;
         if (showCaptionUntil>0f && Time.time>=showCaptionUntil && !AnnouncementPlaying)
         {
             HideCaption();
