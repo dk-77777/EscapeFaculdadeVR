@@ -65,6 +65,11 @@ public class CampusMenus : MonoBehaviour
     public int VolumePercent => volume;
     public string CurrentObjective => objective!=null ? objective.text : "";
 
+    private CampusActivities activities;
+    private int hintCount;
+    private float hintProgress = -1;
+    private bool hintOffered;
+
     private void Awake()
     {
         gaze = view.GetComponent<VRGazeInteractor>();
@@ -72,7 +77,9 @@ public class CampusMenus : MonoBehaviour
         volume=Mathf.Clamp(PlayerPrefs.GetInt(VolumeKey,80),0,100);
         AudioListener.volume=volume/100f;
         new GameObject("Detalhes do campus").AddComponent<CampusDetails>();
+        activities = new GameObject("Atividades de ADS").AddComponent<CampusActivities>();
         SetupOptions();
+        surface.Find("MenuPausa/Menu_PausaAjuda").GetComponentInChildren<TMP_Text>(true).text="Dicas";
         Show(Page.Home,true);
         UpdatePreferences();
     }
@@ -98,6 +105,17 @@ public class CampusMenus : MonoBehaviour
     public void OpenControls()
     {
         StoreReturn();
+        UpdatePreferences();
+        var title = surface.Find("MenuControles/Titulo").GetComponent<TMP_Text>();
+        title.text="Controles";
+        if (CurrentPage == Page.Pause && opening.Complete)
+        {
+            if (hintProgress != activities.LastChange) hintCount=0;
+            hintProgress=activities.LastChange;
+            title.text="Dica";
+            controls.text=activities.Hint(hintCount++ > 0);
+            pauseHint.text=hintCount==1 ? "Volte a Dicas para ver o próximo passo." : "O anel cheio confirma a ação.";
+        }
         Show(Page.Controls,false);
     }
 
@@ -134,6 +152,7 @@ public class CampusMenus : MonoBehaviour
     public void OnNodeChanged(string node)
     {
         timeInRoom = 0f;
+        hintOffered = false;
         if (opening.Complete) opening.TravelFade();
         RefreshObjective();
         if (!IsPlaying || manager.IsFinished) return;
@@ -234,6 +253,13 @@ public class CampusMenus : MonoBehaviour
                 ShowCaption(pendingNotice, 2.6f);
                 pendingNotice = null;
             }
+        }
+        if (!hintOffered && IsPlaying && opening.Complete && !manager.IsFinished &&
+            !AnnouncementPlaying && showCaptionUntil<=0 && (activities.Repeated>=2 ||
+            (timeInRoom>=55 && Time.time-activities.LastChange>=55)))
+        {
+            hintOffered=true;
+            ShowCaption("Precisa de uma pista? Olhe para baixo e escolha Dicas.",3f);
         }
         if (!warnedOnce && IsPlaying && opening.Complete && !initialOpened && !manager.IsFinished)
         {

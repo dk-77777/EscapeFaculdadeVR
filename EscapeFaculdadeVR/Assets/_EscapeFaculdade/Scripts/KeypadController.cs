@@ -25,6 +25,16 @@ public class KeypadController : MonoBehaviour
     private Color displayColor;
     private bool solved = false;
     public bool IsSolved => solved;
+    private bool activity;
+
+    public void UseActivity() => activity = true;
+
+    public void ResolveActivity()
+    {
+        if (!activity || solved || !CheckPrerequisite()) return;
+        solved = true;
+        onCorrectCode?.Invoke();
+    }
 
     private bool CheckPrerequisite()
     {
@@ -44,7 +54,7 @@ public class KeypadController : MonoBehaviour
 
     public void PressDigit(string digit)
     {
-        if (solved || string.IsNullOrEmpty(digit) || !CheckPrerequisite())
+        if (activity || solved || string.IsNullOrEmpty(digit) || !CheckPrerequisite())
             return;
 
         if (currentInput.Length >= maxDigits)
@@ -58,7 +68,7 @@ public class KeypadController : MonoBehaviour
 
     public void Submit()
     {
-        if (solved || !CheckPrerequisite())
+        if (activity || solved || !CheckPrerequisite())
             return;
 
         if (currentInput == correctCode)
@@ -82,7 +92,7 @@ public class KeypadController : MonoBehaviour
 
     public void Clear()
     {
-        if (solved || !CheckPrerequisite())
+        if (activity || solved || !CheckPrerequisite())
             return;
 
         if (currentInput.Length > 0)
@@ -96,7 +106,7 @@ public class KeypadController : MonoBehaviour
 
     public void ClearAll()
     {
-        if (solved || !CheckPrerequisite())
+        if (activity || solved || !CheckPrerequisite())
             return;
 
         currentInput = "";

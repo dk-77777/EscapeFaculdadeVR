@@ -1,5 +1,9 @@
 # Resultados de teste
 
+## [Beta.14](../Production/BETA_14_RELATORIO.md) · 15/12/2026
+
+VR14A passou 2/2. VR14B passou 3/3 após ampliar a cobertura do terminal e remover a indicação antiga sob o teclado. Um roteiro com pré-requisitos, erros de senha, USB sem pendrive, livro repetido e fora de ordem, desfazer, pausa, dicas, coleta duplicada, terminal com 0/1/2/3 cartões e reinício. As duas partidas completas por foco contínuo chegaram à vitória sem patrulha, com e sem a visita opcional. Os tempos de mira foram 141 s na clássica com desvio e 64,4 s na padrão direta, trajetos diferentes. XML e PNG em Docs/qa/evidence. PENDENTE teste com pessoa sem conhecimento das soluções, reinício isolado de cada estado intermediário e headset.
+
 ## [Beta.13](../Production/BETA_13_RELATORIO.md) · 15/12/2026
 
 VR13A.xml passou 3/3. Pausa durante animação, erro, vitória, reinício, 16 destinos e ligações de ida e volta. VR13A_pre/pos em Docs/qa/evidence compara os mesmos ângulos sem a máscara noturna. Sem obstruções observadas. 6.488 triângulos adicionais em sete lotes potenciais. ProfilerRecorder no Editor RTX 3050, 261 amostras, média 5,45 contra 5,32 ms, p95 6,44 contra 6,29 ms, memória 942 contra 939 MiB. Contadores de GPU zerados no modo lote. Custo real no Android PENDENTE.

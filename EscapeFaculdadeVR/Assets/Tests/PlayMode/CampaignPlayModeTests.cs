@@ -144,9 +144,8 @@ public class CampaignPlayModeTests
         }
         yield return Hold(GameObject.Find("Keyboard_LabPuzzle").transform);
         yield return new WaitForSeconds(.4f);
-        var lab = GameObject.Find("Keypad_Lab").transform;
-        foreach (string key in new[] { "8","2","1","7","OK" })
-            yield return Hold(lab.Find("Button_" + key));
+        yield return Hold(GameObject.Find("Pendrive_LAB").transform);
+        yield return Hold(GameObject.Find("Entrada_USB").transform);
         yield return new WaitForSeconds(.45f);
         Assert.IsTrue(Solved("Keypad_Lab"));
         yield return Hold(GameObject.Find("Cartao_LAB").transform);
@@ -303,13 +302,16 @@ public class CampaignPlayModeTests
     [UnityTest]
     public IEnumerator FirstCardFeedbackExpiresAndKeyboardsMatch()
     {
-        var padNames = new[] { "Keypad_01", "Keypad_Lab", "Keypad_Biblioteca", "Keypad_Professor" };
+        var padNames = new[] { "Keypad_01", "Keypad_Professor" };
         var labels = padNames.Select(n => LabelText(n,"Label_LIM")).ToArray();
         yield return Travel("painel");
         yield return EnterCode("Keypad_01","4362");
         yield return new WaitForSeconds(.86f);
         yield return Travel("entrada","lab_hub","lab_entrada","lab_puzzle");
-        yield return EnterCode("Keypad_Lab","8217");
+        yield return Click(GameObject.Find("Keyboard_LabPuzzle"));
+        yield return new WaitForSeconds(.4f);
+        yield return Click(GameObject.Find("Pendrive_LAB"));
+        yield return Click(GameObject.Find("Entrada_USB"));
         yield return new WaitForSeconds(.6f);
         var card = GameObject.Find("Cartao_LAB");
         yield return Click(card);
@@ -488,14 +490,17 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(.9f);
         yield return LookRoute("entrada","lab_hub","lab_entrada","lab_puzzle");
         yield return Hold(GameObject.Find("Keyboard_LabPuzzle").transform);
-        yield return LookCode("Keypad_Lab","8217");
+        yield return new WaitForSeconds(.4f);
+        yield return Hold(GameObject.Find("Pendrive_LAB").transform);
+        yield return Hold(GameObject.Find("Entrada_USB").transform);
         yield return new WaitForSeconds(.6f);
         yield return Hold(GameObject.Find("Cartao_LAB").transform);
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
         AssertNoPatrol();
 
         yield return LookRoute("lab_entrada","lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
-        yield return LookCode("Keypad_Biblioteca","7529");
+        foreach (var name in new[]{"Java","Redes","Dados","IA"})
+            yield return Hold(GameObject.Find("Livro_"+name).transform);
         yield return new WaitForSeconds(.6f);
         yield return Hold(GameObject.Find("Cartao_BIB").transform);
         Assert.AreEqual(2,Get(manager,"CollectedCards"));
@@ -507,7 +512,14 @@ public class CampaignPlayModeTests
         Capture("09_final_card.png", gaze.transform.position, lastCard.position);
         yield return Hold(lastCard);
         Assert.IsTrue((bool)Get(manager,"HasAllCards"));
-        yield return LookRoute("professor_entrada","professor_hub","refeitorio_hub","hall");
+        yield return LookRoute("professor_entrada","professor_hub","refeitorio_hub");
+        if (classic)
+        {
+            yield return LookRoute("refeitorio_entrada","refeitorio_meio");
+            Assert.That(LabelText("Micro","ProximoDestino"),Does.Contain("Dia 4"));
+            yield return LookRoute("refeitorio_entrada","refeitorio_hub");
+        }
+        yield return LookRoute("hall");
         AssertNoPatrol();
         yield return new WaitForSecondsRealtime(7f);
         Assert.IsFalse((bool)Get(manager,"IsFinished"));
@@ -626,25 +638,39 @@ public class CampaignPlayModeTests
         gaze.transform.rotation = Quaternion.identity;
         yield return new WaitForSeconds(.35f);
         Capture("09_noturno.png",gaze.transform.position,gaze.transform.position+Vector3.forward);
-        yield return Travel("lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
-        foreach (var button in GameObject.Find("Keypad_Biblioteca").GetComponentsInChildren<Collider>())
-            if (button.name.StartsWith("Button_")) AimAt(button.transform);
-        yield return EnterCode("Keypad_Biblioteca","7529");
+        yield return Travel("lab_hub","biblioteca_hub","professor_hub","refeitorio_hub","hall");
+        yield return Click(GameObject.Find("TerminalSaida"));
+        Assert.IsFalse((bool)Get(Component("Door_Exit_Proxy","DoorController"),"IsOpen"));
+        yield return Travel("refeitorio_hub","professor_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+        var activities=FindComponent("CampusActivities");
+        Assert.IsFalse(GameObject.Find("Keypad_Biblioteca").transform.Find("Button_1").gameObject.activeInHierarchy);
+        foreach (var name in new[]{"Java","Redes","Dados","IA"})
+            AimAt(GameObject.Find("Livro_"+name).transform);
+        yield return Click(GameObject.Find("Livro_Java"));
         Assert.IsFalse(Solved("Keypad_Biblioteca"),"The library requires the laboratory card.");
-        Assert.That(LabelText("Keypad_Biblioteca","FeedbackLocal/Text"),Does.Contain("Falta"));
+        Assert.That((string)Get(activities,"Status"), Does.Contain("Falta"));
         Assert.AreEqual(0,Get(manager,"CollectedCards"));
         yield return Travel("biblioteca_entrada","biblioteca_hub","lab_hub","lab_entrada","lab_puzzle");
 
         var keyboard=GameObject.Find("Keyboard_LabPuzzle");
         yield return Click(keyboard);
         yield return new WaitForSeconds(.4f);
-        Assert.NotNull(GameObject.Find("Lab_Debaixo_7"));
+        Assert.IsNull(GameObject.Find("Lab_Debaixo_7"));
+        Assert.NotNull(GameObject.Find("Pendrive_LAB"));
         Capture("09_lab_clues.png",new Vector3(-6.6f,1.54f,9.22f),new Vector3(-6.94f,1.17f,10.64f));
         Assert.IsFalse((bool)Get(Component("Cartao_LAB","VRKeycardTarget"),"IsAvailable"));
         Assert.IsFalse(GameObject.Find("Cartao_LAB").GetComponentsInChildren<Renderer>().Any(x=>x.enabled));
-        yield return EnterCode("Keypad_Lab","8127");
+        int errors=(int)Get(activities,"Errors");
+        yield return Click(GameObject.Find("Entrada_USB"));
+        Assert.AreEqual(errors+1,Get(activities,"Errors"));
         Assert.IsFalse(Solved("Keypad_Lab"));
-        yield return EnterCode("Keypad_Lab","8217");
+        yield return Click(GameObject.Find("Pendrive_LAB"));
+        yield return MenuTestAccess.Click(gaze,"Abrir_Menu");
+        yield return MenuTestAccess.Click(gaze,"Menu_PausaAjuda");
+        yield return MenuTestAccess.Click(gaze,"Menu_AjudaVoltar");
+        yield return MenuTestAccess.Click(gaze,"Menu_Continuar");
+        Assert.IsTrue((bool)Get(activities,"HasDrive"));
+        yield return Click(GameObject.Find("Entrada_USB"));
         Assert.IsTrue(Solved("Keypad_Lab"));
         yield return new WaitForSeconds(.53f);
         var card = GameObject.Find("Cartao_LAB");
@@ -677,11 +703,23 @@ public class CampaignPlayModeTests
         yield return Travel("lab_entrada","lab_hub");
         Assert.IsFalse(labSpeaker.isPlaying);
         Assert.That(ProfessorCaption(), Is.Empty);
-        yield return Travel("biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+        yield return Travel("biblioteca_hub","professor_hub","refeitorio_hub","hall");
+        yield return Click(GameObject.Find("TerminalSaida"));
+        Assert.IsFalse((bool)Get(Component("Door_Exit_Proxy","DoorController"),"IsOpen"));
+        yield return Travel("refeitorio_hub","professor_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
 
-        yield return EnterCode("Keypad_Biblioteca","7259");
+        yield return Click(GameObject.Find("Livro_Java"));
+        yield return Click(GameObject.Find("Livro_Java"));
+        yield return Click(GameObject.Find("Livro_IA"));
+        Assert.AreEqual(1,Get(activities,"BookCount"));
+        Assert.That((string)Get(activities,"Status"),Does.Contain("Posição 2"));
+        yield return MenuTestAccess.Click(gaze,"Abrir_Menu");
+        yield return MenuTestAccess.Click(gaze,"Menu_Continuar");
+        yield return Click(GameObject.Find("Desfazer_Livro"));
+        Assert.AreEqual(0,Get(activities,"BookCount"));
         Assert.IsFalse(Solved("Keypad_Biblioteca"));
-        yield return EnterCode("Keypad_Biblioteca","7529");
+        foreach (var name in new[]{"Java","Redes","Dados","IA"})
+            yield return Click(GameObject.Find("Livro_"+name));
         yield return new WaitForSeconds(.4f);
         Capture("09_library_reward.png",new Vector3(6.3f,1.6f,14f),new Vector3(7.35f,1.40f,15.7f));
         yield return Click(GameObject.Find("Cartao_BIB"));
@@ -826,6 +864,9 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
         Assert.IsFalse((bool)Get(Component("Door_Exit_Proxy","DoorController"),"IsOpen"));
         Assert.IsFalse(Solved("Keypad_Lab"));
+        Assert.AreEqual(0,Get(FindComponent("CampusActivities"),"BookCount"));
+        Assert.AreEqual(0,Get(FindComponent("CampusActivities"),"Errors"));
+        Assert.IsFalse((bool)Get(FindComponent("CampusActivities"),"HasDrive"));
         AssertNoPatrol();
     }
 

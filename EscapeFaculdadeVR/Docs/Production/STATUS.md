@@ -1,5 +1,9 @@
 # Estado de produção
 
+## [Beta.14](BETA_14_RELATORIO.md) · 15/12/2026
+
+VALIDADO EDITOR. Mantidos 4362 e 403. Laboratório e biblioteca agora exigem ações físicas pelo olhar. Beta.15, abertura e desfecho.
+
 ## [Beta.13](BETA_13_RELATORIO.md) · 15/12/2026
 
 VALIDADO EDITOR nos trajetos, na campanha e na revisão comparativa dos sete ambientes. Beta.14, atividades de ADS.

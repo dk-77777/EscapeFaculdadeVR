@@ -1,4 +1,4 @@
-# Puzzles planejados
+# Enigmas da campanha · beta.14
 
 ## Interação na campanha Game a partir da beta.11
 
@@ -22,33 +22,13 @@ Codigo: 4362
 
 Implementacao: `KeypadController.cs` + `KeypadButton.cs` + `DoorController.cs`.
 
-## Puzzle 2 - Laboratorio
-Quatro pistas espalhadas pelo laboratorio:
-- Monitor: 8
-- Post-it: 2
-- Quadro: 1
-- Embaixo do teclado: 7
+## Puzzle 2 · Laboratório
 
-Codigo: 8217
+Leia o quadro. Olhe para o teclado da bancada até ele subir. Pegue o pendrive e olhe para a entrada USB à esquerda do monitor. Sem o pendrive, o monitor indica o próximo passo. Ao conectar, a gaveta abre e libera LAB.
 
-Recompensa: Cartao 1.
+## Puzzle 3 · Biblioteca
 
-Implementacao: keypad. No `onCorrectCode`, abrir gaveta e liberar o Cartao 1.
-
-## Puzzle 3 - Biblioteca/sala de estudos
-Objetos/livros:
-- JAVA = 7
-- REDES = 5
-- BANCO DE DADOS = 2
-- IA = 9
-
-Pista de ordem: JAVA -> REDES -> BANCO DE DADOS -> IA.
-
-Solucao: 7529.
-
-Consulte as etiquetas das estantes e digite a sequência no balcão do acervo.
-
-Recompensa: Cartao 2.
+O cartão LAB libera a atividade. No balcão, olhe para os livros na ordem da ficha, Java, Redes, Banco de Dados e IA. O suporte mostra cada posição preenchida. Um erro preserva os acertos. Desfazer remove o último livro enquanto houver uma posição livre. A sequência completa abre a gaveta de BIB.
 
 ## Puzzle 4 - Sala do professor
 O jogador encontra uma pista que leva ao computador do professor. Depois de resolver uma senha curta, um arquivo informa onde esta o Cartao 3.
@@ -59,7 +39,11 @@ Recompensa: Cartao 3.
 
 ## Refeitório e saída
 
-O notebook na mesa central indica o próximo destino a partir dos cartões coletados. A parada é opcional. O leitor no hall mostra cada credencial e exige os três cartões distintos antes de liberar a passagem.
+O notebook na mesa central indica o próximo destino a partir dos cartões coletados. O recado sobre o prazo antecipa a piada final. A parada é opcional. O leitor no hall mostra cada credencial e exige os três cartões distintos antes de liberar a passagem.
+
+## Ajuda na pausa
+
+Abra Dicas uma vez para saber onde procurar. Volte para saber o que fazer. A sugestão de ajuda após erros ou demora não interrompe o jogo.
 
 ## Regra de design dos puzzles
 Todo puzzle deve ter a resposta dentro do proprio jogo. Nunca obrigar o jogador a adivinhar informacao externa.

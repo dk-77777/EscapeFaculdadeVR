@@ -30,7 +30,8 @@ public class CampusCardDirectory : MonoBehaviour
         SetStatus(officeStatus, office);
         string destination = !lab ? "Laboratório" : !library ? "Biblioteca"
             : !office ? "Sala do professor" : "Saída do campus";
-        nextDestination.text = $"CARTÕES   {manager.CollectedCards} / {manager.TotalCardsRequired}\n<color=#92FFE3>{destination}</color>";
+        nextDestination.fontSize=.405f;
+        nextDestination.text = $"CARTÕES   {manager.CollectedCards} / {manager.TotalCardsRequired}\n<color=#92FFE3>{destination}</color>\n<size=77%>O professor manteve o prazo. Dia 4.</size>";
     }
 
     private static void SetStatus(TMP_Text label, bool collected)
