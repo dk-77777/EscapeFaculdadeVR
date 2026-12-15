@@ -1,0 +1,21 @@
+{
+  "commit": "972210531d686721410654062e66d68780040c56",
+  "version": "1.0.0-rc.1",
+  "versionCode": 17,
+  "filename": "EscapeFaculdadeVR-1.0.0-rc.1-projeto.zip",
+  "zip_bytes": 79686340,
+  "zip_sha256": "4abe276d682c60292bf8f9670383df83ef817039e835bf388b0c27b79b686fca",
+  "files": 1566,
+  "empty_dirs": 0,
+  "crc": true,
+  "fresh_extraction": true,
+  "all_file_hashes": true,
+  "unity_meta_and_dependencies": true,
+  "campaign_scene": "EscapeFaculdadeVR/Assets/_EscapeFaculdade/Scenes/Game.unity",
+  "cardboard": "1.36.0",
+  "unity_import_from_zip": "VALIDADO EDITOR 6000.6.7f1",
+  "device": "PENDENTE",
+  "scope": "ZIP do projeto, APK separado. Sem publicação.",
+  "playMode": "CampaignRequiresDistinctCardsAndCompletesThroughGaze passou 1/1 na extração limpa",
+  "apk_sha256": "a0af825b63f9198ed1bcbfb4c5bb418f12ba90b7354798f85f1ec5208375c3db"
+}
