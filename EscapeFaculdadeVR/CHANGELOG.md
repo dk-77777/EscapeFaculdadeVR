@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.0.0-rc.1 · 15 de dezembro de 2026
+
+- Beta.11 — A mira padrão reduz a espera por ação. A clássica mantém os três segundos.
+- Beta.12 — A voz tem tratamento de sala e interfone. Cada cartão acrescenta uma camada à música.
+- Beta.13 — Novos objetos nas sete áreas sem mudar as ligações do campus.
+- Beta.14 — O pendrive e os livros substituem duas senhas. Há dicas na pausa.
+- Beta.15 — A fala final termina antes dos créditos. A tela mostra tempo, erros e recorde.
+- Candidata — Perfil econômico para reduzir detalhes distantes e efeitos. Avaliação em aparelho pendente.
+
 ## 1.0.0-beta.8 · 14 de dezembro de 2026
 
 - Pausar corta efeitos curtos e impede que eventos atrasados mudem o código, o local ou os cartões.

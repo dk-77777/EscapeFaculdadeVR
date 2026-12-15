@@ -100,7 +100,8 @@ public sealed class CampusAtmosphere : MonoBehaviour
             var a = layers[i];
             if (!active)
             {
-                if (a.isPlaying) a.Pause();
+                if (state.IsFinished) a.Stop();
+                else if (a.isPlaying) a.Pause();
                 a.volume = 0;
                 continue;
             }
@@ -116,7 +117,7 @@ public sealed class CampusAtmosphere : MonoBehaviour
         bool busy = !active || talking || eye == null || (eye.Focused != null && !(eye.Focused is VRTeleportPoint));
         if (monitor != null)
         {
-            monitor.enabled = !busy && glow > 0;
+            monitor.enabled = !busy && !menus.Economy && glow > 0;
             monitor.intensity = Mathf.Min(1f,glow) * (lighting.ReduceLightingChanges ? .34f : .61f);
             if (!busy) glow = Mathf.Max(0,glow - Time.deltaTime);
         }

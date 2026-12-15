@@ -36,6 +36,7 @@ public class ClassroomOpening : MonoBehaviour
     private MaterialPropertyBlock portraitLight;
     public bool WaitingForLight => stage == Stage.Waiting;
 
+    public bool Economy { get; set; }
     private VRGazeInteractor gaze;
     private float fadeUntil;
     public void TravelFade()
@@ -55,7 +56,7 @@ public class ClassroomOpening : MonoBehaviour
         danger = Mathf.MoveTowards(danger, alert ? 1f : 0f, Time.deltaTime * 1.4f);
         bool gentle = lighting.ReduceLightingChanges;
         float pulse = gentle ? 1f : 1f + Mathf.Sin(Time.time * 1.18f) * .025f;
-        properties.SetVector(NightId, new Vector4(1f, danger * (gentle ? .45f : .85f), pulse, Complete && !paused ? 1 : 0));
+        properties.SetVector(NightId, new Vector4(1f, danger * (gentle ? .45f : .85f), pulse, Complete && !paused && !Economy ? 1 : 0));
         veil.SetPropertyBlock(properties);
     }
 
@@ -179,7 +180,7 @@ public class ClassroomOpening : MonoBehaviour
             case Stage.Waiting:
                 SetDarkness(.995f, Mathf.Clamp01(elapsed * 2f));
                 if (elapsed > 1f && caption.text.Length == 0)
-                    caption.text = $"Ligue a lanterna. Olhe para o interruptor por {CampusMenus.Seconds(gaze.ObjectTime)}.";
+                    caption.text = $"Ligue a lanterna.\nOlhe para o interruptor por {CampusMenus.Seconds(gaze.ObjectTime)}.";
                 break;
             case Stage.Restoring:
                 float duration = lighting.ReduceLightingChanges ? .95f : .48f;

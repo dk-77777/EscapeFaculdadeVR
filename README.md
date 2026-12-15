@@ -9,11 +9,11 @@ Desenvolvido por **Gustavo Henrique da Silva Barbosa Pereira** e **Louize Vincia
 ![Unity 6000.6.7f1](https://img.shields.io/badge/Unity-6000.6.7f1-20232a)
 ![Android 8 ou superior](https://img.shields.io/badge/Android-8%2B-2e7d32)
 ![Google Cardboard](https://img.shields.io/badge/VR-Google%20Cardboard-1a5b82)
-![Versão 1.0.0-beta.2](https://img.shields.io/badge/vers%C3%A3o-1.0.0--beta.2-a43d48)
+![1.0.0-rc.1](https://img.shields.io/badge/vers%C3%A3o-1.0.0--rc.1-17695d)
 
-[**Baixar APK**](https://github.com/dk-77777/EscapeFaculdadeVR/releases/download/v1.0.0-beta.2/EscapeFaculdadeVR-1.0.0-beta.2.apk) · [**Baixar projeto + APK**](https://github.com/dk-77777/EscapeFaculdadeVR/releases/download/v1.0.0-beta.2/EscapeFaculdadeVR-1.0.0-beta.2-completo.zip) · [Manual de entrega](EscapeFaculdadeVR/README_ENTREGA.md)
+[Manual de entrega](EscapeFaculdadeVR/README_ENTREGA.md) · [Créditos](EscapeFaculdadeVR/CREDITOS.md) · [Testes](EscapeFaculdadeVR/Docs/qa/TEST_RESULTS.md)
 
-![Refeitório da faculdade dentro do jogo](EscapeFaculdadeVR/Docs/Production/Evidence/14_refeitorio.png)
+![Refeitório em iluminação neutra para revisão](EscapeFaculdadeVR/Docs/qa/evidence/VR13A_pos_refeitorio_meio.png)
 
 </div>
 
@@ -23,13 +23,13 @@ Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas gu
 
 | Laboratório | Biblioteca |
 | --- | --- |
-| ![Laboratório com computadores e quadro](EscapeFaculdadeVR/Docs/Production/Evidence/14_laboratorio.png) | ![Biblioteca com estantes e mesas](EscapeFaculdadeVR/Docs/Production/Evidence/14_biblioteca.png) |
+| ![Laboratório com computadores e quadro](EscapeFaculdadeVR/Docs/qa/evidence/VR14A_bancada.png) | ![Biblioteca com estantes e mesas](EscapeFaculdadeVR/Docs/qa/evidence/VR14A_acervo.png) |
 
 ## Como jogar
 
 | Onde | Como começar |
 | --- | --- |
-| APK da beta.2 no Android | Instale o APK em um celular com Android 8 ou superior, OpenGL ES 3 e sensores compatíveis. Configure o visor no Cardboard. Essa versão ainda usa o botão do visor ou um toque na tela. |
+| APK local da candidata | Instale o arquivo separado em um Android 8 ou superior com OpenGL ES 3 e giroscópio. Configure o visor pelo QR Code do Cardboard. |
 | Campanha atual no Unity | Abra a subpasta `EscapeFaculdadeVR/` no Unity 6000.6.7f1. Selecione a cena `Assets/_EscapeFaculdade/Scenes/Game.unity` e pressione **Play**. Na aba **Game**, use as setas para mirar ou segure o botão direito enquanto move o mouse. |
 
 **Olhe até o anel fechar.** Na mira padrão, o teleporte leva 1,5 s e cada dígito leva 1,2 s. Em Opções, selecione a mira clássica para usar 3 s em tudo. Quando o anel se completa, a ação acontece uma vez. Desvie o olhar para cancelar ou para selecionar a mesma tecla de novo. No Cardboard, mire com o centro do visor.
@@ -38,13 +38,15 @@ Comece em **Iniciar** e ouça o professor. Na campanha atual, quando a sala apag
 
 O professor aparece na abertura e fala pelos alto-falantes. Você pode parar nos corredores e procurar as pistas com calma, mesmo depois de recolher o primeiro cartão.
 
-Para pausar, olhe para baixo e mantenha a mira em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e os cartões coletados. Em **Opções**, você pode ajustar o volume e suavizar as mudanças de luz.
+Para pausar, olhe para baixo e mantenha a mira em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e os cartões coletados. Em **Opções**, você pode ajustar o volume, a iluminação, a mira e o perfil gráfico. Se ficar preso, consulte **Dicas** na pausa. Uma segunda visita revela o próximo passo.
 
-## Estado da beta
+## Candidata 1.0.0-rc.1
 
-A beta.2 corrige a confirmação de toques rápidos e evita que legendas antigas voltem depois da pausa. No Unity, a campanha completa e os 50 ciclos de pausa e retomada fizeram parte dos 15 testes de Play Mode aprovados.
+O professor acha que você usou IA no trabalho. Agora quer ver o que aprendeu neste semestre. No laboratório, procure o pendrive. Na biblioteca, confira a ordem de leitura antes de escolher os livros. O notebook do refeitório dá uma pista sobre o prazo da entrega.
 
-O APK para ARMv7 e ARM64 usa assinatura de debug para avaliação local. Ainda falta testar os sensores, o botão do visor, o conforto e o desempenho no celular. [Relatório de QA](EscapeFaculdadeVR/Docs/qa/QA_AUDIT_REPORT.md) · [Histórico](EscapeFaculdadeVR/CHANGELOG.md)
+Ao sair, confira seu tempo, os erros e o recorde local para o perfil de mira usado na fuga. A pausa fica fora da contagem.
+
+A candidata é para avaliação local. Falta concluir uma partida no Android com Cardboard, medir o desempenho sustentado e conferir conforto e áudio no visor.
 
 ## Arquivos do projeto
 
@@ -52,7 +54,6 @@ O APK para ARMv7 e ARM64 usa assinatura de debug para avaliação local. Ainda f
 | --- | --- |
 | [EscapeFaculdadeVR/](EscapeFaculdadeVR/) | Projeto Unity com cenas, scripts, prefabs, áudio, testes e configuração Android. |
 | [SourceArt/](SourceArt/) | Fontes Blender da arquitetura e do mobiliário. |
-| [ArteProfessor/](ArteProfessor/LowPoly/ProfessorReferencia/) | Arquivos do modelo 3D arquivado do professor. |
 | [Tools/Production/](Tools/Production/) | Scripts de produção e auditoria. |
 
 [Créditos e licenças](EscapeFaculdadeVR/CREDITOS.md) · [Roteiro de demonstração](EscapeFaculdadeVR/Docs/Production/ROTEIRO_DEMONSTRACAO.md)

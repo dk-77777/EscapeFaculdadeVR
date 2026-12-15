@@ -7,8 +7,8 @@
 
 ## Arte e licenças
 
-- Arquitetura modular, mobiliário, materiais, efeitos de áudio e professor provisório produzidos localmente para esta campanha. A pasta `SourceArt/` na raiz do repositório conserva as fontes Blender dos kits arquitetônico e de mobiliário.
-- O visual provisório usa uma adaptação do modelo [Bearded Man Head, da Mint](https://mint.gg/free-3d-models/bearded-man-head), distribuído sob CC0 1.0.
+- Gravações do professor por Gustavo. O retrato da abertura e a voz tratada fazem parte da campanha. O material de referência permanece privado.
+- A equipe produziu a arquitetura modular, o mobiliário, as peças de uso diário e a trilha do campus. Os arquivos Blender estão em `SourceArt/Environment/`.
 - SDK Google Cardboard para Unity 1.36.0, Google LLC, Apache-2.0. [Licença incluída](Docs/Production/Licenses/Cardboard_LICENSE.md)
 - Liberation Sans, Google Corporation e Red Hat, Inc., SIL Open Font License 1.1. [Licença incluída](Assets/TextMesh%20Pro/Fonts/LiberationSans%20-%20OFL.txt)
 - Unity, URP, TextMesh Pro e demais pacotes conforme as licenças das respectivas distribuições e o [manifesto do projeto](Packages/manifest.json).

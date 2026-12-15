@@ -4,6 +4,23 @@ using UnityEngine;
 public sealed class CampusDetails : MonoBehaviour
 {
     private Material shared;
+    private Transform view;
+    private Renderer[] areas;
+    public bool Economy { get; set; }
+
+    private void Start()
+    {
+        areas=GetComponentsInChildren<Renderer>();
+        view=FindAnyObjectByType<VRGazeInteractor>().transform;
+        InvokeRepeating(nameof(Visibility),0,.25f);
+    }
+
+    private void Visibility()
+    {
+        if (view == null) return;
+        foreach (var area in areas)
+            area.enabled = !Economy || area.bounds.SqrDistance(view.position) < 36;
+    }
     public int Triangles { get; private set; }
     private void Awake()
     {

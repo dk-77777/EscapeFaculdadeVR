@@ -36,9 +36,13 @@ public class TerminalReaderFeedback : MonoBehaviour
     private System.Collections.IEnumerator Guide()
     {
         var lighting=FindAnyObjectByType<CampusLighting>();
+        bool economy=FindAnyObjectByType<CampusMenus>().Economy;
+        Light previous=null;
         for (int i=0; i<3; i++)
         {
             var lamp=new GameObject("Baliza da saída").AddComponent<Light>();
+            if (economy && previous != null) previous.enabled=false;
+            previous=lamp;
             lamp.transform.position=new Vector3(0,2.62f,24.8f+2.1f*i);
             lamp.type=LightType.Point;
             lamp.color=new Color(.61f,.94f,.79f);

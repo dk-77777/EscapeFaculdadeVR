@@ -69,6 +69,7 @@ public class CampusMenus : MonoBehaviour
     private int hintCount;
     private float hintProgress = -1;
     private bool hintOffered;
+    private float allowHintAt;
 
     private bool background, lostFocus;
     private bool finished;
@@ -182,6 +183,7 @@ public class CampusMenus : MonoBehaviour
     {
         timeInRoom = 0f;
         hintOffered = false;
+        allowHintAt = Time.time + 2f;
         if (opening.Complete) opening.TravelFade();
         RefreshObjective();
         if (!IsPlaying || manager.IsFinished) return;
@@ -295,7 +297,8 @@ public class CampusMenus : MonoBehaviour
                 pendingNotice = null;
             }
         }
-        if (!hintOffered && IsPlaying && opening.Complete && !manager.IsFinished &&
+        if (AnnouncementPlaying || showCaptionUntil>0) allowHintAt=Time.time+1.25f;
+        if (Time.time>=allowHintAt && !(gaze.Focused is VRKeypadTarget) && !hintOffered && IsPlaying && opening.Complete && !manager.IsFinished &&
             !AnnouncementPlaying && showCaptionUntil<=0 && (activities.Repeated>=2 ||
             (timeInRoom>=55 && Time.time-activities.LastChange>=55)))
         {
@@ -395,6 +398,17 @@ public class CampusMenus : MonoBehaviour
     private TMP_Text controls;
     private TMP_Text pauseHint;
 
+    private const string EconomyKey="EscapeFaculdade.Economy";
+    private TMP_Text qualityLabel;
+    public bool Economy => PlayerPrefs.GetInt(EconomyKey,0)==1;
+
+    private void ToggleQuality()
+    {
+        PlayerPrefs.SetInt(EconomyKey,Economy ? 0 : 1);
+        PlayerPrefs.Save();
+        UpdatePreferences();
+    }
+
     private void SetupOptions()
     {
         var options = preferencesText.transform.parent;
@@ -407,15 +421,21 @@ public class CampusMenus : MonoBehaviour
         profileLabel = profile.GetComponentInChildren<TMP_Text>(true);
         light.GetComponentInChildren<TMP_Text>(true).text = "Alternar luz";
         var back = options.Find("Menu_OpcoesVoltar");
-        foreach (var button in new[] { light, profile, back })
+        var quality = Instantiate(light,options);
+        quality.name="Menu_Qualidade";
+        var change=quality.GetComponent<VRActionTarget>();
+        change.onConfirmed=new UnityEngine.Events.UnityEvent();
+        change.onConfirmed.AddListener(ToggleQuality);
+        qualityLabel=quality.GetComponentInChildren<TMP_Text>(true);
+        foreach (var button in new[] { light, profile, quality, back })
         {
-            float x = button == light ? -.54f : button == back ? .54f : 0f;
+            float x = button == light ? -.636f : button == back ? .636f : button == quality ? .212f : -.212f;
             button.localPosition = new Vector3(x,-.39f,-.036f);
-            button.GetComponent<BoxCollider>().size = new Vector3(.505f,.173f,.056f);
+            button.GetComponent<BoxCollider>().size = new Vector3(.399f,.173f,.056f);
             var label = button.GetComponentInChildren<TMP_Text>(true);
-            label.rectTransform.sizeDelta = new Vector2(.49f,.15f);
+            label.rectTransform.sizeDelta = new Vector2(.39f,.15f);
             label.fontSizeMax = 1.01f;
-            label.fontSizeMin = .69f;
+            label.fontSizeMin = .535f;
         }
         controls = surface.Find("MenuControles/Texto").GetComponent<TMP_Text>();
         pauseHint = surface.Find("MenuControles/AjudaMovimento").GetComponent<TMP_Text>();
@@ -432,8 +452,12 @@ public class CampusMenus : MonoBehaviour
 
     private void UpdatePreferences()
     {
-        preferencesText.text = "Volume  " + volume + "%\n" +
+        preferencesText.text = "Volume  " + volume + "%   ·   " + (Economy ? "Econômico" : "Padrão") + "\n" +
             (lighting.ReduceLightingChanges ? "Iluminação suave" : "Iluminação dramática");
+        qualityLabel.text=Economy ? "Econômico" : "Padrão";
+        opening.Economy=Economy;
+        var details=FindAnyObjectByType<CampusDetails>();
+        if (details!=null) details.Economy=Economy;
         profileLabel.text = gaze.Classic ? "Mira clássica" : "Mira padrão";
         controls.text = $"Olhe até o anel fechar.\nTeleporte {Seconds(gaze.TravelTime)}   •   Dígito {Seconds(gaze.DigitTime)}\nDEL apaga um dígito. OK confirma.";
         pauseHint.text = $"Para pausar, olhe para baixo por {Seconds(gaze.PauseTime)}.";

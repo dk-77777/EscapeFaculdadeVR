@@ -147,13 +147,9 @@ public sealed class CampusActivities : MonoBehaviour
 
     private void Reveal()
     {
-        if (KeyboardRaised)
-        {
-            GameObject.Find("Lab_Debaixo_7").SetActive(false);
-            return;
-        }
+        GameObject.Find("Lab_Debaixo_7")?.SetActive(false);
+        if (KeyboardRaised) return;
         KeyboardRaised=true;
-        GameObject.Find("Lab_Debaixo_7").SetActive(false);
         drive=Action("Pendrive_LAB",new Vector3(-6.77f,.796f,10.556f),new Vector3(.202f,.06f,.109f),"#19716A","USB",Pick);
         var plug=Box("Plugue",drive.transform.position+Vector3.right*.126f,new Vector3(.061f,.036f,.08f),"#B3C4D3");
         plug.transform.SetParent(drive.transform,true);

@@ -614,6 +614,15 @@ public class CampaignPlayModeTests
             yield return new WaitForSeconds(radio.clip.length + .61f);
             Assert.IsFalse(radio.isPlaying);
             Assert.IsEmpty(ProfessorCaption());
+            if (i==2)
+            {
+                gaze.transform.rotation=Quaternion.Euler(-60,0,0);
+                yield return new WaitForSeconds(1.55f);
+                Assert.That(ProfessorCaption(),Does.Contain("Dicas"));
+                Assert.IsFalse(radio.isPlaying);
+                yield return new WaitForSeconds(3.1f);
+                Assert.IsEmpty(ProfessorCaption());
+            }
         }
         yield return EnterCode("Keypad_01","4362");
         yield return new WaitForSeconds(.86f);
@@ -1064,6 +1073,85 @@ public class CampaignPlayModeTests
         yield return null;
         Assert.AreEqual(1,Get(night,"Played"));
         AssertNoPatrol();
+    }
+
+    [UnityTest,Timeout(320000)]
+    public IEnumerator SixtySecondsSafeAfterEachPickup()
+    {
+        yield return Travel("painel");
+        yield return EnterCode("Keypad_01","4362");
+        yield return new WaitForSeconds(.82f);
+        yield return Travel("entrada","lab_hub","lab_entrada","lab_puzzle");
+        yield return Click(GameObject.Find("Keyboard_LabPuzzle"));
+        yield return new WaitForSeconds(.4f);
+        yield return Click(GameObject.Find("Pendrive_LAB"));
+        yield return Click(GameObject.Find("Entrada_USB"));
+        yield return new WaitForSeconds(.55f);
+        yield return Click(GameObject.Find("Cartao_LAB"));
+        yield return Travel("lab_entrada","lab_hub");
+        yield return SafeWait(1);
+        yield return Travel("biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
+        foreach (string name in new[]{"Java","Redes","Dados","IA"})
+            yield return Click(GameObject.Find("Livro_"+name));
+        yield return new WaitForSeconds(.55f);
+        yield return Click(GameObject.Find("Cartao_BIB"));
+        yield return Travel("biblioteca_entrada","biblioteca_hub");
+        yield return SafeWait(2);
+        yield return Travel("professor_hub","professor_entrada","professor_puzzle");
+        yield return EnterCode("Keypad_Professor","403");
+        yield return Click(GameObject.Find("Abrir_Gaveta_03"));
+        yield return new WaitForSeconds(.55f);
+        yield return Click(GameObject.Find("Cartao_PROF"));
+        yield return Travel("professor_entrada","professor_hub");
+        yield return SafeWait(3);
+    }
+
+    private IEnumerator SafeWait(int cards)
+    {
+        gaze.transform.rotation=Quaternion.identity;
+        var origin=gaze.transform.position;
+        for (int second=0;second<60;second++)
+        {
+            yield return new WaitForSecondsRealtime(1);
+            AssertNoPatrol();
+            Assert.AreEqual(origin,gaze.transform.position);
+            Assert.AreEqual(cards,Get(manager,"CollectedCards"));
+            Assert.IsFalse((bool)Get(manager,"IsFinished"));
+            Assert.AreNotEqual("Alert",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
+        }
+        Debug.Log("QA_SAFE 60s cards="+cards);
+    }
+
+    [UnityTest]
+    public IEnumerator GraphicsChoicesLeaveFlashlightAndGazeAvailable()
+    {
+        string key="EscapeFaculdade.Economy";
+        int old=PlayerPrefs.GetInt(key,-1);
+        try
+        {
+            var menu=FindComponent("CampusMenus");
+            for (int i=0;i<2;i++)
+            {
+                yield return MenuTestAccess.Click(gaze,"Abrir_Menu");
+                yield return MenuTestAccess.Click(gaze,"Menu_PausaOpcoes");
+                bool current=(bool)Get(menu,"Economy");
+                yield return MenuTestAccess.Click(gaze,"Menu_Qualidade");
+                Assert.AreEqual(!current,Get(menu,"Economy"));
+                Assert.AreEqual(!current,Get(FindComponent("ClassroomOpening"),"Economy"));
+                gaze.transform.rotation=Quaternion.identity;
+                yield return null;
+                Capture("09_opcoes_"+i+".png",gaze.transform.position,gaze.transform.position+Vector3.forward);
+                yield return MenuTestAccess.Click(gaze,"Menu_OpcoesVoltar");
+                yield return MenuTestAccess.Click(gaze,"Menu_Continuar");
+                yield return Travel("painel","start");
+            }
+        }
+        finally
+        {
+            if (old<0) PlayerPrefs.DeleteKey(key);
+            else PlayerPrefs.SetInt(key,old);
+            PlayerPrefs.Save();
+        }
     }
 
     [UnityTest]
