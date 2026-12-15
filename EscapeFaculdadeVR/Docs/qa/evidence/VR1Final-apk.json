@@ -1,0 +1,19 @@
+{
+  "apk": "EscapeFaculdadeVR-1.0.0-rc.1.apk",
+  "sha256": "a0af825b63f9198ed1bcbfb4c5bb418f12ba90b7354798f85f1ec5208375c3db",
+  "bytes": 88437501,
+  "code": 17,
+  "abis": [
+    "armeabi-v7a",
+    "arm64-v8a"
+  ],
+  "minApi": 26,
+  "targetApi": 36,
+  "id": "com.escapefaculdadevr.prototype",
+  "zipalign4": true,
+  "signatureV2": true,
+  "certificateSameAsBeta10": true,
+  "permissionsSameAsBeta10": true,
+  "crc": true,
+  "hardware": "PENDENTE"
+}

@@ -1,5 +1,9 @@
 # Resultados de teste
 
+## [1.0.0-rc.1](../Production/CANDIDATA_1_0_RELATORIO.md) · 15/12/2026
+
+Primeira rodada VR1RC1, 27/28. A oferta de ajuda ocupava a legenda imediatamente depois da fala. Corrigi o intervalo e suspendi a dica durante a digitação. VR1Fix passou 1/1 incluindo exibição e expiração da dica. VR1Final.xml passou 28/28 em 1.063,18 s. Partidas por olhar, com e sem refeitório, erros, 50 pausas, três finais, 60 s parado depois de cada cartão sem patrulha. Registro de 261 quadros na RTX 3050 do Editor, média 5,70 ms, p95 6,61 ms, 947 MiB alocados no Unity. As capturas VR1Final são do Editor. APK verificado por ferramentas do SDK, nenhum dispositivo ADB.
+
 ## [Beta.15](../Production/BETA_15_RELATORIO.md) · 15/12/2026
 
 A rodada VR15A falhou ao instanciar MaterialPropertyBlock no inicializador. A criação foi movida para Awake. VR15B.xml passou 4/4, com pausa na abertura e na porta, campanha com erros, resposta do terminal, repetição dirigida de três finais com as duas iluminações, reinício e retorno ao menu. Sem OnPointerExit perdido no log. Recorde lido após recarregar a cena. A gravação diz “Hum, muito bem”. O prazo é exibido no texto final. Evidência VR15B_victory.png. PENDENTE reabrir o app em Android e verificar o recorde e execução em segundo plano.

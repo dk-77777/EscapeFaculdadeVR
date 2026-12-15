@@ -1,5 +1,9 @@
 # Estado de produção
 
+## [1.0.0-rc.1](CANDIDATA_1_0_RELATORIO.md) · 15/12/2026
+
+CANDIDATA LOCAL. VALIDADO EDITOR em 28 testes. APK gerado e verificado, versão 1.0.0-rc.1, código 17. Aprovação no Android PENDENTE. Testar instalação limpa e atualização, giroscópio, dois olhos, áudio em fones e alto-falante, recentralização, segundo plano, conforto, persistência do recorde e fuga completa sem toque no Cardboard. Só então avaliar a aprovação como 1.0.
+
 ## [Beta.15](BETA_15_RELATORIO.md) · 15/12/2026
 
 VALIDADO EDITOR. O final espera a gravação, escurece e mostra os dois desenvolvedores, tempo, erros e recorde por perfil. 1.0.0-rc.1 e QA da campanha completa.
