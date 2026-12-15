@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 00:47:14Z" end-time="2026-12-15 00:51:29Z" duration="255,1845845">
+  <test-suite type="TestSuite" id="1032" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 00:47:14Z" end-time="2026-12-15 00:51:29Z" duration="255.184585" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1028" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-15 00:47:14Z" end-time="2026-12-15 00:51:29Z" duration="255.168233" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19292" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-15 00:47:14Z" end-time="2026-12-15 00:51:29Z" duration="255.162153" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1007" name="ActiveHuntFromStartToVictoryByGazeOnly" fullname="CampaignPlayModeTests.ActiveHuntFromStartToVictoryByGazeOnly" methodname="ActiveHuntFromStartToVictoryByGazeOnly" classname="CampaignPlayModeTests" runstate="Runnable" seed="1798295910" result="Passed" start-time="2026-12-15 00:47:14Z" end-time="2026-12-15 00:50:25Z" duration="190.917116" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="300000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+QA_GAZE solved=Keypad_01
+QA_GAZE solved=Keypad_Lab
+QA_GAZE solved=Keypad_Biblioteca
+QA_GAZE solved=Keypad_Professor
+]]></output>
+        </test-case>
+        <test-case id="1011" name="DefeatLocksGameplayAndGazeRestartClearsState" fullname="CampaignPlayModeTests.DefeatLocksGameplayAndGazeRestartClearsState" methodname="DefeatLocksGameplayAndGazeRestartClearsState" classname="CampaignPlayModeTests" runstate="Runnable" seed="1088045334" result="Passed" start-time="2026-12-15 00:50:25Z" end-time="2026-12-15 00:50:42Z" duration="17.296575" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" fullname="CampaignPlayModeTests.ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" methodname="ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" classname="CampaignPlayModeTests" runstate="Runnable" seed="1982977645" result="Passed" start-time="2026-12-15 00:50:42Z" end-time="2026-12-15 00:51:29Z" duration="46.914138" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

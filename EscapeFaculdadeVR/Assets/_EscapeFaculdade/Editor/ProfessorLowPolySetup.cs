@@ -167,6 +167,22 @@ namespace EscapeFaculdade.EditorTools
                 throw new InvalidOperationException($"Textura do professor ausente: {filename}");
             material.shader = shader;
             material.SetTexture("_BaseMap", texture);
+            int region = baseName switch
+            {
+                "Professor_Mint" => 1,
+                "Oliva" => 2,
+                "Pele braços" or "Pele do pescoço" => 3,
+                "Grafite" => 4,
+                _ => 0
+            };
+            material.SetFloat("_Region", region);
+            if (region > 0)
+            {
+                var portrait = AssetDatabase.LoadAssetAtPath<Texture2D>(
+                    "Assets/_EscapeFaculdade/Art/UI/ProfessorAbertura.png");
+                if (portrait == null) throw new InvalidOperationException("Retrato de abertura ausente.");
+                material.SetTexture("_Portrait", portrait);
+            }
             material.SetColor("_BaseColor", texture == null ? source.color : Color.white);
             material.SetFloat("_Fabric", baseName == "Oliva" || baseName == "Grafite" ? 1f : 0f);
             EditorUtility.SetDirty(material);

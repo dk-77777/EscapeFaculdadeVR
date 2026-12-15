@@ -383,10 +383,10 @@ MonoBehaviour:
     m_Bits: 1
   stepA: {fileID: 1664962277799283621}
   stepB: {fileID: 4862324848459377308}
-  warningSeconds: 1.8
-  teleportGrace: 3.5
-  patrolSpeed: 0.9
-  pursuitSpeed: 1.55
+  warningSeconds: 6
+  teleportGrace: 6
+  patrolSpeed: 0.76
+  pursuitSpeed: 1.1
 --- !u!1 &5059752313326348607
 GameObject:
   m_ObjectHideFlags: 0

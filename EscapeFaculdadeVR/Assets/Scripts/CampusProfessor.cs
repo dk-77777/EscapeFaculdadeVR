@@ -14,14 +14,20 @@ public class CampusProfessor : MonoBehaviour
     [SerializeField] private LayerMask geometry;
     [SerializeField] private AudioOneShot stepA;
     [SerializeField] private AudioOneShot stepB;
-    [SerializeField] private float warningSeconds = 1.8f;
-    [SerializeField] private float teleportGrace = 3.5f;
-    [SerializeField] private float patrolSpeed = .9f;
-    [SerializeField] private float pursuitSpeed = 1.55f;
+    [SerializeField] private float warningSeconds = 6f;
+    [SerializeField] private float teleportGrace = 6f;
+    [SerializeField] private float patrolSpeed = .76f;
+    [SerializeField] private float pursuitSpeed = 1.1f;
 
     private bool huntEnabled = true;
     private int playerNode = -1;
-    private int patrolTarget;
+    // Stops are corridor junctions. The rooms themselves stay safe.
+    private static readonly int[] Rounds = { 4, 2, 3, 1, 3, 2, 4, 3, 1, 2 };
+    private int visit;
+    private enum Leg { Approach, Inspect, Rejoin }
+    private Leg leg;
+    private Transform shadow;
+    private static readonly int PortraitSpace = Shader.PropertyToID("_VigiaLocal");
     private float graceUntil;
     private float alertUntil;
     private float nextPatrolAt;
@@ -31,11 +37,14 @@ public class CampusProfessor : MonoBehaviour
     private ProfessorGait characterGait;
 
     public Phase CurrentPhase { get; private set; }
-    public bool SeesPlayer => playerNode >= 0 && PlayerInRange(7.5f) &&
+    public bool SeesPlayer => playerNode >= 0 &&
+        !(manager.HasAllCards && (network.CurrentNode == "hall" || network.CurrentNode == "refeitorio_hub")) &&
+        PlayerInRange(5.6f) &&
         HasClearSight(player.position);
 
     private void Awake()
     {
+        shadow = model.Find("ContatoPassos");
         characterGait = model.GetComponentInChildren<ProfessorGait>(true);
         model.gameObject.SetActive(false);
     }
@@ -57,11 +66,11 @@ public class CampusProfessor : MonoBehaviour
         if (route == null || route.Length < 2)
             return;
 
-        transform.position = PositionAt(route.Length - 1);
-        patrolTarget = 1;
-        nextPatrolAt = Time.time + 2f;
+        visit = 0;
+        leg = Leg.Inspect;
+        transform.position = PositionAt(PatrolTarget);
+        nextPatrolAt = Time.time;
         OnNodeChanged(network.CurrentNode);
-        graceUntil = Time.time + 5f;
         model.gameObject.SetActive(true);
         CurrentPhase = Phase.Patrol;
     }
@@ -77,7 +86,9 @@ public class CampusProfessor : MonoBehaviour
                 break;
             }
         }
-        graceUntil = Time.time + teleportGrace;
+        graceUntil = Time.time + Mathf.Max(teleportGrace, VRGazeInteractor.DwellSeconds + 3f);
+        if (CurrentPhase == Phase.Alert || CurrentPhase == Phase.Pursuit)
+            ReturnToPatrol();
     }
 
     public void Finish()
@@ -92,37 +103,31 @@ public class CampusProfessor : MonoBehaviour
             geometry, QueryTriggerInteraction.Ignore);
     }
 
-    private void Update()
+    private void TickHunt()
     {
         if (CurrentPhase == Phase.Inactive || CurrentPhase == Phase.Finished || manager.IsGameplaySuspended)
             return;
 
-        bool visible = SeesPlayer && !(network.CurrentNode == "hall" && manager.HasAllCards);
+        bool visible = SeesPlayer;
         if (CurrentPhase == Phase.Patrol)
         {
             if (visible && Time.time >= graceUntil)
             {
                 CurrentPhase = Phase.Alert;
                 // Even at close range, allow time to choose a route and hold the gaze.
-                alertUntil = Time.time + Mathf.Max(warningSeconds, VRGazeInteractor.DwellSeconds + 1.25f);
+                alertUntil = Time.time + Mathf.Max(warningSeconds, VRGazeInteractor.DwellSeconds + 3f);
                 lighting.SetAlert();
                 gaze.SetFeedback("O professor avistou você. Use o retículo para entrar em uma sala.");
             }
-            else if (Time.time >= nextPatrolAt && !MoveAlongRoute(patrolTarget, patrolSpeed))
+            else if (Time.time >= nextPatrolAt)
             {
-                patrolTarget = patrolTarget == 1 ? route.Length - 1 : 1;
-                nextPatrolAt = Time.time + 1.6f;
+                Patrol();
             }
         }
         else if (CurrentPhase == Phase.Return)
         {
-            if (!MoveAlongRoute(route.Length - 1, patrolSpeed))
-            {
+            if (Time.time >= nextPatrolAt)
                 CurrentPhase = Phase.Patrol;
-                graceUntil = Mathf.Max(graceUntil, Time.time + 2.2f);
-                patrolTarget = 1;
-                nextPatrolAt = Time.time + 1.8f;
-            }
         }
         else if (!visible)
         {
@@ -130,11 +135,20 @@ public class CampusProfessor : MonoBehaviour
         }
         else if (CurrentPhase == Phase.Alert)
         {
+            Vector3 facing = player.position - transform.position;
+            facing.y = 0;
+            if (facing.sqrMagnitude > .001f)
+                transform.rotation = Quaternion.RotateTowards(transform.rotation,
+                    Quaternion.LookRotation(facing), 220f * Time.deltaTime);
             if (Time.time >= alertUntil && Time.time >= graceUntil)
                 CurrentPhase = Phase.Pursuit;
         }
         else if (Time.time >= graceUntil)
         {
+            // Finishing a valid teleport has priority over a grab, even at arm's length.
+            if (gaze.Focused is VRTeleportPoint point && point.IsAvailable &&
+                gaze.FocusAvailable && gaze.DwellProgress > 0f)
+                return;
             if (PlayerInRange(.88f))
                 manager.GameOver();
             else if (!MoveAlongRoute(playerNode, pursuitSpeed))
@@ -146,6 +160,52 @@ public class CampusProfessor : MonoBehaviour
     {
         CurrentPhase = Phase.Return;
         lighting.SetSuspense();
+        NextStop();
+        nextPatrolAt = Time.time + 1.2f;
+    }
+
+    private int PatrolTarget => Mathf.Min(Rounds[visit], Mathf.Max(0,route.Length - 2));
+
+    private void NextStop()
+    {
+        visit = (visit + 1) % Rounds.Length;
+        leg = Leg.Approach;
+    }
+
+    private void Patrol()
+    {
+        int index = PatrolTarget;
+        string junction = route[index].NodeId;
+        float side = junction == "lab_hub" || junction == "professor_hub" ? -1.35f : 1.35f;
+        if (MoveAlongRoute(index, patrolSpeed, leg == Leg.Inspect ? side : 0f))
+            return;
+
+        if (leg == Leg.Approach)
+            leg = Leg.Inspect;
+        else if (leg == Leg.Inspect)
+        {
+            leg = Leg.Rejoin;
+            nextPatrolAt = Time.time + 1.25f;
+        }
+        else
+            NextStop();
+    }
+
+    private void LateUpdate()
+    {
+        // Read this frame's gaze and completed teleports before resolving a capture.
+        TickHunt();
+        if (!model.gameObject.activeSelf) return;
+        // Single pursuer. Keep the projected portrait in character space as he turns.
+        Shader.SetGlobalMatrix(PortraitSpace, transform.worldToLocalMatrix);
+        if (shadow == null) return;
+        Vector3 away = transform.position - player.position;
+        away.y = 0;
+        if (away.sqrMagnitude < .01f) return;
+        away.Normalize();
+        shadow.rotation = Quaternion.LookRotation(Vector3.down, away);
+        shadow.position = transform.position + Vector3.up * .009f + away * .33f;
+        shadow.localScale = new Vector3(.82f, 1.76f, 1f);
     }
 
     private bool PlayerInRange(float meters)
@@ -162,10 +222,10 @@ public class CampusProfessor : MonoBehaviour
         return position;
     }
 
-    private bool MoveAlongRoute(int index, float speed)
+    private bool MoveAlongRoute(int index, float speed, float lateral = 0f)
     {
         Vector3 position = transform.position;
-        Vector3 end = PositionAt(index);
+        Vector3 end = PositionAt(index) + Vector3.right * lateral;
         if ((end - position).sqrMagnitude < .0001f)
             return false;
 
@@ -186,6 +246,25 @@ public class CampusProfessor : MonoBehaviour
         if (distance <= .00001f)
             return true;
         Vector3 heading = delta / distance;
+        if (CurrentPhase == Phase.Patrol && playerNode >= 0 && PlayerInRange(1.55f))
+        {
+            Vector3 towardsPlayer = player.position - position;
+            towardsPlayer.y = 0;
+            if (towardsPlayer.sqrMagnitude < .01f || Vector3.Dot(heading,towardsPlayer) > .01f)
+            {
+                // Bypass the occupied junction instead of pacing back and forth on its edge.
+                if (Mathf.Abs(towardsPlayer.x) < 1.05f)
+                    heading = Vector3.right * (towardsPlayer.x < 0 ? 1 : -1);
+                else if (Mathf.Abs(end.z - player.position.z) < 1.55f)
+                {
+                    NextStop();
+                    return true;
+                }
+                else
+                    heading = Vector3.forward * direction;
+                delta = heading * distance;
+            }
+        }
         if (Physics.CapsuleCast(position + Vector3.up * .35f, position + Vector3.up * 1.36f,
             .23f, heading, distance + .02f, geometry, QueryTriggerInteraction.Ignore))
             return false;

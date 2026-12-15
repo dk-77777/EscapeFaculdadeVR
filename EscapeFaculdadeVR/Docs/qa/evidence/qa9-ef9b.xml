@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Failed(Child)" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 00:38:01Z" end-time="2026-12-15 00:45:37Z" duration="456,134085">
+  <test-suite type="TestSuite" id="1032" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-12-15 00:38:01Z" end-time="2026-12-15 00:45:37Z" duration="456.134085" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1028" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-12-15 00:38:01Z" end-time="2026-12-15 00:45:37Z" duration="456.118854" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21440" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="16" result="Failed" site="Child" start-time="2026-12-15 00:38:01Z" end-time="2026-12-15 00:45:37Z" duration="456.113710" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-case id="1007" name="ActiveHuntFromStartToVictoryByGazeOnly" fullname="CampaignPlayModeTests.ActiveHuntFromStartToVictoryByGazeOnly" methodname="ActiveHuntFromStartToVictoryByGazeOnly" classname="CampaignPlayModeTests" runstate="Runnable" seed="117319434" result="Failed" start-time="2026-12-15 00:38:01Z" end-time="2026-12-15 00:41:09Z" duration="187.991833" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="300000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <failure>
+            <message><![CDATA[Unhandled log message: '[Error] SendMessage OnPointerExit has no receiver!'. Use UnityEngine.TestTools.LogAssert.Expect]]></message>
+            <stack-trace><![CDATA[UnityEngine.GameObject:SendMessage (string)
+CardboardReticlePointer:Update () (at ./Library/PackageCache/com.google.xr.cardboard@7fb2c0e438d2/Runtime/CardboardReticlePointer.cs:158)
+
+]]></stack-trace>
+          </failure>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+QA_GAZE solved=Keypad_01
+QA_GAZE solved=Keypad_Lab
+QA_GAZE solved=Keypad_Biblioteca
+QA_GAZE solved=Keypad_Professor
+SendMessage OnPointerExit has no receiver!
+]]></output>
+        </test-case>
+        <test-case id="1009" name="CampaignRequiresDistinctCardsAndCompletesThroughGaze" fullname="CampaignPlayModeTests.CampaignRequiresDistinctCardsAndCompletesThroughGaze" methodname="CampaignRequiresDistinctCardsAndCompletesThroughGaze" classname="CampaignPlayModeTests" runstate="Runnable" seed="1294336386" result="Passed" start-time="2026-12-15 00:41:09Z" end-time="2026-12-15 00:41:40Z" duration="31.261086" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1017" name="ComfortAndAlertKeepStableNavigationAndBakedLighting" fullname="CampaignPlayModeTests.ComfortAndAlertKeepStableNavigationAndBakedLighting" methodname="ComfortAndAlertKeepStableNavigationAndBakedLighting" classname="CampaignPlayModeTests" runstate="Runnable" seed="1121025703" result="Passed" start-time="2026-12-15 00:41:40Z" end-time="2026-12-15 00:41:59Z" duration="18.437842" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="PatrolVisitsBothSidesAndLeavesTheExitFree" fullname="CampaignPlayModeTests.PatrolVisitsBothSidesAndLeavesTheExitFree" methodname="PatrolVisitsBothSidesAndLeavesTheExitFree" classname="CampaignPlayModeTests" runstate="Runnable" seed="1625290702" result="Passed" start-time="2026-12-15 00:41:59Z" end-time="2026-12-15 00:42:28Z" duration="28.780117" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="ProfessorOpensOnceAndResumesAfterPause" fullname="CampaignPlayModeTests.ProfessorOpensOnceAndResumesAfterPause" methodname="ProfessorOpensOnceAndResumesAfterPause" classname="CampaignPlayModeTests" runstate="Runnable" seed="898918385" result="Passed" start-time="2026-12-15 00:42:28Z" end-time="2026-12-15 00:42:49Z" duration="21.806690" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="ProfessorSightIsBlockedByClosedDoorAndDynamicWall" fullname="CampaignPlayModeTests.ProfessorSightIsBlockedByClosedDoorAndDynamicWall" methodname="ProfessorSightIsBlockedByClosedDoorAndDynamicWall" classname="CampaignPlayModeTests" runstate="Runnable" seed="175696382" result="Passed" start-time="2026-12-15 00:42:49Z" end-time="2026-12-15 00:43:07Z" duration="17.663353" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" fullname="CampaignPlayModeTests.ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" methodname="ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace" classname="CampaignPlayModeTests" runstate="Runnable" seed="801095251" result="Passed" start-time="2026-12-15 00:43:07Z" end-time="2026-12-15 00:43:54Z" duration="46.861437" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="ThreeSecondsWithoutClicksMovesTypesAndPauses" fullname="CampaignPlayModeTests.ThreeSecondsWithoutClicksMovesTypesAndPauses" methodname="ThreeSecondsWithoutClicksMovesTypesAndPauses" classname="CampaignPlayModeTests" runstate="Runnable" seed="1625167305" result="Passed" start-time="2026-12-15 00:43:54Z" end-time="2026-12-15 00:45:37Z" duration="103.289927" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

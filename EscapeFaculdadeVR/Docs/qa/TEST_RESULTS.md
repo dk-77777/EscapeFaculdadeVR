@@ -1,5 +1,19 @@
 # Resultados de teste
 
+## Beta.9 · 14 de dezembro de 2026
+
+Testes direcionados em Play Mode pelo Unity Test Framework, no Unity 6000.6.7f1. O Unity MCP estava indisponível. A campanha foi exercitada em `Game.unity`, com retículo e câmera do Editor. A suíte integral da beta.8 permanece como histórico.
+
+| Rodada | Resultado | Observações |
+| --- | --- | --- |
+| Ajuste inicial | 6/6 | Ronda lateral durante 60 s simulados, abertura, campanha, iluminação, visão e fuga com TP em andamento. |
+| [Revisão da patrulha e dos materiais](evidence/qa9-ef9b.xml) | 7/8 | A vitória por olhar gerou um erro de OnPointerExit. A confirmação de saída era desativada antes que o Cardboard encerrasse o foco. |
+| [Após retirar a confirmação da camada interativa antes de desativar](evidence/qa9-ef9c.xml) | 3/3 | Vitória por olhar em 190,92 s, derrota com reinício e fuga durante a perseguição. Sem nova ocorrência do erro. |
+
+A partida automatizada percorreu os quatro teclados, coletou os três cartões, esperou sete segundos no hall e concluiu a saída. O teste de perseguição colocou o professor a 60 cm do jogador durante o carregamento de um TP válido. O jogador chegou ao refeitório e escapou. Ao voltar ao corredor e ficar parado, foi capturado. O teste de ronda verificou desvios para ambos os lados sem ultrapassar os limites de 9 a 23 m no eixo Z, com tolerância de 5 cm.
+
+A cena carregou sem erros de shader ou de referências ausentes nos registros da rodada final. O OpenXR do computador não encontrou um runtime ativo. O ADB não listou aparelho. A imagem estéreo, o brilho real, o rastreamento e o desempenho no Cardboard continuam pendentes.
+
 ## Prompt Master V2 · 14 de dezembro de 2026
 
 | Rodada | Cenários | Resultado |

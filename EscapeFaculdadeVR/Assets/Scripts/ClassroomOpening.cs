@@ -36,11 +36,8 @@ public class ClassroomOpening : MonoBehaviour
         bool alert = lighting.CurrentMood == CampusLighting.Mood.Alert;
         danger = Mathf.MoveTowards(danger, alert ? 1f : 0f, Time.deltaTime * 1.4f);
         bool gentle = lighting.ReduceLightingChanges;
-        float strength = gentle ? .965f : 1f;
-        float pulse = 1f + Mathf.Sin(Time.time * 1.18f) * .045f;
-        if (lighting.CurrentMood != CampusLighting.Mood.Normal) pulse *= .81f;
-        if (alert) pulse += .12f * Mathf.Sin(Time.time * 5.5f);
-        properties.SetVector(NightId, new Vector4(strength, danger * (gentle ? .55f : .88f), pulse, 0));
+        float pulse = gentle ? 1f : 1f + Mathf.Sin(Time.time * 1.18f) * .025f;
+        properties.SetVector(NightId, new Vector4(1f, danger * (gentle ? .45f : .85f), pulse, 0));
         veil.SetPropertyBlock(properties);
     }
 
@@ -48,13 +45,7 @@ public class ClassroomOpening : MonoBehaviour
     {
         var eye = veil.GetComponentInParent<Camera>();
         eye.GetUniversalAdditionalCameraData().requiresDepthTexture = true;
-        // Keep the night multiplier in floating point until URP resolves each eye.
-        // Some GLES drivers expose float storage but cannot blend into it.
-        var format = UnityEngine.Experimental.Rendering.GraphicsFormat.B10G11R11_UFloatPack32;
-        eye.allowHDR = SystemInfo.IsFormatSupported(format, UnityEngine.Experimental.Rendering.GraphicsFormatUsage.Blend)
-            && SystemInfo.IsFormatSupported(format, UnityEngine.Experimental.Rendering.GraphicsFormatUsage.Render);
         properties ??= new MaterialPropertyBlock();
-        properties.SetFloat("_LowPrecision", eye.allowHDR ? 0f : 1f);
         impact = gameObject.AddComponent<AudioSource>();
         impact.playOnAwake = false;
         impact.clip = powerCut;
@@ -123,18 +114,18 @@ public class ClassroomOpening : MonoBehaviour
                 }
                 break;
             case Stage.Accusation:
-                SetDarkness(Mathf.Lerp(.77f,.94f,Mathf.SmoothStep(0,1,elapsed / .52f)));
-                if (elapsed < 2.45f) caption.text = "Então, vocês realmente acharam";
-                else if (elapsed < 5.22f) caption.text = "que podiam usar inteligência artificial\npara fazer o trabalho";
-                else caption.text = "e que ninguém perceberia?";
+                SetDarkness(Mathf.Lerp(.90f,.98f,Mathf.SmoothStep(0,1,elapsed / .52f)));
+                if (elapsed < 2.45f) caption.text = "EntÃ£o, vocÃªs realmente acharam";
+                else if (elapsed < 5.22f) caption.text = "que podiam usar inteligÃªncia artificial\npara fazer o trabalho";
+                else caption.text = "e que ninguÃ©m perceberia?";
                 if (elapsed >= accusation.length + .18f)
                     StartLine(Stage.Challenge, challenge);
                 break;
             case Stage.Challenge:
-                SetDarkness(.94f + .06f * Mathf.SmoothStep(0,1,elapsed - challenge.length + 1));
+                SetDarkness(.98f + .02f * Mathf.SmoothStep(0,1,elapsed - challenge.length + 1));
                 caption.text = elapsed < 4.35f
-                    ? "Se vocês realmente aprenderam\nalguma coisa durante o semestre,"
-                    : "vão conseguir sair.";
+                    ? "Se vocÃªs realmente aprenderam\nalguma coisa durante o semestre,"
+                    : "vÃ£o conseguir sair.";
                 if (elapsed >= challenge.length + .12f)
                 {
                     professor.enabled = false;
@@ -156,7 +147,7 @@ public class ClassroomOpening : MonoBehaviour
                 break;
             case Stage.Waiting:
                 SetDarkness(.995f, Mathf.Clamp01(elapsed * 2f));
-                caption.text = elapsed > 1f ? "Olhe para o interruptor por 3 segundos." : "";
+                caption.text = elapsed > 1f ? "Olhe para o interruptor por 3 s para ligar a lanterna." : "";
                 break;
             case Stage.Restoring:
                 float duration = lighting.ReduceLightingChanges ? .95f : .48f;

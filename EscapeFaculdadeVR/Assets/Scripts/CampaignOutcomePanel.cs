@@ -21,7 +21,13 @@ public class CampaignOutcomePanel : MonoBehaviour
     private void Show(string content)
     {
         if (view == null || panel == null || message == null) return;
-        if (exitConfirmation != null) exitConfirmation.SetActive(false);
+        if (exitConfirmation != null)
+        {
+            // Cardboard checks the last target's layer before sending OnPointerExit.
+            // Retire it from the interaction mask before deactivating its receiver.
+            exitConfirmation.layer = LayerMask.NameToLayer("Ignore Raycast");
+            exitConfirmation.SetActive(false);
+        }
         Vector3 forward = Vector3.ProjectOnPlane(view.forward,Vector3.up);
         if (forward.sqrMagnitude < .001f) forward = Vector3.forward;
         forward.Normalize();

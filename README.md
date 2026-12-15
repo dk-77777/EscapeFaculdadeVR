@@ -34,7 +34,9 @@ Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas gu
 
 **Olhe por três segundos para ativar.** Quando o anel se completa, a ação acontece uma vez. Desvie o olhar para cancelar ou para selecionar a mesma tecla de novo. No Cardboard, mire com o centro do visor.
 
-Comece em **Iniciar** e ouça o professor. Quando a sala apagar, olhe para o interruptor iluminado em âmbar. Os círculos no chão levam você de uma área a outra. Nos teclados da campanha atual, **DEL** apaga o último dígito e **OK** envia o código.
+Comece em **Iniciar** e ouça o professor. Na campanha atual, quando a sala apagar, olhe para o interruptor âmbar por três segundos. Ele liga a lanterna, que acompanha sua mira. Os círculos no chão levam você de uma área a outra. Nos teclados da campanha atual, **DEL** apaga o último dígito e **OK** envia o código.
+
+Depois do primeiro cartão, o professor começa a fazer rondas. Você tem seis segundos para se orientar após cada teleporte. Se ouvir o alerta, escolha outro círculo e mantenha a mira nele. Enquanto o anel de um destino válido estiver enchendo, o professor não consegue capturar você. Entrar em uma sala interrompe a perseguição.
 
 Para pausar, olhe para baixo e mantenha a mira em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e os cartões coletados. Em **Opções**, você pode ajustar o volume e suavizar as mudanças de luz.
 

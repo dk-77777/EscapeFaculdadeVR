@@ -1,5 +1,11 @@
 # Revisão visual
 
+## Beta.9 · lanterna e patrulha
+
+Capturas de Play Mode com câmera de verificação mono de 1280 × 720. O fundo do [corredor](evidence/qa9-noturno.png) escurece com a distância. O [interruptor âmbar](evidence/qa9-escuro.png) orienta a primeira ação. Com a [lanterna ligada](evidence/qa9-noite.png), o foco segue a mira. O [cartão do laboratório](evidence/qa9-cartao_lab.png) e o [teclado](evidence/qa9-anel.png) permanecem legíveis ao olhar para eles.
+
+O [professor no alerta](evidence/qa9-ameaca.png) se vira para o jogador. A projeção frontal do [retrato na malha](evidence/qa9-professor_perto.png) mantém os óculos modelados e a textura original nas laterais. A sombra no chão é uma aproximação de contato. O professor ainda pode cobrir visualmente parte do círculo ao passar à frente dele. A malha não bloqueia o raio de seleção. A [vitória](evidence/qa9-fuga.png) remove a confirmação da porta.
+
 ## Leitura e consistência na beta.8
 
 | Estado | Antes | Depois |

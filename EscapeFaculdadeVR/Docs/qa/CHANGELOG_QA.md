@@ -1,5 +1,12 @@
 # Alterações de QA
 
+## 1.0.0-beta.9
+
+- O jogador continua olhando por três segundos. Cada chegada dá seis segundos de tolerância. Se o professor avistar o jogador ao fim desse prazo, ele se vira para o jogador e dá outro aviso de seis segundos antes de avançar. Um TP disponível em carregamento tem prioridade sobre a captura. Desviar a mira cancela essa proteção.
+- As rondas alternam entre laboratório, biblioteca, sala do professor e refeitório, com desvios laterais de até 1,35 m. O professor patrulha a 0,76 m/s e persegue a 1,10 m/s. A visão exige linha livre a até 5,6 m. As salas seguem seguras. O hall fica fora da ronda. Com os três cartões, o jogador também pode usar o último trecho e o terminal sem iniciar outra perseguição.
+- A lanterna segue a câmera. A penumbra e o apagão usam o mesmo passe transparente, com atenuação por distância e um feixe alternativo quando a profundidade está indisponível. A iluminação pré-calculada continua sob esse efeito. A sombra de contato aos pés do professor acompanha a direção da lanterna.
+- O material do personagem 3D usa regiões de `ProfessorAbertura.png` para o rosto, pele, camisa e calça. O restante da cabeça conserva a textura do FBX. A malha, o esqueleto e a passada continuam os mesmos.
+
 ## 1.0.0-beta.8
 
 - QA-04. `GameManager`, `TeleportNetwork` e `KeypadController` rejeitam chamadas de campanha durante a suspensão. `CampusMenus` ignora comandos repetidos de pausa e retomada fora da página esperada.

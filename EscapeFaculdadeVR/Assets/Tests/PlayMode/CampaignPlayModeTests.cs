@@ -410,9 +410,14 @@ public class CampaignPlayModeTests
         yield return Hold(lastCard);
         Assert.IsTrue((bool)Get(manager,"HasAllCards"));
         yield return LookRoute("professor_entrada","professor_hub","refeitorio_hub","hall");
+        Assert.IsFalse((bool)Get(professor,"SeesPlayer"));
+        yield return new WaitForSecondsRealtime(7f);
+        Assert.IsFalse((bool)Get(manager,"IsFinished"));
         yield return Hold(GameObject.Find("TerminalSaida").transform);
         yield return new WaitForSeconds(.9f);
-        yield return Hold(GameObject.Find("Confirmar_Fuga").transform);
+        var confirmation = GameObject.Find("Confirmar_Fuga");
+        yield return Hold(confirmation.transform);
+        Assert.AreEqual("Ignore Raycast", LayerMask.LayerToName(confirmation.layer));
         Assert.IsTrue((bool)Get(manager,"HasWon"));
         Assert.AreEqual("Finished",Get(professor,"CurrentPhase").ToString());
         Assert.IsNull(GameObject.Find("Confirmar_Fuga"));
@@ -821,6 +826,35 @@ public class CampaignPlayModeTests
     }
 
     [UnityTest]
+    public IEnumerator PatrolVisitsBothSidesAndLeavesTheExitFree()
+    {
+        var professor = FindComponent("CampusProfessor");
+        Assert.IsTrue((bool)Call(manager,"TryCollectCard","LAB"));
+        float original = Time.timeScale;
+        float left = 0f, right = 0f;
+        try
+        {
+            Time.timeScale = 5f;
+            float until = Time.time + 60f;
+            while (Time.time < until)
+            {
+                Vector3 p = professor.transform.position;
+                left = Mathf.Min(left, p.x);
+                right = Mathf.Max(right, p.x);
+                Assert.That(p.z, Is.InRange(8.95f,23.05f));
+                yield return null;
+            }
+        }
+        finally
+        {
+            Time.timeScale = original;
+        }
+        Assert.Less(left, -.9f);
+        Assert.Greater(right, .9f);
+        Assert.AreEqual("Patrol", Get(professor,"CurrentPhase").ToString());
+    }
+
+    [UnityTest]
     public IEnumerator ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace()
     {
         var professor = FindComponent("CampusProfessor");
@@ -835,11 +869,15 @@ public class CampaignPlayModeTests
         Assert.IsTrue(outfit.Length >= 5);
         Assert.IsTrue(outfit.SelectMany(x=>x.sharedMaterials).All(m=>m.shader.name=="EscapeFaculdade/Vigia"));
         Assert.NotNull(outfit.SelectMany(x=>x.sharedMaterials).Single(m=>m.name=="Professor_Mint").GetTexture("_BaseMap"));
+        var face = outfit.SelectMany(x=>x.sharedMaterials).Single(m=>m.name=="Professor_Mint");
+        Assert.AreEqual("ProfessorAbertura", face.GetTexture("_Portrait").name);
+        Assert.AreEqual(1f, face.GetFloat("_Region"));
         Assert.That(GameObject.Find("LegendaProfessor").GetComponent<Renderer>().sharedMaterial.shader.name, Does.EndWith("Overlay"));
         Assert.IsFalse((bool)Get(professor,"SeesPlayer"),"The puzzle room must be a safe area.");
         yield return Travel("lab_entrada","lab_hub","biblioteca_hub","professor_hub","refeitorio_hub");
         professor.transform.position = new Vector3(0,0,24f);
         professor.transform.rotation = Quaternion.Euler(0,180,0);
+        yield return null;
         yield return null;
         Capture("09_professor_corredor.png",new Vector3(.14f,1.56f,21.94f),new Vector3(0,1.04f,24));
         Capture("09_professor_perto.png",new Vector3(.18f,1.56f,23f),new Vector3(0,1.46f,24));
@@ -852,19 +890,30 @@ public class CampaignPlayModeTests
         yield return new WaitForSecondsRealtime(.3f);
         Assert.AreEqual(pausedAt,professor.transform.position);
         Call(menus,"Resume");
-        yield return WaitForProfessor(professor,"Alert",5f);
+        yield return WaitForProfessor(professor,"Alert",8f);
         yield return null;
         Assert.IsTrue(GameObject.Find("Pulso").GetComponent<AudioSource>().isPlaying);
         Assert.That(ProfessorCaption(), Is.Empty);
         Assert.IsFalse(GameObject.Find("Interfone_Laboratorio").GetComponent<AudioSource>().isPlaying);
+        yield return new WaitForSeconds(1f);
+        var facing = gaze.transform.position - professor.transform.position;
+        facing.y = 0;
+        Assert.Greater(Vector3.Dot(professor.transform.forward, facing.normalized), .98f);
+        Capture("09_ameaca.png", gaze.transform.position, professor.transform.position + Vector3.up * 1.45f);
         Capture("09_professor_proxy_alert.png",new Vector3(.25f,1.62f,20.3f),
             professor.transform.position + Vector3.up * .97f);
-        yield return Travel("refeitorio_entrada");
+        yield return WaitForProfessor(professor,"Pursuit",8f);
+        AimAt(GameObject.Find("Node_refeitorio_entrada").transform);
+        yield return new WaitForSecondsRealtime(.35f);
+        Assert.Greater((float)Get(gaze,"DwellProgress"), .05f);
+        professor.transform.position = new Vector3(0,0,23.6f);
+        yield return new WaitForSecondsRealtime(2.9f);
+        Assert.AreEqual("refeitorio_entrada", Get(network,"CurrentNode"));
         yield return WaitForProfessor(professor,"Return",1f);
         Assert.IsFalse((bool)Get(manager,"IsFinished"));
         yield return Travel("refeitorio_hub");
         yield return WaitForProfessor(professor,"Alert",13f);
-        yield return WaitForProfessor(professor,"Pursuit",5f);
+        yield return WaitForProfessor(professor,"Pursuit",8f);
         yield return WaitForProfessor(professor,"Finished",8f);
         Assert.IsTrue((bool)Get(manager,"IsFinished"));
         Assert.IsFalse((bool)Get(manager,"HasWon"));

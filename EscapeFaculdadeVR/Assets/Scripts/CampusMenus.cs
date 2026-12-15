@@ -319,7 +319,7 @@ public class CampusMenus : MonoBehaviour
             default: task="Apresente os cartões no hall"; break;
         }
         if (!opening.Complete)
-            task = opening.WaitingForLight ? "Acenda a luz da sala" : "Ouça o professor";
+            task = opening.WaitingForLight ? "Ligue a lanterna" : "Ouça o professor";
         objective.text=task+"\nCartões: "+manager.CollectedCards+"/"+manager.TotalCardsRequired;
     }
 
