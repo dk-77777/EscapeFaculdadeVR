@@ -30,7 +30,7 @@ public class CampusMenus : MonoBehaviour
     {
         "Errado.",
         "Não. Tenta de novo.",
-        "Essa resposta, eu espero que\nnão tenha vindo de uma IA.",
+        "Essa resposta eu espero que\nnão tenha vindo de uma IA.",
         "Talvez vocês deveriam ter prestado\num pouco mais de atenção nas aulas."
     };
     private int nextRemark;
@@ -60,7 +60,8 @@ public class CampusMenus : MonoBehaviour
 
     public Page CurrentPage { get; private set; }=Page.Home;
     public bool IsPlaying => CurrentPage==Page.Playing;
-    public bool AnnouncementPlaying => speaking != null && speaking.isPlaying;
+    public bool AnnouncementPlaying => opening.Narrating || (speaking != null && speaking.isPlaying);
+    private string pendingNotice;
     public int VolumePercent => volume;
     public string CurrentObjective => objective!=null ? objective.text : "";
 
@@ -137,7 +138,7 @@ public class CampusMenus : MonoBehaviour
         if (!IsPlaying || manager.IsFinished) return;
         if (!heardHall && node == "lab_hub" && manager.CollectedCards == 0)
         {
-            heardHall = TryRadio(emptyHallLine, "Corredores vazios, luzes apagadas...\nNinguém por perto pra ajudar.");
+            heardHall = TryRadio(emptyHallLine, "Corredores vazios, luzes apagadas...\nNenhuma pessoa por perto para ajudar.");
         }
         if (node == "lab_hub" && manager.CollectedCards == 1 && !leftLab)
         {
@@ -154,14 +155,20 @@ public class CampusMenus : MonoBehaviour
     public void OnCardCollected()
     {
         RefreshObjective();
-        HideCaption();
         string next = manager.CollectedCards switch
         {
             1 => "Biblioteca",
             2 => "Sala do professor",
             _ => "Terminal no hall"
         };
-        ShowCaption($"Cartão {manager.CollectedCards}/3  ·  {next}", 2.6f);
+        string message = $"Cartão {manager.CollectedCards}/3  ·  {next}";
+        if (AnnouncementPlaying && speaking != professorRadio)
+        {
+            pendingNotice = message;
+            return;
+        }
+        HideCaption();
+        ShowCaption(message, 2.6f);
     }
 
     public void OnInitialDoorOpened()
@@ -194,6 +201,7 @@ public class CampusMenus : MonoBehaviour
 
     public void EnterOutcome()
     {
+        pendingNotice = null;
         CurrentPage=Page.Outcome;
         opening.SetMenuVisible(true);
         ReleasePause();
@@ -217,8 +225,15 @@ public class CampusMenus : MonoBehaviour
             else if (CurrentPage == Page.Pause) Resume();
         }
 #endif
-        if (showCaptionUntil>0f && Time.time>=showCaptionUntil)
+        if (showCaptionUntil>0f && Time.time>=showCaptionUntil && !AnnouncementPlaying)
+        {
             HideCaption();
+            if (pendingNotice != null)
+            {
+                ShowCaption(pendingNotice, 2.6f);
+                pendingNotice = null;
+            }
+        }
         if (!warnedOnce && IsPlaying && opening.Complete && !initialOpened && !manager.IsFinished)
         {
             timeInRoom += Time.deltaTime;

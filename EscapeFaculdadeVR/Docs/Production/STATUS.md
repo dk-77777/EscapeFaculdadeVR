@@ -1,5 +1,9 @@
 # Estado de produção
 
+## [Beta.12](BETA_12_RELATORIO.md) · 15/12/2026
+
+VALIDADO EDITOR nos sete testes. Abertura, rádio e interfones usam as gravações de Gustavo com ambiente incorporado e trava em fonte separada. Beta.13, ambientes. PENDENTE som em fones e alto-falante físico, estéreo e desempenho no celular.
+
 ## [Beta.11](BETA_11_RELATORIO.md) · 15/12/2026
 
 VALIDADO EDITOR. A mira padrão usa 1,2 s em dígitos e DEL, 1,5 s em objetos, OK e TP, 2 s na fuga, 2,5 s na pausa e 3 s no menu. A opção clássica conserva 3 s. Beta.12, voz e ambiente. PENDENTE no visor físico, inclusive conforto e atualização com preferências salvas.

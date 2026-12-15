@@ -203,6 +203,16 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
         yield return new WaitForSeconds(1.6f);
         Assert.IsTrue(professor.enabled);
+        float peak = 0;
+        var samples = new float[2048];
+        for (int i=0; i<14; i++)
+        {
+            AudioListener.GetOutputData(samples, 0);
+            peak = Mathf.Max(peak,samples.Max(x=>Mathf.Abs(x)));
+            yield return null;
+        }
+        Debug.Log($"QA_MIX peak={peak:F5}");
+        Assert.Less(peak,1f);
         Assert.IsTrue(speaker.isPlaying);
         Assert.That(ProfessorCaption(), Does.Contain("Então, vocês realmente acharam"));
         var ring = FindComponent("ReticleFeedback").GetComponent<Renderer>();
@@ -241,6 +251,10 @@ public class CampaignPlayModeTests
         gaze.transform.rotation = Quaternion.identity;
         yield return new WaitForSeconds(.35f);
         Capture("09_sala.png",origin,forward);
+        string prefix = System.Environment.GetEnvironmentVariable("ESCAPE_TEST_EVIDENCE_PREFIX") ?? "12";
+        VerticalSliceTests.Capture(prefix+"_sem_depth.png",origin,forward,false);
+        Assert.IsFalse(speaker.GetComponent<AudioReverbFilter>().enabled);
+        Assert.AreEqual("Voz",speaker.outputAudioMixerGroup.name);
         Assert.IsFalse(lightSwitch.GetComponent<Collider>().enabled);
         yield return Travel("painel","start");
         Assert.IsFalse(speaker.isPlaying);
@@ -915,6 +929,32 @@ public class CampaignPlayModeTests
         Assert.IsNull(GameObject.Find("Professor_Proxy"));
         Assert.IsFalse(GameObject.Find("Pulso").GetComponent<AudioSource>().isPlaying);
         Assert.IsFalse(GameObject.Find("Pursuit").GetComponent<AudioSource>().isPlaying);
+    }
+
+    [UnityTest]
+    public IEnumerator CampusSoundsRespectSeedAndPause()
+    {
+        var night = FindComponent("CampusAtmosphere");
+        var cue = night.GetType().GetMethod("Cue");
+        string[] route = { "entrada", "lab_entrada", "biblioteca_hub", "professor_hub", "hall" };
+        int[] Sequence(int seed) => route.Select(id=>(int)cue.Invoke(null,new object[]{seed,id,1})).ToArray();
+        CollectionAssert.AreEqual(Sequence(1204),Sequence((int)Get(night,"Seed")));
+        CollectionAssert.AreNotEqual(Sequence(1204),Sequence(1205));
+        var menus = FindComponent("CampusMenus");
+        gaze.transform.rotation = Quaternion.identity;
+        Call(menus,"OpenPause");
+        Call(night,"Arrive","lab_entrada");
+        yield return null;
+        Assert.AreEqual(0,Get(night,"Played"));
+        Call(menus,"Resume");
+        yield return null;
+        yield return null;
+        Assert.AreEqual(1,Get(night,"Played"));
+        Assert.AreEqual("Rele",Get(night,"LastCue"));
+        Call(night,"Arrive","hall");
+        yield return null;
+        Assert.AreEqual(1,Get(night,"Played"));
+        AssertNoPatrol();
     }
 
     [UnityTest]

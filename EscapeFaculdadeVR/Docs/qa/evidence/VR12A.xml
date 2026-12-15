@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 03:09:31Z" end-time="2026-12-15 03:12:36Z" duration="184,9869879">
+  <test-suite type="TestSuite" id="1034" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-15 03:09:31Z" end-time="2026-12-15 03:12:36Z" duration="184.986988" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1030" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-15 03:09:32Z" end-time="2026-12-15 03:12:36Z" duration="184.971757" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21616" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-15 03:09:32Z" end-time="2026-12-15 03:12:16Z" duration="164.887271" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1013" name="AmbienceFollowsTravelAndStopsForPause" fullname="CampaignPlayModeTests.AmbienceFollowsTravelAndStopsForPause" methodname="AmbienceFollowsTravelAndStopsForPause" classname="CampaignPlayModeTests" runstate="Runnable" seed="829144133" result="Passed" start-time="2026-12-15 03:09:32Z" end-time="2026-12-15 03:09:50Z" duration="18.163146" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+]]></output>
+        </test-case>
+        <test-case id="1012" name="CampaignRequiresDistinctCardsAndCompletesThroughGaze" fullname="CampaignPlayModeTests.CampaignRequiresDistinctCardsAndCompletesThroughGaze" methodname="CampaignRequiresDistinctCardsAndCompletesThroughGaze" classname="CampaignPlayModeTests" runstate="Runnable" seed="10257839" result="Passed" start-time="2026-12-15 03:09:50Z" end-time="2026-12-15 03:10:21Z" duration="31.088545" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1017" name="CampusSoundsRespectSeedAndPause" fullname="CampaignPlayModeTests.CampusSoundsRespectSeedAndPause" methodname="CampusSoundsRespectSeedAndPause" classname="CampaignPlayModeTests" runstate="Runnable" seed="775588358" result="Passed" start-time="2026-12-15 03:10:21Z" end-time="2026-12-15 03:10:38Z" duration="16.785209" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1018" name="FirstCardLeavesCorridorClearEvenWhenStationary" fullname="CampaignPlayModeTests.FirstCardLeavesCorridorClearEvenWhenStationary" methodname="FirstCardLeavesCorridorClearEvenWhenStationary" classname="CampaignPlayModeTests" runstate="Runnable" seed="437573774" result="Passed" start-time="2026-12-15 03:10:38Z" end-time="2026-12-15 03:11:15Z" duration="37.918429" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="ProfessorOpensOnceAndResumesAfterPause" fullname="CampaignPlayModeTests.ProfessorOpensOnceAndResumesAfterPause" methodname="ProfessorOpensOnceAndResumesAfterPause" classname="CampaignPlayModeTests" runstate="Runnable" seed="954944157" result="Passed" start-time="2026-12-15 03:11:15Z" end-time="2026-12-15 03:11:37Z" duration="21.865826" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[QA_MIX peak=0,09135
+]]></output>
+        </test-case>
+        <test-case id="1011" name="WrongCodesPlayRadioAndPauseWithTheGame" fullname="CampaignPlayModeTests.WrongCodesPlayRadioAndPauseWithTheGame" methodname="WrongCodesPlayRadioAndPauseWithTheGame" classname="CampaignPlayModeTests" runstate="Runnable" seed="1916734281" result="Passed" start-time="2026-12-15 03:11:37Z" end-time="2026-12-15 03:12:16Z" duration="39.040976" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1022" name="CampusNavigationTests" fullname="CampusNavigationTests" classname="CampusNavigationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-15 03:12:16Z" end-time="2026-12-15 03:12:36Z" duration="20.078261" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1023" name="EveryAreaHasVisibleSafeRoutesAndReturn" fullname="CampusNavigationTests.EveryAreaHasVisibleSafeRoutesAndReturn" methodname="EveryAreaHasVisibleSafeRoutesAndReturn" classname="CampusNavigationTests" runstate="Runnable" seed="1068035459" result="Passed" start-time="2026-12-15 03:12:16Z" end-time="2026-12-15 03:12:36Z" duration="20.072652" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[QA_ROUTE n=261 avgMs=5,32 p95Ms=6,29 tris=0 draws=0 unityMB=939 gpu=NVIDIA GeForce RTX 3050
+Saving results to: AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

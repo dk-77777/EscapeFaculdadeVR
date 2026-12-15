@@ -270,7 +270,7 @@ public class VerticalSliceTests
 
     private static MonoBehaviour Find(string name)
     {
-        return Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Single(x => x.GetType().Name == name);
+        return Object.FindObjectsByType<MonoBehaviour>().Single(x => x.GetType().Name == name);
     }
 
     private static MonoBehaviour Target(GameObject obj, string name)
@@ -293,7 +293,7 @@ public class VerticalSliceTests
         return target.GetType().GetMethod(name).Invoke(target, args);
     }
 
-    public static void Capture(string name, Vector3 position, Vector3 lookAt)
+    public static void Capture(string name, Vector3 position, Vector3 lookAt, bool depth = true)
     {
         string prefix = System.Environment.GetEnvironmentVariable("ESCAPE_TEST_EVIDENCE_PREFIX");
         if (!string.IsNullOrEmpty(prefix) && name.StartsWith("03_")) name = prefix + "_regression_" + name;
@@ -302,7 +302,7 @@ public class VerticalSliceTests
         var obj = new GameObject("Temporary validation camera");
         var camera = obj.AddComponent<Camera>();
         var data = obj.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
-        data.requiresDepthTexture = true;
+        data.requiresDepthTexture = depth;
         camera.transform.position = position;
         camera.transform.LookAt(lookAt);
         camera.nearClipPlane = 0.05f;

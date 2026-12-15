@@ -26,6 +26,8 @@ public class ClassroomOpening : MonoBehaviour
     private bool paused;
     private float danger;
     private AudioSource impact;
+    private AudioSource mechanism;
+    public bool Narrating => voice != null && voice.isPlaying;
     public bool IsPowerCutPlaying => impact != null && impact.isPlaying;
     private static readonly int NightId = Shader.PropertyToID("_Night");
     public bool Complete => stage == Stage.Complete;
@@ -50,7 +52,7 @@ public class ClassroomOpening : MonoBehaviour
         danger = Mathf.MoveTowards(danger, alert ? 1f : 0f, Time.deltaTime * 1.4f);
         bool gentle = lighting.ReduceLightingChanges;
         float pulse = gentle ? 1f : 1f + Mathf.Sin(Time.time * 1.18f) * .025f;
-        properties.SetVector(NightId, new Vector4(1f, danger * (gentle ? .45f : .85f), pulse, 0));
+        properties.SetVector(NightId, new Vector4(1f, danger * (gentle ? .45f : .85f), pulse, Complete && !paused ? 1 : 0));
         veil.SetPropertyBlock(properties);
     }
 
@@ -60,6 +62,8 @@ public class ClassroomOpening : MonoBehaviour
         gaze = eye.GetComponent<VRGazeInteractor>();
         eye.GetUniversalAdditionalCameraData().requiresDepthTexture = true;
         properties ??= new MaterialPropertyBlock();
+        mechanism = gameObject.AddComponent<AudioSource>();
+        mechanism.playOnAwake = false;
         impact = gameObject.AddComponent<AudioSource>();
         impact.playOnAwake = false;
         impact.clip = powerCut;
@@ -80,7 +84,7 @@ public class ClassroomOpening : MonoBehaviour
         if (stage != Stage.Ready) return;
         stage = Stage.Entrance;
         SetDarkness(0f);
-        voice.PlayOneShot(latch, .65f);
+        mechanism.PlayOneShot(latch, .65f);
     }
 
     public void SetMenuVisible(bool visible)
@@ -90,6 +94,7 @@ public class ClassroomOpening : MonoBehaviour
         {
             voice.Pause();
             impact?.Pause();
+            mechanism?.Pause();
             professor.enabled = false;
             SetDarkness(.98f);
         }
@@ -97,6 +102,7 @@ public class ClassroomOpening : MonoBehaviour
         {
             voice.UnPause();
             impact?.UnPause();
+            mechanism?.UnPause();
             professor.enabled = stage == Stage.Accusation || stage == Stage.Challenge;
             if (Complete || stage == Stage.Entrance) SetDarkness(0f);
         }
@@ -108,7 +114,7 @@ public class ClassroomOpening : MonoBehaviour
         if (paused || !WaitingForLight) return;
         SetSwitchEnabled(false);
         rocker.localRotation = Quaternion.Euler(-14f, 0, 0);
-        voice.PlayOneShot(latch, .54f);
+        mechanism.PlayOneShot(latch, .54f);
         caption.text = "";
         stage = Stage.Restoring;
         elapsed = 0;
@@ -144,7 +150,7 @@ public class ClassroomOpening : MonoBehaviour
                 {
                     professor.enabled = false;
                     caption.text = "";
-                    voice.PlayOneShot(latch, .8f);
+                    mechanism.PlayOneShot(latch, .8f);
                     if (powerCut != null) impact.Play();
                     stage = Stage.Blackout;
                     elapsed = 0;

@@ -65,9 +65,22 @@ public class CampusNavigationTests
             "professor_hub", "professor_entrada", "professor_puzzle", "professor_entrada", "professor_hub",
             "refeitorio_hub", "refeitorio_entrada", "refeitorio_meio", "refeitorio_entrada", "refeitorio_hub", "hall",
             "refeitorio_hub", "professor_hub", "biblioteca_hub", "lab_hub", "entrada", "painel", "start" };
+        var timings = new List<float>();
+        using var draws = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Draw Calls Count");
+        using var triangles = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Triangles Count");
+        long calls = 0, tris = 0;
         foreach (string id in route)
         {
             yield return Travel(id);
+            gaze.transform.rotation = Quaternion.identity;
+            for (int n = 0; n < 12; n++)
+            {
+                yield return null;
+                if (n < 3) continue;
+                timings.Add(Time.unscaledDeltaTime * 1000);
+                if (draws.Valid) calls += draws.LastValue;
+                if (triangles.Valid) tris += triangles.LastValue;
+            }
             bool firstVisit = visited.Add(id);
             if (firstVisit && id == "professor_hub")
                 VerticalSliceTests.Capture(evidencePrefix+"_armarios.png", gaze.transform.position, new Vector3(1.3f, 1.27f, 21.24f));
@@ -81,6 +94,8 @@ public class CampusNavigationTests
             if (id == "refeitorio_meio") VerticalSliceTests.Capture(evidencePrefix+"_refeitorio.png", new Vector3(3f, 1.6f, 22.5f), new Vector3(10f, 1.2f, 22.5f));
             if (id == "hall") VerticalSliceTests.Capture(evidencePrefix+"_saida.png", player.position, new Vector3(0f, 1.5f, 30f));
         }
+        timings.Sort();
+        Debug.Log($"QA_ROUTE n={timings.Count} avgMs={timings.Average():F2} p95Ms={timings[(int)(timings.Count*.95f)]:F2} tris={tris/timings.Count} draws={calls/timings.Count} unityMB={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576} gpu={SystemInfo.graphicsDeviceName}");
         Assert.AreEqual(Points().Length, visited.Count, "Every defined node must be visited.");
         Assert.AreEqual("start", Property(network, "CurrentNode"));
         Assert.AreEqual(0, Property(Find("GameManager"), "CollectedCards"), "Art proxies must not grant cards.");

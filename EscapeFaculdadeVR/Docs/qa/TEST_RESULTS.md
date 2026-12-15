@@ -1,5 +1,9 @@
 # Resultados de teste
 
+## [Beta.12](../Production/BETA_12_RELATORIO.md) · 15/12/2026
+
+VR12A.xml passou 7/7. Erros sucessivos, pausa, retomada, abertura, vitória e reinício, corredor seguro, 16 nós, semente igual e diferente. Pico parcial da mistura na abertura 0,09135, sem saturação na amostra. Não cobre a mistura inteira. Capturas VR12A_sala e sem_depth mostram leitura do quadro nas duas configurações. RTX 3050, 261 quadros, média 5,32 ms, p95 6,29 ms, memória Unity 939 MiB. Contadores de desenhos e triângulos retornaram zero em lote e não são válidos. OpenXR desktop indisponível.
+
 ## [Beta.11](../Production/BETA_11_RELATORIO.md) · 15/12/2026
 
 VR11A.xml registrou 5/7, incluindo persistência após recarregar, 50 pausas, DEL, foco prolongado e troca de alvo. VR11B.xml passou 4/4 na repetição e nos testes de alcance e obstáculos. Na mesma rota sem atalhos, 47 confirmações até a fuga custaram 68 s no padrão contra 141 s no clássico. Os roteiros duraram 116,37 s e 190,05 s com esperas técnicas e reinício. A referência beta.10 durou 190,85 s. Sem duplicações observadas. Evidências em Docs/qa/evidence/VR11*.
