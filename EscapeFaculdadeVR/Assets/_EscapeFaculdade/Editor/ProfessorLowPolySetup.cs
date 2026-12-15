@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace EscapeFaculdade.EditorTools
@@ -13,7 +12,7 @@ namespace EscapeFaculdade.EditorTools
         private const string Fbx = Art + "/Professor_Referencia.fbx";
         private const string Prefab = "Assets/_EscapeFaculdade/Prefabs/ProfessorProvisorio.prefab";
 
-        [MenuItem("Escape Faculdade/Arte/Instalar professor low poly")]
+        [MenuItem("Escape Faculdade/Arte/Atualizar prefab do professor low poly")]
         public static void Run()
         {
             var importer = (ModelImporter)AssetImporter.GetAtPath(Fbx);
@@ -93,11 +92,11 @@ namespace EscapeFaculdade.EditorTools
             }
 
             AssetDatabase.SaveAssets();
-            var scene = EditorSceneManager.OpenScene(CampusIntegrationSetup.ScenePath);
-            var agent = scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<CampusProfessor>(true)).Single();
-            if (agent.GetComponentInChildren<ProfessorGait>(true) == null)
-                throw new InvalidOperationException("A cena Game não recebeu o novo modelo pelo prefab.");
-            Debug.Log("PROFESSOR_GAME_SCENE_OK");
+            // The archived model is not part of the playable campaign.
+            var saved = AssetDatabase.LoadAssetAtPath<GameObject>(Prefab);
+            if (saved == null || saved.GetComponentInChildren<ProfessorGait>(true) == null)
+                throw new InvalidOperationException("O prefab não recebeu o novo modelo.");
+            Debug.Log("PROFESSOR_PREFAB_OK");
         }
 
         private static void BindPair(SerializedObject data, string property, string bone, Transform[] skeleton)

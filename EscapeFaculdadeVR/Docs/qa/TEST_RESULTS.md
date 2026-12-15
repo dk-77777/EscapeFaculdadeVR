@@ -1,5 +1,15 @@
 # Resultados de teste
 
+## Beta.10 · campanha sem perseguição
+
+A [rodada no Editor](evidence/qa10-campanha.xml) passou nos quatro testes de Play Mode. A campanha por olhar chegou à [vitória](evidence/qa10-fuga.png) e reiniciou em 190,85 s. O teste de progressão alternativa verificou os pré-requisitos dos cartões. O teste de abertura confirmou o retrato e o áudio. Após corrigir os acentos das legendas, a [repetição da abertura](evidence/qa10-abertura.xml) passou e a [nova captura](evidence/qa10-aparicao.png) confirmou a primeira frase.
+
+Após a primeira coleta, o teste permaneceu 16 s no [corredor de acesso ao hall](evidence/qa10-corredor_livre.png). A cada segundo conferiu a ausência dos componentes de patrulha e do antigo personagem provisório ativo, a continuidade do suspense, o silêncio dos canais de perseguição e a ausência de derrota. O jogador seguiu até o hall e voltou pelo retículo.
+
+O [build Android](../Production/Evidence/entrega-1.0.0-beta.10-build.json) terminou sem erros, com 350 avisos, principalmente de shaders do pacote de inferência. A [configuração XR](../Production/Evidence/entrega-1.0.0-beta.10-validacao-xr.json) usa Cardboard, uma câmera e um ouvinte, com aviso da amostra opcional de mãos. O APK de código 11 contém as bibliotecas ARMv7 e ARM64 e as legendas da abertura com os acentos corrigidos. Assinatura v2, alinhamento, CRC e cópia em Downloads verificados. O ADB não listou aparelho. A renderização estéreo e os sensores ainda precisam de validação no visor.
+
+SHA-256 do APK de 88.172.079 bytes `DDF7F625BC60719103D17E187926D468802B368302839FEBB542439FBA821648`.
+
 ## Beta.9 · 14 de dezembro de 2026
 
 Testes direcionados em Play Mode pelo Unity Test Framework, no Unity 6000.6.7f1. O Unity MCP estava indisponível. A campanha foi exercitada em `Game.unity`, com retículo e câmera do Editor. A suíte integral da beta.8 permanece como histórico.

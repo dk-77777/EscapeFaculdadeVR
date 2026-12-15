@@ -26,7 +26,7 @@ public class CampaignPlayModeTests
         manager=FindComponent("GameManager");
         network=FindComponent("TeleportNetwork");
         if (TestContext.CurrentContext.Test.MethodName != nameof(ProfessorOpensOnceAndResumesAfterPause)
-            && TestContext.CurrentContext.Test.MethodName != nameof(ActiveHuntFromStartToVictoryByGazeOnly)
+            && TestContext.CurrentContext.Test.MethodName != nameof(UninterruptedCampaignFromStartToVictoryByGazeOnly)
             && TestContext.CurrentContext.Test.MethodName != nameof(ThreeSecondsWithoutClicksMovesTypesAndPauses))
             yield return MenuTestAccess.DismissIntro(gaze);
     }
@@ -162,7 +162,7 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(1.6f);
         Assert.IsTrue(professor.enabled);
         Assert.IsTrue(speaker.isPlaying);
-        Assert.That(ProfessorCaption(), Does.Contain("acharam"));
+        Assert.That(ProfessorCaption(), Does.Contain("Então, vocês realmente acharam"));
         var ring = FindComponent("ReticleFeedback").GetComponent<Renderer>();
         Assert.IsTrue(ring.forceRenderingOff, "The idle pointer must not cover the portrait.");
         Capture("09_aparicao.png",origin,forward);
@@ -214,7 +214,7 @@ public class CampaignPlayModeTests
         yield return MenuTestAccess.Click(FindComponent("VRGazeInteractor"),"Menu_Iniciar");
         yield return new WaitForSeconds(1.4f);
         Assert.IsTrue(GameObject.Find("Professor_Abertura").GetComponent<Renderer>().enabled);
-        Assert.That(ProfessorCaption(),Does.Contain("acharam"));
+        Assert.That(ProfessorCaption(),Does.Contain("Então, vocês realmente acharam"));
     }
 
     [UnityTest]
@@ -371,9 +371,8 @@ public class CampaignPlayModeTests
     }
 
     [UnityTest, Timeout(300000)]
-    public IEnumerator ActiveHuntFromStartToVictoryByGazeOnly()
+    public IEnumerator UninterruptedCampaignFromStartToVictoryByGazeOnly()
     {
-        var professor = FindComponent("CampusProfessor");
         var opening = FindComponent("ClassroomOpening");
         yield return Hold(GameObject.Find("Menu_Iniciar").transform);
         gaze.transform.rotation = Quaternion.identity;
@@ -394,7 +393,7 @@ public class CampaignPlayModeTests
         yield return new WaitForSeconds(.6f);
         yield return Hold(GameObject.Find("Cartao_LAB").transform);
         Assert.AreEqual(1,Get(manager,"CollectedCards"));
-        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
+        AssertNoPatrol();
 
         yield return LookRoute("lab_entrada","lab_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
         yield return LookCode("Keypad_Biblioteca","7529");
@@ -410,7 +409,7 @@ public class CampaignPlayModeTests
         yield return Hold(lastCard);
         Assert.IsTrue((bool)Get(manager,"HasAllCards"));
         yield return LookRoute("professor_entrada","professor_hub","refeitorio_hub","hall");
-        Assert.IsFalse((bool)Get(professor,"SeesPlayer"));
+        AssertNoPatrol();
         yield return new WaitForSecondsRealtime(7f);
         Assert.IsFalse((bool)Get(manager,"IsFinished"));
         yield return Hold(GameObject.Find("TerminalSaida").transform);
@@ -419,7 +418,7 @@ public class CampaignPlayModeTests
         yield return Hold(confirmation.transform);
         Assert.AreEqual("Ignore Raycast", LayerMask.LayerToName(confirmation.layer));
         Assert.IsTrue((bool)Get(manager,"HasWon"));
-        Assert.AreEqual("Finished",Get(professor,"CurrentPhase").ToString());
+        AssertNoPatrol();
         Assert.IsNull(GameObject.Find("Confirmar_Fuga"));
         Capture("09_fuga.png",gaze.transform.position,GameObject.Find("CampaignOutcome").transform.position);
         yield return Hold(GameObject.Find("Reiniciar").transform);
@@ -503,8 +502,6 @@ public class CampaignPlayModeTests
     [UnityTest]
     public IEnumerator CampaignRequiresDistinctCardsAndCompletesThroughGaze()
     {
-        var professor = FindComponent("CampusProfessor");
-        Call(professor,"SetHuntEnabled",false);
         Assert.AreEqual(0,Get(manager,"CollectedCards"));
         Call(manager,"CollectCard");
         Assert.AreEqual(0,Get(manager,"CollectedCards"),"Anonymous legacy calls must not grant campaign cards.");
@@ -650,7 +647,7 @@ public class CampaignPlayModeTests
         Assert.IsTrue(exitSpeaker.isPlaying);
         Assert.Greater(exitSpeaker.time, 1f);
         Assert.IsFalse((bool)Get(FindComponent("CampusSound"),"LoopsRunning"));
-        Assert.AreEqual("Finished",Get(professor,"CurrentPhase").ToString());
+        AssertNoPatrol();
         Assert.IsFalse((bool)Get(Component("Node_refeitorio_hub","VRTeleportPoint"),"IsAvailable"));
         var panel=GameObject.Find("CampaignOutcome");
         Assert.NotNull(panel);
@@ -729,7 +726,7 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(Component("Door_01","DoorController"),"IsOpen"));
         Assert.IsFalse((bool)Get(Component("Door_Exit_Proxy","DoorController"),"IsOpen"));
         Assert.IsFalse(Solved("Keypad_Lab"));
-        Assert.AreEqual("Inactive",Get(FindComponent("CampusProfessor"),"CurrentPhase").ToString());
+        AssertNoPatrol();
     }
 
     [UnityTest]
@@ -737,8 +734,6 @@ public class CampaignPlayModeTests
     {
         var menu = FindComponent("CampusMenus");
         var sound = FindComponent("CampusSound");
-        var professor = FindComponent("CampusProfessor");
-        Call(professor, "SetHuntEnabled", false);
 
         yield return Travel("painel");
         yield return EnterCode("Keypad_01", "4362");
@@ -825,138 +820,39 @@ public class CampaignPlayModeTests
         yield return Travel("entrada");
     }
 
-    [UnityTest]
-    public IEnumerator PatrolVisitsBothSidesAndLeavesTheExitFree()
+    private static void AssertNoPatrol()
     {
-        var professor = FindComponent("CampusProfessor");
-        Assert.IsTrue((bool)Call(manager,"TryCollectCard","LAB"));
-        float original = Time.timeScale;
-        float left = 0f, right = 0f;
-        try
-        {
-            Time.timeScale = 5f;
-            float until = Time.time + 60f;
-            while (Time.time < until)
-            {
-                Vector3 p = professor.transform.position;
-                left = Mathf.Min(left, p.x);
-                right = Mathf.Max(right, p.x);
-                Assert.That(p.z, Is.InRange(8.95f,23.05f));
-                yield return null;
-            }
-        }
-        finally
-        {
-            Time.timeScale = original;
-        }
-        Assert.Less(left, -.9f);
-        Assert.Greater(right, .9f);
-        Assert.AreEqual("Patrol", Get(professor,"CurrentPhase").ToString());
+        var agents = Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include)
+            .Where(x => x != null && (x.GetType().Name == "CampusProfessor" ||
+                x.GetType().Name == "ProfessorChaseSimple" || x.GetType().Name == "ProfessorGait"));
+        Assert.IsEmpty(agents, "The campaign must not contain a physical pursuer.");
+        Assert.IsNull(GameObject.Find("Professor_Proxy"));
+        Assert.IsFalse(GameObject.Find("Pulso").GetComponent<AudioSource>().isPlaying);
+        Assert.IsFalse(GameObject.Find("Pursuit").GetComponent<AudioSource>().isPlaying);
     }
 
     [UnityTest]
-    public IEnumerator ProfessorWarnsRespectsSafeRoomsAndCanCatchAfterGrace()
+    public IEnumerator FirstCardLeavesCorridorClearEvenWhenStationary()
     {
-        var professor = FindComponent("CampusProfessor");
-        Assert.AreEqual("Inactive",Get(professor,"CurrentPhase").ToString());
         yield return Travel("painel");
         yield return EnterCode("Keypad_01","4362");
         yield return new WaitForSeconds(.8f);
         yield return Travel("entrada","lab_hub","lab_entrada","lab_puzzle");
         Assert.IsTrue((bool)Call(manager,"TryCollectCard","LAB"));
-        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
-        var outfit = professor.GetComponentsInChildren<SkinnedMeshRenderer>();
-        Assert.IsTrue(outfit.Length >= 5);
-        Assert.IsTrue(outfit.SelectMany(x=>x.sharedMaterials).All(m=>m.shader.name=="EscapeFaculdade/Vigia"));
-        Assert.NotNull(outfit.SelectMany(x=>x.sharedMaterials).Single(m=>m.name=="Professor_Mint").GetTexture("_BaseMap"));
-        var face = outfit.SelectMany(x=>x.sharedMaterials).Single(m=>m.name=="Professor_Mint");
-        Assert.AreEqual("ProfessorAbertura", face.GetTexture("_Portrait").name);
-        Assert.AreEqual(1f, face.GetFloat("_Region"));
-        Assert.That(GameObject.Find("LegendaProfessor").GetComponent<Renderer>().sharedMaterial.shader.name, Does.EndWith("Overlay"));
-        Assert.IsFalse((bool)Get(professor,"SeesPlayer"),"The puzzle room must be a safe area.");
         yield return Travel("lab_entrada","lab_hub","biblioteca_hub","professor_hub","refeitorio_hub");
-        professor.transform.position = new Vector3(0,0,24f);
-        professor.transform.rotation = Quaternion.Euler(0,180,0);
-        yield return null;
-        yield return null;
-        Capture("09_professor_corredor.png",new Vector3(.14f,1.56f,21.94f),new Vector3(0,1.04f,24));
-        Capture("09_professor_perto.png",new Vector3(.18f,1.56f,23f),new Vector3(0,1.46f,24));
-        Assert.AreEqual("Patrol",Get(professor,"CurrentPhase").ToString());
-        Assert.IsFalse((bool)Get(manager,"IsFinished"),"A nearby professor cannot defeat the player on arrival.");
-
-        var menus = FindComponent("CampusMenus");
-        Call(menus,"OpenPause");
-        Vector3 pausedAt = professor.transform.position;
-        yield return new WaitForSecondsRealtime(.3f);
-        Assert.AreEqual(pausedAt,professor.transform.position);
-        Call(menus,"Resume");
-        yield return WaitForProfessor(professor,"Alert",8f);
-        yield return null;
-        Assert.IsTrue(GameObject.Find("Pulso").GetComponent<AudioSource>().isPlaying);
-        Assert.That(ProfessorCaption(), Is.Empty);
-        Assert.IsFalse(GameObject.Find("Interfone_Laboratorio").GetComponent<AudioSource>().isPlaying);
-        yield return new WaitForSeconds(1f);
-        var facing = gaze.transform.position - professor.transform.position;
-        facing.y = 0;
-        Assert.Greater(Vector3.Dot(professor.transform.forward, facing.normalized), .98f);
-        Capture("09_ameaca.png", gaze.transform.position, professor.transform.position + Vector3.up * 1.45f);
-        Capture("09_professor_proxy_alert.png",new Vector3(.25f,1.62f,20.3f),
-            professor.transform.position + Vector3.up * .97f);
-        yield return WaitForProfessor(professor,"Pursuit",8f);
-        AimAt(GameObject.Find("Node_refeitorio_entrada").transform);
-        yield return new WaitForSecondsRealtime(.35f);
-        Assert.Greater((float)Get(gaze,"DwellProgress"), .05f);
-        professor.transform.position = new Vector3(0,0,23.6f);
-        yield return new WaitForSecondsRealtime(2.9f);
-        Assert.AreEqual("refeitorio_entrada", Get(network,"CurrentNode"));
-        yield return WaitForProfessor(professor,"Return",1f);
-        Assert.IsFalse((bool)Get(manager,"IsFinished"));
-        yield return Travel("refeitorio_hub");
-        yield return WaitForProfessor(professor,"Alert",13f);
-        yield return WaitForProfessor(professor,"Pursuit",8f);
-        yield return WaitForProfessor(professor,"Finished",8f);
-        Assert.IsTrue((bool)Get(manager,"IsFinished"));
-        Assert.IsFalse((bool)Get(manager,"HasWon"));
-        Assert.IsFalse(professor.transform.Find("ModeloSubstituivel").gameObject.activeSelf);
-        yield return Click(GameObject.Find("Reiniciar"));
-        yield return null;
-        AssertReset();
-    }
-
-    [UnityTest]
-    public IEnumerator ProfessorSightIsBlockedByClosedDoorAndDynamicWall()
-    {
-        var professor = FindComponent("CampusProfessor");
-        var door = Component("Door_Exit_Proxy","DoorController");
-        professor.transform.position = new Vector3(0,0,28f);
-        var beyondDoor = new Vector3(0,1.45f,31.25f);
-        Physics.SyncTransforms();
-        Assert.IsFalse((bool)Call(professor,"HasClearSight",beyondDoor));
-        Call(door,"Open");
-        yield return new WaitForSeconds(.85f);
-        Physics.SyncTransforms();
-        Assert.IsTrue((bool)Call(professor,"HasClearSight",beyondDoor));
-        var obstacle = GameObject.CreatePrimitive(PrimitiveType.Cube);
-        try
+        gaze.transform.rotation = Quaternion.identity;
+        // Exceed the old arrival grace and warning windows without aiming at a TP.
+        for (int i = 0; i < 16; i++)
         {
-            obstacle.transform.position = new Vector3(0,1.4f,29.2f);
-            obstacle.transform.localScale = new Vector3(2f,2.6f,.12f);
-            Physics.SyncTransforms();
-            Assert.IsFalse((bool)Call(professor,"HasClearSight",beyondDoor));
+            yield return new WaitForSeconds(1f);
+            AssertNoPatrol();
+            Assert.AreEqual("refeitorio_hub",Get(network,"CurrentNode"));
+            Assert.IsFalse((bool)Get(manager,"IsFinished"));
+            Assert.AreEqual("Suspense",Get(FindComponent("CampusLighting"),"CurrentMood").ToString());
         }
-        finally
-        {
-            Object.Destroy(obstacle);
-        }
-    }
-
-    private static IEnumerator WaitForProfessor(MonoBehaviour professor,string phase,float seconds)
-    {
-        float deadline = Time.realtimeSinceStartup + seconds;
-        while (Get(professor,"CurrentPhase").ToString() != phase && Time.realtimeSinceStartup < deadline)
-            yield return null;
-        Assert.AreEqual(phase,Get(professor,"CurrentPhase").ToString(),
-            "Professor stopped at "+professor.transform.position);
+        Capture("09_corredor_livre.png", gaze.transform.position, gaze.transform.position + Vector3.forward);
+        yield return LookRoute("hall","refeitorio_hub");
+        AssertNoPatrol();
     }
 
     [UnityTest]

@@ -115,17 +115,17 @@ public class ClassroomOpening : MonoBehaviour
                 break;
             case Stage.Accusation:
                 SetDarkness(Mathf.Lerp(.90f,.98f,Mathf.SmoothStep(0,1,elapsed / .52f)));
-                if (elapsed < 2.45f) caption.text = "EntÃ£o, vocÃªs realmente acharam";
-                else if (elapsed < 5.22f) caption.text = "que podiam usar inteligÃªncia artificial\npara fazer o trabalho";
-                else caption.text = "e que ninguÃ©m perceberia?";
+                if (elapsed < 2.45f) caption.text = "Então, vocês realmente acharam";
+                else if (elapsed < 5.22f) caption.text = "que podiam usar inteligência artificial\npara fazer o trabalho";
+                else caption.text = "e que ninguém perceberia?";
                 if (elapsed >= accusation.length + .18f)
                     StartLine(Stage.Challenge, challenge);
                 break;
             case Stage.Challenge:
                 SetDarkness(.98f + .02f * Mathf.SmoothStep(0,1,elapsed - challenge.length + 1));
                 caption.text = elapsed < 4.35f
-                    ? "Se vocÃªs realmente aprenderam\nalguma coisa durante o semestre,"
-                    : "vÃ£o conseguir sair.";
+                    ? "Se vocês realmente aprenderam\nalguma coisa durante o semestre,"
+                    : "vão conseguir sair.";
                 if (elapsed >= challenge.length + .12f)
                 {
                     professor.enabled = false;

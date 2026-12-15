@@ -1,5 +1,11 @@
 # Alterações de QA
 
+## 1.0.0-beta.10
+
+- Removida a instância de patrulha da cena Game e os quatro eventos que a controlavam. O professor da abertura e as falas gravadas permanecem. A coleta do primeiro cartão conserva a música de suspense e a indicação da biblioteca.
+- O modelo 3D fica arquivado no projeto. O comando de arte verifica o próprio prefab sem exigir uma instância na cena da campanha.
+- O teste de campanha usa a cena original da partida sem desabilitar a patrulha por código. Outra verificação espera no corredor depois da primeira coleta e testa a viagem de ida e volta ao hall.
+
 ## 1.0.0-beta.9
 
 - O jogador continua olhando por três segundos. Cada chegada dá seis segundos de tolerância. Se o professor avistar o jogador ao fim desse prazo, ele se vira para o jogador e dá outro aviso de seis segundos antes de avançar. Um TP disponível em carregamento tem prioridade sobre a captura. Desviar a mira cancela essa proteção.

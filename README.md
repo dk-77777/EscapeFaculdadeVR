@@ -19,7 +19,7 @@ Desenvolvido por **Gustavo Henrique da Silva Barbosa Pereira** e **Louize Vincia
 
 ## O jogo
 
-Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas guardam as pistas para quatro enigmas. Quando encontrar os três cartões, leve-os ao terminal da saída. Se o professor avistar você durante a patrulha, entre em uma sala segura para despistá-lo.
+Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas guardam as pistas para quatro enigmas. Quando encontrar os três cartões, leve-os ao terminal da saída.
 
 | Laboratório | Biblioteca |
 | --- | --- |
@@ -36,7 +36,7 @@ Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas gu
 
 Comece em **Iniciar** e ouça o professor. Na campanha atual, quando a sala apagar, olhe para o interruptor âmbar por três segundos. Ele liga a lanterna, que acompanha sua mira. Os círculos no chão levam você de uma área a outra. Nos teclados da campanha atual, **DEL** apaga o último dígito e **OK** envia o código.
 
-Depois do primeiro cartão, o professor começa a fazer rondas. Você tem seis segundos para se orientar após cada teleporte. Se ouvir o alerta, escolha outro círculo e mantenha a mira nele. Enquanto o anel de um destino válido estiver enchendo, o professor não consegue capturar você. Entrar em uma sala interrompe a perseguição.
+O professor aparece na abertura e fala pelos alto-falantes. Você pode parar nos corredores e procurar as pistas com calma, mesmo depois de recolher o primeiro cartão.
 
 Para pausar, olhe para baixo e mantenha a mira em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e os cartões coletados. Em **Opções**, você pode ajustar o volume e suavizar as mudanças de luz.
 
@@ -52,7 +52,7 @@ O APK para ARMv7 e ARM64 usa assinatura de debug para avaliação local. Ainda f
 | --- | --- |
 | [EscapeFaculdadeVR/](EscapeFaculdadeVR/) | Projeto Unity com cenas, scripts, prefabs, áudio, testes e configuração Android. |
 | [SourceArt/](SourceArt/) | Fontes Blender da arquitetura e do mobiliário. |
-| [ArteProfessor/](ArteProfessor/LowPoly/ProfessorReferencia/) | Fontes do visual provisório usado na campanha. |
+| [ArteProfessor/](ArteProfessor/LowPoly/ProfessorReferencia/) | Arquivos do modelo 3D arquivado do professor. |
 | [Tools/Production/](Tools/Production/) | Scripts de produção e auditoria. |
 
 [Créditos e licenças](EscapeFaculdadeVR/CREDITOS.md) · [Roteiro de demonstração](EscapeFaculdadeVR/Docs/Production/ROTEIRO_DEMONSTRACAO.md)
