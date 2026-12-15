@@ -1,5 +1,9 @@
 # Estado de produção
 
+## [Beta.13](BETA_13_RELATORIO.md) · 15/12/2026
+
+VALIDADO EDITOR nos trajetos, na campanha e na revisão comparativa dos sete ambientes. Beta.14, atividades de ADS.
+
 ## [Beta.12](BETA_12_RELATORIO.md) · 15/12/2026
 
 VALIDADO EDITOR nos sete testes. Abertura, rádio e interfones usam as gravações de Gustavo com ambiente incorporado e trava em fonte separada. Beta.13, ambientes. PENDENTE som em fones e alto-falante físico, estéreo e desempenho no celular.

@@ -1,5 +1,9 @@
 # Resultados de teste
 
+## [Beta.13](../Production/BETA_13_RELATORIO.md) · 15/12/2026
+
+VR13A.xml passou 3/3. Pausa durante animação, erro, vitória, reinício, 16 destinos e ligações de ida e volta. VR13A_pre/pos em Docs/qa/evidence compara os mesmos ângulos sem a máscara noturna. Sem obstruções observadas. 6.488 triângulos adicionais em sete lotes potenciais. ProfilerRecorder no Editor RTX 3050, 261 amostras, média 5,45 contra 5,32 ms, p95 6,44 contra 6,29 ms, memória 942 contra 939 MiB. Contadores de GPU zerados no modo lote. Custo real no Android PENDENTE.
+
 ## [Beta.12](../Production/BETA_12_RELATORIO.md) · 15/12/2026
 
 VR12A.xml passou 7/7. Erros sucessivos, pausa, retomada, abertura, vitória e reinício, corredor seguro, 16 nós, semente igual e diferente. Pico parcial da mistura na abertura 0,09135, sem saturação na amostra. Não cobre a mistura inteira. Capturas VR12A_sala e sem_depth mostram leitura do quadro nas duas configurações. RTX 3050, 261 quadros, média 5,32 ms, p95 6,29 ms, memória Unity 939 MiB. Contadores de desenhos e triângulos retornaram zero em lote e não são válidos. OpenXR desktop indisponível.

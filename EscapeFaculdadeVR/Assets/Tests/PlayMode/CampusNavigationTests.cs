@@ -59,12 +59,17 @@ public class CampusNavigationTests
         gaze.transform.LookAt(submit.transform.position);
         Assert.IsTrue((bool)Call(gaze, "TryConfirm"));
         yield return new WaitForSeconds(0.85f);
-        var visited = new HashSet<string> { "start", "painel" };
+        var visited = new HashSet<string> { "painel" };
         string[] route = { "entrada", "lab_hub", "lab_entrada", "lab_puzzle", "lab_entrada", "lab_hub",
             "biblioteca_hub", "biblioteca_entrada", "biblioteca_puzzle", "biblioteca_entrada", "biblioteca_hub",
             "professor_hub", "professor_entrada", "professor_puzzle", "professor_entrada", "professor_hub",
             "refeitorio_hub", "refeitorio_entrada", "refeitorio_meio", "refeitorio_entrada", "refeitorio_hub", "hall",
             "refeitorio_hub", "professor_hub", "biblioteca_hub", "lab_hub", "entrada", "painel", "start" };
+        var details = Find("CampusDetails");
+        Assert.AreEqual(7,details.transform.childCount);
+        Assert.AreEqual(0,details.GetComponentsInChildren<Collider>().Length);
+        Assert.AreEqual(6488,Property(details,"Triangles"));
+        var veil = GameObject.Find("Penumbra").GetComponent<Renderer>();
         var timings = new List<float>();
         using var draws = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Draw Calls Count");
         using var triangles = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Triangles Count");
@@ -82,6 +87,30 @@ public class CampusNavigationTests
                 if (triangles.Valid) tris += triangles.LastValue;
             }
             bool firstVisit = visited.Add(id);
+            if (firstVisit)
+            {
+                Vector3? aim = id switch
+                {
+                    "start" => new Vector3(-2.54f,.58f,.49f),
+                    "lab_puzzle" => new Vector3(-4.3f,.9f,10.8f),
+                    "biblioteca_puzzle" => new Vector3(6.5f,1.6f,16.9f),
+                    "professor_puzzle" => new Vector3(-5.6f,.97f,22),
+                    "refeitorio_meio" => new Vector3(10.5f,.88f,24),
+                    "hall" => new Vector3(1,1,30),
+                    "entrada" => new Vector3(.75f,1,8),
+                    _ => null
+                };
+                if (aim.HasValue)
+                {
+                    veil.enabled = false;
+                    foreach (bool after in new[]{false,true})
+                    {
+                        details.gameObject.SetActive(after);
+                        VerticalSliceTests.Capture(evidencePrefix+(after?"_pos_":"_pre_")+id+".png",gaze.transform.position,aim.Value);
+                    }
+                    veil.enabled = true;
+                }
+            }
             if (firstVisit && id == "professor_hub")
                 VerticalSliceTests.Capture(evidencePrefix+"_armarios.png", gaze.transform.position, new Vector3(1.3f, 1.27f, 21.24f));
             if (firstVisit && id == "biblioteca_entrada")

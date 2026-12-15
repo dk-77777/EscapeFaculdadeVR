@@ -71,6 +71,7 @@ public class CampusMenus : MonoBehaviour
         sound = FindAnyObjectByType<CampusSound>();
         volume=Mathf.Clamp(PlayerPrefs.GetInt(VolumeKey,80),0,100);
         AudioListener.volume=volume/100f;
+        new GameObject("Detalhes do campus").AddComponent<CampusDetails>();
         SetupOptions();
         Show(Page.Home,true);
         UpdatePreferences();

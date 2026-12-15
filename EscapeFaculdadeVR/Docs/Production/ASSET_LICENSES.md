@@ -25,3 +25,7 @@
 | Dez efeitos da beta.7 | Síntese própria em `Tools/Production/feedback_campus.py` | Licença do projeto | Tecla, retrocesso, erro, acerto, fechadura, trilho, credencial, deslocamento, pulso e batida distante. |
 
 Pacotes Unity herdados e assets do template não tiveram licença reclassificada. Bibliotecas Android transitivas mantêm suas licenças próprias; esta tabela não substitui os avisos dos distribuidores. Não foi comprado ou gerado asset pago.
+
+## Betas 12 e 13
+
+Geração local original do projeto. Tools/Production/noite.py cria os loops adicionais e efeitos. Tools/Production/campus13.py gera SourceArt/Environment/Detalhes.blend e Campus.bytes, sem partes externas. Incluídos no projeto local. Sem nova licença de terceiros nem permissão de publicação inferida. Professor*.wav mantém as condições anteriores da voz de Gustavo. Nenhuma referência dos vídeos faz parte das malhas.
