@@ -9,7 +9,8 @@ public abstract class VRInteractable : VRPointerMessageReceiver
     [SerializeField] private bool allowWhileSuspended;
 
     private MaterialPropertyBlock properties;
-    private Color originalColor;
+    private MaterialPropertyBlock unfocused;
+    private bool highlighted;
     private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
     public float MaxDistance => maxDistance;
@@ -30,8 +31,7 @@ public abstract class VRInteractable : VRPointerMessageReceiver
         if (focusRenderer != null && focusRenderer.sharedMaterial != null)
         {
             properties = new MaterialPropertyBlock();
-            originalColor = focusRenderer.sharedMaterial.HasProperty(BaseColor)
-                ? focusRenderer.sharedMaterial.GetColor(BaseColor) : Color.white;
+            unfocused = new MaterialPropertyBlock();
         }
     }
 
@@ -39,10 +39,18 @@ public abstract class VRInteractable : VRPointerMessageReceiver
     {
         if (focusRenderer == null || properties == null)
             return;
+        if (!focused)
+        {
+            if (highlighted)
+                focusRenderer.SetPropertyBlock(unfocused.isEmpty ? null : unfocused);
+            highlighted = false;
+            return;
+        }
+        // Restore the exact per-object overrides, including any cover color, on exit.
+        if (!highlighted) focusRenderer.GetPropertyBlock(unfocused);
+        highlighted = true;
         focusRenderer.GetPropertyBlock(properties);
-        properties.SetColor(BaseColor, focused
-            ? (available ? FocusColor : new Color(0.9f, 0.25f, 0.12f))
-            : originalColor);
+        properties.SetColor(BaseColor, available ? FocusColor : new Color(0.9f, 0.25f, 0.12f));
         focusRenderer.SetPropertyBlock(properties);
     }
 

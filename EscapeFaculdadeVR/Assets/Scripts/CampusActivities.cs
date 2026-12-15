@@ -5,10 +5,15 @@ using UnityEngine.Events;
 public sealed class CampusActivities : MonoBehaviour
 {
     private readonly string[] titles = { "Java", "Redes", "Dados", "IA" };
-    private readonly string[] covers = { "#803524", "#17455B", "#245748", "#533453" };
+    private readonly string[] covers = { "#BC4425", "#165AA2", "#008361", "#804397" };
     private readonly GameObject[] placed = new GameObject[4];
 
-    private KeypadController lab, library;
+    private KeypadController lab, library, office;
+    private TMP_Text monitor, file, drawerNumber;
+    private bool drawerOpen;
+    private GameObject undo;
+    public string OfficeObjective => drawerOpen ? "Pegue o cartão PROF" :
+        office != null && office.IsSolved ? "Abra a gaveta 03 à esquerda" : "Leia o quadro do professor";
     private TMP_Text example, screen, order, help;
     private GameObject drive;
     private AudioSource negative;
@@ -32,9 +37,9 @@ public sealed class CampusActivities : MonoBehaviour
         paint = new Material(GameObject.Find("Keypad_01").transform.Find("Button_1").GetComponent<Renderer>().sharedMaterial);
         paint.DisableKeyword("_EMISSION");
         GameObject.Find("Keypad_01").GetComponent<KeypadController>().onWrongCode.AddListener(Record);
-        GameObject.Find("Keypad_Professor").GetComponent<KeypadController>().onWrongCode.AddListener(Record);
+        BuildOffice();
         FindAnyObjectByType<ExitTerminal>().onAccessDenied.AddListener(Record);
-        GameManager.Instance.onCardCollected.AddListener(Progress);
+        GameManager.Instance.onCardCollected.AddListener(OnPickup);
         Set(screen,"SEM USB\n<size=68%>Olhe o teclado</size>",.64f);
         Set(GameObject.Find("Ordem_Lab").GetComponentInChildren<TMP_Text>(),"Onde está o pendrive?",1.2f);
         Set(GameObject.Find("Lab_Quadro_1").GetComponent<TMP_Text>(),"Levante o teclado.",1.18f);
@@ -46,33 +51,134 @@ public sealed class CampusActivities : MonoBehaviour
         var socket = Action("Entrada_USB",new Vector3(-7.55f,.942f,10.578f),new Vector3(.254f,.108f,.03f),"#16716C","USB",Connect);
         Box("Conector",socket.transform.position+new Vector3(0,-.079f,-.002f),new Vector3(.142f,.043f,.039f),"#060B11");
         Box("Contato",socket.transform.position+new Vector3(0,-.073f,-.019f),new Vector3(.122f,.012f,.011f),"#91C4C9");
-        order=GameObject.Find("Ordem_Biblioteca").transform.Find("Text").GetComponent<TMP_Text>();
-        Set(order,"1  Java      2  Redes\n3  Banco de Dados      4  IA",.515f);
-        Set(order.transform.parent.Find("Secao").GetComponent<TMP_Text>(),"ORDEM DE LEITURA",.47f);
-        Box("Suporte",new Vector3(7.2f,.851f,15.46f),new Vector3(.69f,.038f,.38f),"#152536");
-        Box("Mostrador",new Vector3(7.2f,1.332f,15.593f),new Vector3(.71f,.171f,.053f),"#13202C");
-        help = Label(new Vector3(7.2f,1.332f,15.561f),.668f,.15f,"Olhe para os livros");
-        Action("Desfazer_Livro",new Vector3(7.2f,.923f,15.292f),new Vector3(.48f,.106f,.044f),"#3F4753","DESFAZER",Undo);
+        BuildReadingDesk();
+        OnPickup();
+    }
+
+    private void BuildReadingDesk()
+    {
+        GameObject.Find("Ordem_Biblioteca").SetActive(false);
         Box("Extensão do balcão",new Vector3(5.705f,.803f,15.58f),new Vector3(1.08f,.058f,.654f),"#C59B6C");
         Box("Base",new Vector3(5.705f,.387f,15.58f),new Vector3(.97f,.774f,.51f),"#503D34");
-        Box("Coluna",new Vector3(7.2f,1.075f,15.618f),new Vector3(.39f,.412f,.045f),"#172435");
+        help = Label(new Vector3(6.3f,1.544f,15.484f),1.345f,.105f,"");
+        order = Label(new Vector3(6.3f,1.422f,15.484f),1.345f,.101f,"");
+        help.fontSizeMax=.76f;
+        order.fontSizeMax=.82f;
+        order.textWrappingMode=TextWrappingModes.NoWrap;
+        undo=Action("Desfazer_Livro",new Vector3(7.236f,.921f,15.417f),
+            new Vector3(.323f,.15f,.144f),"#75452C","Desfazer",Undo);
+        undo.transform.rotation=Quaternion.Euler(10,25,0);
+        // The page blocks, foil and bindings are batched in Campus.bytes.
         int[] arrangement = { 2,0,3,1 };
         for (int k=0;k<4;k++)
         {
             int i=arrangement[k];
-            string title = i==2 ? "Banco de Dados" : titles[i];
-            Set(GameObject.Find("LivroPistaEtiqueta_"+i).transform.Find("Text").GetComponent<TMP_Text>(),title.ToUpperInvariant(),.97f);
-            var pos = new Vector3(5.31f+k*.264f,1.166f,15.396f);
-            Action("Livro_"+titles[i],pos,new Vector3(.246f,.34f,.072f),covers[i],i==2?"Banco\nde Dados":title,()=>Choose(i));
-
-            Box("Dorso",pos+new Vector3(-.108f,0,-.038f),new Vector3(.014f,.329f,.008f),"#C6A472");
-            Box("Apoio",pos+new Vector3(0,-.251f,.035f),new Vector3(.253f,.162f,.18f),"#303B47");
-            var slot = new Vector3(6.976f+i*.15f,1.004f,15.512f);
-            placed[i]=Box("Volume "+i,slot,new Vector3(.139f,.267f,.122f),covers[i]);
-            var tag=Label(slot-Vector3.forward*.064f,.138f,.222f,(i+1)+"\n"+titles[i]);
+            GameObject.Find("LivroPistaEtiqueta_"+i).SetActive(false);
+            var pos = new Vector3(5.783f+k*.35f,1.09f,15.365f);
+            string title = i==2 ? "Banco de\nDados" : titles[i];
+            var book=Action("Livro_"+titles[i],pos,new Vector3(.274f,.42f,.021f),
+                covers[i],"<b>"+title+"</b>",()=>Choose(i));
+            var label=book.GetComponentInChildren<TMP_Text>();
+            label.rectTransform.sizeDelta=new Vector2(.245f,.143f);
+            label.transform.position=pos+new Vector3(0,-.057f,-.017f);
+            label.textWrappingMode=TextWrappingModes.NoWrap;
+            label.fontSizeMax=.685f;
+            var hit=book.GetComponent<BoxCollider>();
+            hit.center=new Vector3(-.028f,0,1.9f);
+            hit.size=new Vector3(1.126f,1,5.2f);
+            var tab=pos+new Vector3(.098f,.174f,-.022f);
+            placed[i]=Box("Marcador "+titles[i],tab,new Vector3(.063f,.098f,.014f),"#FFE399");
+            var tag=Label(tab-Vector3.forward*.009f,.06f,.087f,"<b>"+(i+1)+"</b>");
+            tag.color=new Color(.07f,.13f,.17f);
             tag.transform.SetParent(placed[i].transform,true);
             placed[i].SetActive(false);
         }
+    }
+
+    private void UpdateReadingDesk(bool mistake=false)
+    {
+        bool complete=library.IsSolved;
+        undo.SetActive(BookCount>0 && !complete);
+        order.text="<b><color=#FFD790>1</color> Java    <color=#FFD790>2</color> Redes    <color=#FFD790>3</color> Banco de Dados    <color=#FFD790>4</color> IA</b>";
+        if (complete)
+        {
+            help.text="<color=#91FFE1><b>Leitura concluída</b></color>";
+            order.text=GameManager.Instance.HasCard("BIB") ? "Próxima sala: professor" : "Pegue o cartão BIB à direita";
+        }
+        else if (!GameManager.Instance.HasCard("LAB"))
+            help.text="Falta o cartão LAB do laboratório";
+        else if (mistake)
+            help.text="<color=#FFBE81>Posição "+(BookCount+1)+"   ·   Tente "+BookName()+"</color>";
+        else
+            help.text=BookCount==0 ? "Olhe para as capas nesta ordem" :
+                "<color=#91FFE1>"+BookCount+" de 4</color>    Agora olhe para "+BookName();
+    }
+
+    private string BookName() => BookCount==2 ? "Banco de Dados" : titles[BookCount];
+
+    private void BuildOffice()
+    {
+        var room=GameObject.Find("SalaDoProfessor").transform;
+        var note=room.Find("Nota_Senha");
+        Set(note.Find("Titulo").GetComponent<TMP_Text>(),"<b>SENHA DE ACESSO</b>",.98f);
+        Set(note.Find("Text").GetComponent<TMP_Text>(),
+            "Dia <b>4</b>      Caderno <b>03</b>\n<size=78%>Primeiro o dia, depois o caderno.\nUse o zero. Confirme em <b>OK</b>.</size>",1.22f);
+        file=room.Find("Plano_Anti_IA_FINAL_v7/Text").GetComponent<TMP_Text>();
+        monitor=Label(file.transform.position,.488f,.26f,"");
+        var handle=GameObject.Find("Abrir_Gaveta_03");
+        drawerNumber=handle.transform.Find("NumeroGaveta").GetComponent<TMP_Text>();
+        drawerNumber.transform.localScale=new Vector3(.36f,1f,1f);
+        drawerNumber.rectTransform.sizeDelta=new Vector2(2.1f,.86f);
+        drawerNumber.transform.localPosition=Vector3.back*.56f;
+        drawerNumber.textWrappingMode=TextWrappingModes.NoWrap;
+        Set(drawerNumber,"<b>03</b>",7.8f);
+        handle.GetComponent<BoxCollider>().size=new Vector3(1.17f,1.96f,1.1f);
+        handle.GetComponent<VRActionTarget>().onConfirmed.AddListener(OpenDrawer);
+        office=GameObject.Find("Keypad_Professor").GetComponent<KeypadController>();
+        office.onWrongCode.AddListener(OfficeError);
+        office.onCorrectCode.AddListener(OfficeUnlocked);
+        office.onDigitAccepted.AddListener(OfficePrompt);
+        office.onDigitErased.AddListener(OfficePrompt);
+    }
+
+    private void OfficePrompt()
+    {
+        monitor.text=GameManager.Instance.HasCard("BIB") ?
+            "<color=#A7F3DA><b>3 dígitos</b></color>\nLeia o quadro\nConfirme em OK" : "Pegue o cartão\n<b>BIB</b> na biblioteca";
+    }
+
+    private void OfficeError()
+    {
+        Record();
+        monitor.text="<color=#FFBC82>Senha incorreta</color>\n<b>4</b> e depois <b>03</b>\nConfirme em OK";
+    }
+
+    private void OfficeUnlocked()
+    {
+        monitor.gameObject.SetActive(false);
+        file.enableAutoSizing=true;
+        file.fontSizeMin=.3f;
+        file.fontSizeMax=.67f;
+        file.text="<color=#97FFD8><b>Senha aceita</b></color>\nAbra a <b>gaveta 03</b>\nà esquerda";
+        drawerNumber.color=new Color(.57f,1f,.82f);
+        Progress();
+    }
+
+    private void OpenDrawer()
+    {
+        if (drawerOpen) return;
+        drawerOpen=true;
+        drawerNumber.color=Color.white;
+        file.text="<b>Gaveta aberta</b>\nOlhe para o\ncartão PROF";
+        Progress();
+    }
+
+    private void OnPickup()
+    {
+        UpdateReadingDesk();
+        if (!office.IsSolved) OfficePrompt();
+        if (GameManager.Instance.HasCard("PROF"))
+            file.text="<b>Cartão coletado</b>\nVá para a saída";
         Progress();
     }
 
@@ -188,20 +294,20 @@ public sealed class CampusActivities : MonoBehaviour
         if (library.IsSolved) return;
         if (!GameManager.Instance.HasCard("LAB"))
         {
-            help.text="Falta o cartão LAB";
+            UpdateReadingDesk();
             library.onPrerequisiteMissing.Invoke();
             return;
         }
         if (index!=BookCount)
         {
-            help.text="<color=#FFB268>X   Posição "+(BookCount+1)+"</color>\nConfira a ordem";
+            UpdateReadingDesk(true);
             Reject();
             return;
         }
         placed[BookCount++].SetActive(true);
         library.onDigitAccepted.Invoke();
         if (BookCount==4) library.ResolveActivity();
-        help.text=BookCount==4?"Pegue o cartão BIB":"OK   "+BookCount+" / 4";
+        UpdateReadingDesk();
         Progress();
     }
 
@@ -210,7 +316,7 @@ public sealed class CampusActivities : MonoBehaviour
         if (BookCount==0 || library.IsSolved) return;
         placed[--BookCount].SetActive(false);
         library.onDigitErased.Invoke();
-        help.text="Posição "+(BookCount+1);
+        UpdateReadingDesk();
         Progress();
     }
 
@@ -245,9 +351,14 @@ public sealed class CampusActivities : MonoBehaviour
             return more ? "Erga o teclado e pegue o pendrive." : "Confira a bancada do laboratório.";
         }
         if (!state.HasCard("BIB"))
-            return library.IsSolved ? "Pegue o cartão no balcão." : more ? "Olhe para os livros na ordem da ficha." : "A ficha no balcão indica a ordem de leitura.";
+            return library.IsSolved ? "Pegue o cartão BIB à direita dos livros." :
+                more ? "Olhe para a capa de "+BookName()+"." : "Siga a ordem acima dos livros no balcão.";
         if (!state.HasCard("PROF"))
-            return more ? "Junte o dia e o número do caderno. Depois abra a gaveta indicada." : "Veja o calendário na sala do professor.";
+        {
+            if (drawerOpen) return "Olhe para o cartão PROF na bandeja aberta.";
+            if (office.IsSolved) return "Olhe para o puxador 03 à esquerda da mesa.";
+            return more ? "Digite 403 no teclado e confirme em OK." : "Leia o quadro. Digite o dia e depois o caderno, com o zero.";
+        }
         return more ? "Apresente os cartões e olhe para a saída." : "Há um leitor ao lado da porta do hall.";
     }
 }

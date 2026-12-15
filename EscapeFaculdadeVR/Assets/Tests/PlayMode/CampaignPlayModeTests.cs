@@ -667,8 +667,20 @@ public class CampaignPlayModeTests
         yield return Travel("refeitorio_hub","professor_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
         var activities=FindComponent("CampusActivities");
         Assert.IsFalse(GameObject.Find("Keypad_Biblioteca").transform.Find("Button_1").gameObject.activeInHierarchy);
-        foreach (var name in new[]{"Java","Redes","Dados","IA"})
-            AimAt(GameObject.Find("Livro_"+name).transform);
+        Capture("09_lixeira.png",new Vector3(0,1.6f,15.3f),new Vector3(-1.19f,.6f,17.52f));
+        var books = new[]{"Java","Redes","Dados","IA"}.Select(name => GameObject.Find("Livro_"+name)).ToArray();
+        Color Cover(GameObject book)
+        {
+            var block=new MaterialPropertyBlock();
+            book.GetComponent<Renderer>().GetPropertyBlock(block);
+            return block.GetColor("_BaseColor");
+        }
+        var colors=books.Select(Cover).ToArray();
+        Assert.AreEqual(4,colors.Distinct().Count());
+        foreach (var book in books) AimAt(book.transform);
+        gaze.transform.rotation=Quaternion.identity;
+        Call(gaze,"RefreshFocus");
+        CollectionAssert.AreEqual(colors,books.Select(Cover).ToArray(), "Leaving focus must restore every binding.");
         yield return Click(GameObject.Find("Livro_Java"));
         Assert.IsFalse(Solved("Keypad_Biblioteca"),"The library requires the laboratory card.");
         Assert.That((string)Get(activities,"Status"), Does.Contain("Falta"));
@@ -731,6 +743,10 @@ public class CampaignPlayModeTests
         Assert.IsFalse((bool)Get(Component("Door_Exit_Proxy","DoorController"),"IsOpen"));
         yield return Travel("refeitorio_hub","professor_hub","biblioteca_hub","biblioteca_entrada","biblioteca_puzzle");
 
+        var desk = new Vector3(6.3f,1.27f,15.42f);
+        gaze.transform.LookAt(desk);
+        yield return new WaitForSeconds(.36f);
+        Capture("09_livros.png",gaze.transform.position,desk);
         yield return Click(GameObject.Find("Livro_Java"));
         yield return Click(GameObject.Find("Livro_Java"));
         yield return Click(GameObject.Find("Livro_IA"));
@@ -738,7 +754,10 @@ public class CampaignPlayModeTests
         Assert.That((string)Get(activities,"Status"),Does.Contain("Posição 2"));
         yield return MenuTestAccess.Click(gaze,"Abrir_Menu");
         yield return MenuTestAccess.Click(gaze,"Menu_Continuar");
+        CollectionAssert.AreEqual(colors,books.Select(Cover).ToArray());
+        Capture("09_ordem.png",gaze.transform.position,desk);
         yield return Click(GameObject.Find("Desfazer_Livro"));
+        Assert.IsNull(GameObject.Find("Desfazer_Livro"));
         Assert.AreEqual(0,Get(activities,"BookCount"));
         Assert.IsFalse(Solved("Keypad_Biblioteca"));
         foreach (var name in new[]{"Java","Redes","Dados","IA"})
@@ -777,14 +796,33 @@ public class CampaignPlayModeTests
 
         Assert.IsNull(GameObject.Find("Plano_Anti_IA_FINAL_v7"));
         yield return Click(GameObject.Find("Abrir_Gaveta_03"),false);
+        Assert.That((string)Call(activities,"Hint",true),Does.Contain("403"));
+        var keypadView=new Vector3(-5.25f,1.5f,22f);
+        gaze.transform.LookAt(keypadView);
+        yield return new WaitForSeconds(.36f);
+        Capture("09_senha.png",gaze.transform.position,keypadView);
         yield return EnterCode("Keypad_Professor","430");
         Assert.IsFalse(Solved("Keypad_Professor"));
         yield return EnterCode("Keypad_Professor","403");
         Assert.IsTrue(Solved("Keypad_Professor"));
         Assert.NotNull(GameObject.Find("Plano_Anti_IA_FINAL_v7"));
+        Assert.IsFalse(GameObject.Find("RadioProfessor").GetComponent<AudioSource>().isPlaying,
+            "A solved code must stop the wrong-answer voice.");
+        Assert.IsEmpty(ProfessorCaption());
+        Assert.That(LabelText("Plano_Anti_IA_FINAL_v7","Text"),Does.Contain("esquerda"));
+        Assert.That((string)Call(activities,"Hint",true),Does.Contain("03"));
         Capture("09_professor_file.png",new Vector3(-5.5f,1.6f,20.5f),new Vector3(-5.29f,1.58f,21.93f));
+        var drawer=GameObject.Find("Abrir_Gaveta_03").transform.position;
+        gaze.transform.LookAt(drawer+Vector3.up*.18f);
+        yield return null;
+        var labelBounds=GameObject.Find("Abrir_Gaveta_03").transform.Find("NumeroGaveta").GetComponent<Renderer>().bounds;
+        Assert.That(labelBounds.size.y,Is.InRange(.03f,.085f),"The drawer ID must remain visible and fit on the handle.");
+        Assert.That(labelBounds.size.x,Is.InRange(.055f,.29f));
+        Capture("09_puxador.png",gaze.transform.position,drawer);
         yield return Click(GameObject.Find("Abrir_Gaveta_03"));
         yield return new WaitForSeconds(.4f);
+        Assert.That((string)Call(activities,"Hint",false),Does.Contain("PROF"));
+        Capture("09_gaveta.png",gaze.transform.position,GameObject.Find("Cartao_PROF").transform.position);
         yield return Click(GameObject.Find("Cartao_PROF"));
         Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Saída do campus"));
         Assert.AreEqual("OK",LabelText("Leitor","Estado2"));

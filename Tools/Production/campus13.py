@@ -58,6 +58,8 @@ for x,z in [(1.19,7.8),(-1.19,17.52)]:
  part(x,.305,z,.355,.61,.355,1,n=16)
  for y,w,h,c in [(.55,.357,.053,5),(.627,.391,.066,0),(.662,.335,.007,6),(.667,.21,.006,0)]:
   part(x,y,z,w,h,w,c,n=16)
+ part(x,.026,z,.366,.048,.366,0,n=16)
+ part(x,.516,z,.358,.008,.358,6,n=16,b=0)
 area='Biblioteca'
 books(4.66,.766,11.8,4);books(8.64,.766,11.79,2)
 for x in (4.55,5.94,7.33,8.72):
@@ -65,6 +67,47 @@ for x in (4.55,5.94,7.33,8.72):
   h=rng.uniform(.16,.245)
   part(x-.41+j*.065,2.08+h/2,16.89,.061,h,.184,rng.choice([1,2,5,7,11]),b=0)
   part(x-.41+j*.065,2.13,16.795,.06,.019,.008,4,b=0)
+# Reading stand. Cover centers and title anchors match CampusActivities.BuildReadingDesk.
+part(6.3,.856,15.493,1.49,.048,.42,8,b=.012)
+part(6.3,.863,15.281,1.455,.008,.005,3,b=0)
+for x in (5.629,6.971):
+ part(x,1.224,15.615,.048,.694,.065,8)
+part(6.3,1.482,15.54,1.496,.308,.064,8,b=.012)
+part(6.3,1.482,15.503,1.466,.278,.018,11)
+for x in (5.6,7):
+ for h in (1.38,1.584):part(x,h,15.49,.012,.012,.007,3,b=0)
+for k in range(4):
+ x=5.775+.35*k
+ # Bound spine, rear cover, cream page block and gilt head/tail bands.
+ part(x,1.09,15.458,.292,.42,.012,7)
+ part(x,1.09,15.414,.279,.405,.077,4)
+ part(x-.142,1.09,15.406,.023,.421,.116,7,b=.007)
+ for h in (.908,.932,1.248,1.272):part(x-.142,h,15.346,.021,.009,.005,3,b=0)
+ part(x+.008,.94,15.352,.167,.005,.004,3,b=0)
+ part(x+.008,1.26,15.352,.167,.005,.004,3,b=0)
+ # Small gold pictograms printed in relief.
+ def mark(dx,dy,w,h,c=3,a=0):
+  part(x+.008+dx,1.181+dy,15.351,w,h,.004,c,b=0)
+  if a:parts[area][-1].rotation_euler.y=a
+ if k==0:
+  for j in (-1,0,1):
+   mark(0,j*.032,.096,.022)
+   mark(.028,j*.032,.011,.009,4)
+ elif k==1:
+  mark(0,-.01,.069,.046);mark(0,-.043,.101,.006,4)
+  for dx in (-.016,.012):mark(dx,.033,.008,.027,4,.27)
+  for dy in (-.021,.007):mark(.044,dy,.024,.006)
+  mark(.056,-.007,.006,.034)
+ elif k==2:
+  mark(0,0,.065,.065)
+  for d in (-1,1):
+   for t in (-.02,0,.02):
+    mark(t,d*.042,.007,.015,4);mark(d*.042,t,.015,.007,4)
+ else:
+  mark(0,0,.09,.007,4);mark(0,.011,.007,.032,4)
+  for dx in (-.044,.044):
+   mark(dx,-.012,.007,.028,4);mark(dx,-.033,.033,.025)
+  mark(0,.034,.034,.025)
 area='Professor'
 mug(-5.85,.768,21.815)
 books(-4.98,.768,22.19,2)
@@ -101,13 +144,17 @@ with out.open('wb') as f:
    mat=o.material_slots[t.material_index].material
    n=(o.matrix_world.to_3x3()@t.normal).normalized()
    axis=max(range(3),key=lambda j:abs(n[j]))
-   for i in reversed(t.vertices):
+   # (x,z,-y) is a rotation, so it preserves the winding of each face.
+   for i in t.vertices:
     v=o.matrix_world@me.vertices[i].co
     key=(i,tuple(round(a,5) for a in n),mat.name)
     if key not in lookup:
      lookup[key]=len(vs)
      vs.append((v.x,v.z,-v.y,n.x,n.z,-n.y,v[(axis+1)%3],v[(axis+2)%3],*bytes.fromhex(mat.name)))
     ix.append(lookup[key])
+  for j in range(0,len(ix),3):
+   a,b,c=(Vector(vs[k][:3]) for k in ix[j:j+3])
+   assert (b-a).cross(c-a).dot(Vector(vs[ix[j]][3:6]))>0, (name,j)
   print(name,len(vs),len(ix)//3)
   pack('B',len(name));f.write(name.encode());pack('ii',len(vs),len(ix))
   for row in vs:pack('8f3B',*row)

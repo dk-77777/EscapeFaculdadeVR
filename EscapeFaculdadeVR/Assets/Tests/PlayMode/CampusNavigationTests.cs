@@ -68,7 +68,7 @@ public class CampusNavigationTests
         var details = Find("CampusDetails");
         Assert.AreEqual(7,details.transform.childCount);
         Assert.AreEqual(0,details.GetComponentsInChildren<Collider>().Length);
-        Assert.AreEqual(6488,Property(details,"Triangles"));
+        Assert.AreEqual(8348,Property(details,"Triangles"));
         var veil = GameObject.Find("Penumbra").GetComponent<Renderer>();
         var timings = new List<float>();
         using var draws = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render,"Draw Calls Count");

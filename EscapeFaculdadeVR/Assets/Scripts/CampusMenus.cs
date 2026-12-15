@@ -108,6 +108,7 @@ public class CampusMenus : MonoBehaviour
         AudioListener.volume=volume/100f;
         new GameObject("Detalhes do campus").AddComponent<CampusDetails>();
         activities = new GameObject("Atividades de ADS").AddComponent<CampusActivities>();
+        GameObject.Find("Keypad_Professor").GetComponent<KeypadController>().onCorrectCode.AddListener(EndWrongAnswer);
         SetupOptions();
         surface.Find("MenuPausa/Menu_PausaAjuda").GetComponentInChildren<TMP_Text>(true).text="Dicas";
         Show(Page.Home,true);
@@ -222,8 +223,16 @@ public class CampusMenus : MonoBehaviour
         ShowCaption(message, 2.6f);
     }
 
+    private void EndWrongAnswer()
+    {
+        if (speaking == professorRadio && professorRadio != null && wrongCodeLines != null
+            && System.Array.IndexOf(wrongCodeLines,professorRadio.clip) >= 0)
+            HideCaption();
+    }
+
     public void OnInitialDoorOpened()
     {
+        EndWrongAnswer();
         RefreshObjective();
         TryRadio(openedDoorLine, "Uma porta aberta não significa que\nvocês estão perto da saída.");
     }
@@ -326,10 +335,13 @@ public class CampusMenus : MonoBehaviour
         }
         // Follow elevated speakers, but leave floor markers clear when looking down.
         Vector3 heading = view.forward;
-        heading.y = Mathf.Max(0f, heading.y);
+        bool atDesk = network.CurrentNode == "biblioteca_puzzle" || network.CurrentNode == "professor_puzzle";
+        if (!atDesk) heading.y = Mathf.Max(0f, heading.y);
         if (Vector3.Cross(heading, Vector3.up).sqrMagnitude < .001f) return;
         Quaternion facing = Quaternion.LookRotation(heading, Vector3.up);
-        caption.transform.SetPositionAndRotation(view.position + facing * new Vector3(0f, -.45f, 1.18f), facing);
+        // Keep speech off the book titles and drawer while aiming down at either desk.
+        float height = atDesk ? -.53f : -.45f;
+        caption.transform.SetPositionAndRotation(view.position + facing * new Vector3(0f, height, 1.18f), facing);
     }
 
     private void Show(Page page, bool reposition)
@@ -472,7 +484,7 @@ public class CampusMenus : MonoBehaviour
                 task=initialOpened ? "Encontre o cartão do laboratório" : "Abra a porta da sala";
                 break;
             case 1: task="Procure o cartão da biblioteca"; break;
-            case 2: task="Investigue a sala do professor"; break;
+            case 2: task=activities.OfficeObjective; break;
             default: task="Apresente os cartões no hall"; break;
         }
         if (!opening.Complete)
