@@ -15,9 +15,28 @@ public class CampaignPlayModeTests
     private MonoBehaviour manager;
     private MonoBehaviour network;
 
+    private const string ProfileKey = "EscapeFaculdade.ClassicGaze";
+    private int previousProfile;
+    private bool classic;
+    private float inputBudget;
+
+    [TearDown]
+    public void RestoreProfile()
+    {
+        if (previousProfile < 0) PlayerPrefs.DeleteKey(ProfileKey);
+        else PlayerPrefs.SetInt(ProfileKey, previousProfile);
+        PlayerPrefs.Save();
+    }
+
     [UnitySetUp]
     public IEnumerator LoadCampaign()
     {
+        previousProfile = PlayerPrefs.GetInt(ProfileKey,-1);
+        string method = TestContext.CurrentContext.Test.MethodName;
+        classic = method == nameof(ThreeSecondsWithoutClicksMovesTypesAndPauses)
+            || method == nameof(ClassicCampaignByGaze);
+        PlayerPrefs.SetInt(ProfileKey,classic ? 1 : 0);
+        inputBudget = 0f;
         const string path = "Assets/_EscapeFaculdade/Scenes/Game.unity";
         Assert.That(File.Exists(path),Is.True);
         yield return SceneManager.LoadSceneAsync("Game");
@@ -25,7 +44,7 @@ public class CampaignPlayModeTests
         gaze=FindComponent("VRGazeInteractor");
         manager=FindComponent("GameManager");
         network=FindComponent("TeleportNetwork");
-        if (TestContext.CurrentContext.Test.MethodName != nameof(ProfessorOpensOnceAndResumesAfterPause)
+        if (method != nameof(ClassicCampaignByGaze) && method != nameof(GazeProfilePersists) && TestContext.CurrentContext.Test.MethodName != nameof(ProfessorOpensOnceAndResumesAfterPause)
             && TestContext.CurrentContext.Test.MethodName != nameof(UninterruptedCampaignFromStartToVictoryByGazeOnly)
             && TestContext.CurrentContext.Test.MethodName != nameof(ThreeSecondsWithoutClicksMovesTypesAndPauses))
             yield return MenuTestAccess.DismissIntro(gaze);
@@ -136,8 +155,31 @@ public class CampaignPlayModeTests
 
     private IEnumerator Hold(Transform target)
     {
+        // A collinear point can come under the reticle on arrival. Start from
+        // a fresh focus so elapsed time is measured from the first frame.
+        gaze.transform.rotation = Quaternion.Euler(-70f,0f,0f);
+        Call(gaze,"RefreshFocus");
         AimAt(target);
-        yield return new WaitForSecondsRealtime(3.25f);
+        Assert.AreEqual(0f, Get(gaze,"DwellProgress"),target.name);
+        float duration = (float)Get(gaze,"FocusDuration");
+        float expected = target.name switch
+        {
+            "Confirmar_Fuga" => 2f,
+            "Abrir_Menu" => 2.5f,
+            "Reiniciar" => 3f,
+            "Button_OK" => 1.5f,
+            _ when target.name.StartsWith("Button_") => 1.2f,
+            _ when target.name.StartsWith("Menu_") => 3f,
+            _ => 1.5f
+        };
+        Assert.AreEqual(classic ? 3f : expected, duration, target.name);
+        inputBudget += duration;
+        double start = Time.unscaledTimeAsDouble;
+        yield return new WaitForSecondsRealtime(duration - .23f);
+        Assert.Less((float)Get(gaze,"LastSuccessfulConfirmation"), (float)start, target.name);
+        yield return new WaitForSecondsRealtime(.46f);
+        if (gaze != null) Assert.GreaterOrEqual((float)Get(gaze,"LastSuccessfulConfirmation"),(float)start,target.name);
+
     }
 
     [UnityTest]
@@ -370,6 +412,49 @@ public class CampaignPlayModeTests
         Assert.IsTrue((bool)Get(menu,"IsPlaying"));
     }
 
+    [UnityTest]
+    public IEnumerator GazeProfilePersists()
+    {
+        foreach (bool expected in new[]{true,false})
+        {
+            yield return MenuTestAccess.Click(gaze,"Menu_Opcoes");
+            yield return MenuTestAccess.Click(gaze,"Menu_PerfilMira");
+            Assert.AreEqual(expected,Get(gaze,"Classic"));
+            gaze.transform.rotation = Quaternion.identity;
+            yield return null;
+            Capture(expected ? "09_classico.png" : "09_padrao.png",gaze.transform.position,gaze.transform.position+Vector3.forward);
+            yield return SceneManager.LoadSceneAsync("Game");
+            yield return null;
+            gaze = FindComponent("VRGazeInteractor");
+            Assert.AreEqual(expected,Get(gaze,"Classic"));
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator FocusDoesNotCarryOrRepeat()
+    {
+        yield return Hold(GameObject.Find("Node_painel").transform);
+        var pad = GameObject.Find("Keypad_01").transform;
+        AimAt(pad.Find("Button_4"));
+        yield return new WaitForSecondsRealtime(.6f);
+        AimAt(pad.Find("Button_3"));
+        yield return new WaitForSecondsRealtime(.75f);
+        Assert.AreEqual("----",LabelText("Keypad_01","Display"));
+        yield return new WaitForSecondsRealtime(2.2f);
+        Assert.AreEqual("3---",LabelText("Keypad_01","Display"));
+        yield return Hold(pad.Find("Button_LIM"));
+        yield return Hold(pad.Find("Button_3"));
+        Assert.AreEqual("3---",LabelText("Keypad_01","Display"));
+        yield return Hold(GameObject.Find("Abrir_Menu").transform);
+        yield return Hold(GameObject.Find("Menu_Continuar").transform);
+    }
+
+    [UnityTest, Timeout(300000)]
+    public IEnumerator ClassicCampaignByGaze()
+    {
+        yield return UninterruptedCampaignFromStartToVictoryByGazeOnly();
+    }
+
     [UnityTest, Timeout(300000)]
     public IEnumerator UninterruptedCampaignFromStartToVictoryByGazeOnly()
     {
@@ -420,6 +505,7 @@ public class CampaignPlayModeTests
         Assert.IsTrue((bool)Get(manager,"HasWon"));
         AssertNoPatrol();
         Assert.IsNull(GameObject.Find("Confirmar_Fuga"));
+        Debug.Log($"GAZE_ROUTE classic={classic} seconds={inputBudget:F1}");
         Capture("09_fuga.png",gaze.transform.position,GameObject.Find("CampaignOutcome").transform.position);
         yield return Hold(GameObject.Find("Reiniciar").transform);
         yield return null;
@@ -588,7 +674,7 @@ public class CampaignPlayModeTests
         Assert.That(LabelText("Micro","ProximoDestino"), Does.Contain("Sala do professor"));
         Assert.AreEqual("OK",LabelText("Leitor","Estado1"));
         Assert.AreEqual(2,Get(manager,"CollectedCards"));
-        Assert.That(ProfessorCaption(),Is.Empty,"The first-card message must not cover the exit later.");
+        Assert.That(ProfessorCaption(),Does.Contain("Cartão 2/3").And.Contain("Sala do professor"));
 
         yield return Travel("biblioteca_entrada","biblioteca_hub");
         var librarySpeaker = GameObject.Find("Interfone_Biblioteca").GetComponent<AudioSource>();

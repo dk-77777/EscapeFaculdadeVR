@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 03:01:36Z" end-time="2026-12-15 03:06:44Z" duration="308,0069821">
+  <test-suite type="TestSuite" id="1033" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-12-15 03:01:36Z" end-time="2026-12-15 03:06:44Z" duration="308.006982" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1029" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-12-15 03:01:36Z" end-time="2026-12-15 03:06:44Z" duration="307.991397" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19440" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-15 03:01:36Z" end-time="2026-12-15 03:06:43Z" duration="306.447394" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1009" name="ClassicCampaignByGaze" fullname="CampaignPlayModeTests.ClassicCampaignByGaze" methodname="ClassicCampaignByGaze" classname="CampaignPlayModeTests" runstate="Runnable" seed="1475902235" result="Passed" start-time="2026-12-15 03:01:36Z" end-time="2026-12-15 03:04:46Z" duration="190.050185" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="300000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+QA_GAZE solved=Keypad_01
+QA_GAZE solved=Keypad_Lab
+QA_GAZE solved=Keypad_Biblioteca
+QA_GAZE solved=Keypad_Professor
+GAZE_ROUTE classic=True seconds=141,0
+]]></output>
+        </test-case>
+        <test-case id="1010" name="UninterruptedCampaignFromStartToVictoryByGazeOnly" fullname="CampaignPlayModeTests.UninterruptedCampaignFromStartToVictoryByGazeOnly" methodname="UninterruptedCampaignFromStartToVictoryByGazeOnly" classname="CampaignPlayModeTests" runstate="Runnable" seed="404571080" result="Passed" start-time="2026-12-15 03:04:46Z" end-time="2026-12-15 03:06:43Z" duration="116.368429" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Timeout" value="300000" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[QA_GAZE solved=Keypad_01
+QA_GAZE solved=Keypad_Lab
+QA_GAZE solved=Keypad_Biblioteca
+QA_GAZE solved=Keypad_Professor
+GAZE_ROUTE classic=False seconds=68,0
+]]></output>
+        </test-case>
+      </test-suite>
+      <test-suite type="TestFixture" id="1023" name="VerticalSliceTests" fullname="VerticalSliceTests" classname="VerticalSliceTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-15 03:06:43Z" end-time="2026-12-15 03:06:44Z" duration="1.538295" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1028" name="FullRouteClearanceCollectionAndRestart" fullname="VerticalSliceTests.FullRouteClearanceCollectionAndRestart" methodname="FullRouteClearanceCollectionAndRestart" classname="VerticalSliceTests" runstate="Runnable" seed="520929614" result="Passed" start-time="2026-12-15 03:06:43Z" end-time="2026-12-15 03:06:44Z" duration="1.352935" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1027" name="RangeLayerSolidBlockerAndTriggerVolume" fullname="VerticalSliceTests.RangeLayerSolidBlockerAndTriggerVolume" methodname="RangeLayerSolidBlockerAndTriggerVolume" classname="VerticalSliceTests" runstate="Runnable" seed="1682463486" result="Passed" start-time="2026-12-15 03:06:44Z" end-time="2026-12-15 03:06:44Z" duration="0.177091" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

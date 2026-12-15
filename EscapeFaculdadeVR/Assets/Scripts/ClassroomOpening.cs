@@ -31,8 +31,21 @@ public class ClassroomOpening : MonoBehaviour
     public bool Complete => stage == Stage.Complete;
     public bool WaitingForLight => stage == Stage.Waiting;
 
+    private VRGazeInteractor gaze;
+    private float fadeUntil;
+    public void TravelFade()
+    {
+        fadeUntil = Time.time + .19f;
+    }
+
     private void LateUpdate()
     {
+        if (Complete && !paused && fadeUntil > 0f)
+        {
+            float fade = Mathf.Clamp01((fadeUntil - Time.time) / .19f);
+            SetDarkness(fade * fade * (lighting.ReduceLightingChanges ? .36f : .68f));
+            if (fade == 0f) fadeUntil = 0f;
+        }
         bool alert = lighting.CurrentMood == CampusLighting.Mood.Alert;
         danger = Mathf.MoveTowards(danger, alert ? 1f : 0f, Time.deltaTime * 1.4f);
         bool gentle = lighting.ReduceLightingChanges;
@@ -44,6 +57,7 @@ public class ClassroomOpening : MonoBehaviour
     private void Awake()
     {
         var eye = veil.GetComponentInParent<Camera>();
+        gaze = eye.GetComponent<VRGazeInteractor>();
         eye.GetUniversalAdditionalCameraData().requiresDepthTexture = true;
         properties ??= new MaterialPropertyBlock();
         impact = gameObject.AddComponent<AudioSource>();
@@ -140,6 +154,7 @@ public class ClassroomOpening : MonoBehaviour
                 SetDarkness(1f);
                 if (elapsed >= .55f)
                 {
+                    caption.text = "";
                     stage = Stage.Waiting;
                     elapsed = 0;
                     SetSwitchEnabled(true);
@@ -147,7 +162,8 @@ public class ClassroomOpening : MonoBehaviour
                 break;
             case Stage.Waiting:
                 SetDarkness(.995f, Mathf.Clamp01(elapsed * 2f));
-                caption.text = elapsed > 1f ? "Olhe para o interruptor por 3 s para ligar a lanterna." : "";
+                if (elapsed > 1f && caption.text.Length == 0)
+                    caption.text = $"Ligue a lanterna. Olhe para o interruptor por {CampusMenus.Seconds(gaze.ObjectTime)}.";
                 break;
             case Stage.Restoring:
                 float duration = lighting.ReduceLightingChanges ? .95f : .48f;

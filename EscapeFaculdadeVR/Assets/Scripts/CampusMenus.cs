@@ -70,6 +70,7 @@ public class CampusMenus : MonoBehaviour
         sound = FindAnyObjectByType<CampusSound>();
         volume=Mathf.Clamp(PlayerPrefs.GetInt(VolumeKey,80),0,100);
         AudioListener.volume=volume/100f;
+        SetupOptions();
         Show(Page.Home,true);
         UpdatePreferences();
     }
@@ -131,6 +132,7 @@ public class CampusMenus : MonoBehaviour
     public void OnNodeChanged(string node)
     {
         timeInRoom = 0f;
+        if (opening.Complete) opening.TravelFade();
         RefreshObjective();
         if (!IsPlaying || manager.IsFinished) return;
         if (!heardHall && node == "lab_hub" && manager.CollectedCards == 0)
@@ -153,8 +155,13 @@ public class CampusMenus : MonoBehaviour
     {
         RefreshObjective();
         HideCaption();
-        if (manager.CollectedCards == 1)
-            ShowCaption("Cartão 1/3  ·  Próxima parada: Biblioteca", 2.6f);
+        string next = manager.CollectedCards switch
+        {
+            1 => "Biblioteca",
+            2 => "Sala do professor",
+            _ => "Terminal no hall"
+        };
+        ShowCaption($"Cartão {manager.CollectedCards}/3  ·  {next}", 2.6f);
     }
 
     public void OnInitialDoorOpened()
@@ -244,6 +251,7 @@ public class CampusMenus : MonoBehaviour
         if (manager.IsFinished) return;
         bool leavingGameplay = IsPlaying && page != Page.Playing;
         if (leavingGameplay && sound != null) sound.SilenceWorldEffects();
+        gaze.ResetDwell();
         CurrentPage=page;
         bool inGame=page==Page.Playing;
         if (leavingGameplay && speaking == null && opening.Complete)
@@ -300,10 +308,52 @@ public class CampusMenus : MonoBehaviour
         UpdatePreferences();
     }
 
+    private TMP_Text profileLabel;
+    private TMP_Text controls;
+    private TMP_Text pauseHint;
+
+    private void SetupOptions()
+    {
+        var options = preferencesText.transform.parent;
+        var light = options.Find("Menu_AlternarLuz");
+        var profile = Instantiate(light, options);
+        profile.name = "Menu_PerfilMira";
+        var action = profile.GetComponent<VRActionTarget>();
+        action.onConfirmed = new UnityEngine.Events.UnityEvent();
+        action.onConfirmed.AddListener(ToggleGaze);
+        profileLabel = profile.GetComponentInChildren<TMP_Text>(true);
+        light.GetComponentInChildren<TMP_Text>(true).text = "Alternar luz";
+        var back = options.Find("Menu_OpcoesVoltar");
+        foreach (var button in new[] { light, profile, back })
+        {
+            float x = button == light ? -.54f : button == back ? .54f : 0f;
+            button.localPosition = new Vector3(x,-.39f,-.036f);
+            button.GetComponent<BoxCollider>().size = new Vector3(.505f,.173f,.056f);
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            label.rectTransform.sizeDelta = new Vector2(.49f,.15f);
+            label.fontSizeMax = 1.01f;
+            label.fontSizeMin = .69f;
+        }
+        controls = surface.Find("MenuControles/Texto").GetComponent<TMP_Text>();
+        pauseHint = surface.Find("MenuControles/AjudaMovimento").GetComponent<TMP_Text>();
+    }
+
+    private void ToggleGaze()
+    {
+        gaze.ToggleProfile();
+        UpdatePreferences();
+    }
+
+    public static string Seconds(float value) => value.ToString("0.#",
+        System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',') + " s";
+
     private void UpdatePreferences()
     {
         preferencesText.text = "Volume  " + volume + "%\n" +
             (lighting.ReduceLightingChanges ? "Iluminação suave" : "Iluminação dramática");
+        profileLabel.text = gaze.Classic ? "Mira clássica" : "Mira padrão";
+        controls.text = $"Olhe até o anel fechar.\nTeleporte {Seconds(gaze.TravelTime)}   •   Dígito {Seconds(gaze.DigitTime)}\nDEL apaga um dígito. OK confirma.";
+        pauseHint.text = $"Para pausar, olhe para baixo por {Seconds(gaze.PauseTime)}.";
     }
 
     private void RefreshObjective()

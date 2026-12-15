@@ -17,14 +17,47 @@ public class VRGazeInteractor : MonoBehaviour
     [SerializeField] private TMP_Text feedbackText;
     [SerializeField] private bool gazeOnly;
     public const float DwellSeconds = 3f;
+    public const string ProfileKey = "EscapeFaculdade.ClassicGaze";
+    public bool Classic => PlayerPrefs.GetInt(ProfileKey,0) == 1;
+    public float FocusDuration { get; private set; } = DwellSeconds;
+    public float TravelTime => Classic ? DwellSeconds : 1.5f;
+    public float DigitTime => Classic ? DwellSeconds : 1.2f;
+    public float PauseTime => Classic ? DwellSeconds : 2.5f;
+    public float ObjectTime => Classic ? DwellSeconds : 1.5f;
     private double focusStarted;
+    private bool unfocused;
+
+    public void ToggleProfile()
+    {
+        PlayerPrefs.SetInt(ProfileKey, Classic ? 0 : 1);
+        PlayerPrefs.Save();
+        ResetDwell();
+    }
+
+    public void ResetDwell()
+    {
+        focusStarted = Time.unscaledTimeAsDouble;
+    }
+
+    public float DurationFor(VRInteractable target)
+    {
+        if (!gazeOnly || Classic || target == null) return DwellSeconds;
+        if (target is VRTeleportPoint) return TravelTime;
+        if (target is VRKeypadTarget) return target.name == "Button_OK" ? ObjectTime : DigitTime;
+        if (target.name == "Abrir_Menu") return PauseTime;
+        if (target.name == "Confirmar_Fuga") return 2f;
+        if (target.name.StartsWith("Menu_",StringComparison.Ordinal) || target.name == "Reiniciar")
+            return DwellSeconds;
+        return ObjectTime;
+    }
+
     private bool consumed;
     private bool interrupted;
     private TMP_Text activeLabel;
     private Vector3 labelScale;
     private Color labelColor;
-    public float DwellProgress => gazeOnly && focusAvailable && !consumed && !interrupted
-        ? Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - focusStarted) / DwellSeconds)) : 0f;
+    public float DwellProgress => gazeOnly && focusAvailable && !consumed && !interrupted && !unfocused
+        ? Mathf.Clamp01((float)((Time.unscaledTimeAsDouble - focusStarted) / FocusDuration)) : 0f;
 
     private readonly RaycastHit[] hits = new RaycastHit[32];
     private VRInteractable focused;
@@ -68,7 +101,7 @@ public class VRGazeInteractor : MonoBehaviour
                 activeLabel.color = Color.Lerp(labelColor, new Color(.46f,1f,.92f), emphasis);
             }
             if (DwellProgress >= 1f)
-                TryConfirm();
+                ConfirmFocus(true);
             return;
         }
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -125,6 +158,7 @@ public class VRGazeInteractor : MonoBehaviour
         if (focused != null)
             focused.SetFocused(false, false);
         focused = next;
+        FocusDuration = DurationFor(next);
         focusAvailable = available;
         if (gazeOnly && available && focused is VRActionTarget)
         {
@@ -173,13 +207,17 @@ public class VRGazeInteractor : MonoBehaviour
         return null;
     }
 
-    public bool TryConfirm()
+    public bool TryConfirm() => ConfirmFocus(false);
+
+    private bool ConfirmFocus(bool fromDwell)
     {
         if (lastConfirmationFrame == Time.frameCount)
             return false;
         lastConfirmationFrame = Time.frameCount;
+        var candidate = focused;
         // Recheck physics on confirmation; a cached focus never authorizes an action.
         RefreshFocus();
+        if (fromDwell && (candidate != focused || DwellProgress < 1f)) return false;
         if (focused == null || !focusAvailable || player == null)
             return false;
         consumed = true;
@@ -197,6 +235,7 @@ public class VRGazeInteractor : MonoBehaviour
 
     private bool TryConfirmTouch(int id, double startTime)
     {
+        if (gazeOnly) return false;
         if (id == lastTouchId && startTime == lastTouchStart)
             return false;
         lastTouchId = id;
@@ -227,6 +266,7 @@ public class VRGazeInteractor : MonoBehaviour
 
     private void OnApplicationFocus(bool hasFocus)
     {
+        unfocused = !hasFocus;
         focusStarted = Time.unscaledTimeAsDouble;
     }
 

@@ -1,5 +1,9 @@
 # Resultados de teste
 
+## [Beta.11](../Production/BETA_11_RELATORIO.md) · 15/12/2026
+
+VR11A.xml registrou 5/7, incluindo persistência após recarregar, 50 pausas, DEL, foco prolongado e troca de alvo. VR11B.xml passou 4/4 na repetição e nos testes de alcance e obstáculos. Na mesma rota sem atalhos, 47 confirmações até a fuga custaram 68 s no padrão contra 141 s no clássico. Os roteiros duraram 116,37 s e 190,05 s com esperas técnicas e reinício. A referência beta.10 durou 190,85 s. Sem duplicações observadas. Evidências em Docs/qa/evidence/VR11*.
+
 ## Beta.10 · campanha sem perseguição
 
 A [rodada no Editor](evidence/qa10-campanha.xml) passou nos quatro testes de Play Mode. A campanha por olhar chegou à [vitória](evidence/qa10-fuga.png) e reiniciou em 190,85 s. O teste de progressão alternativa verificou os pré-requisitos dos cartões. O teste de abertura confirmou o retrato e o áudio. Após corrigir os acentos das legendas, a [repetição da abertura](evidence/qa10-abertura.xml) passou e a [nova captura](evidence/qa10-aparicao.png) confirmou a primeira frase.

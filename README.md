@@ -32,9 +32,9 @@ Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas gu
 | APK da beta.2 no Android | Instale o APK em um celular com Android 8 ou superior, OpenGL ES 3 e sensores compatíveis. Configure o visor no Cardboard. Essa versão ainda usa o botão do visor ou um toque na tela. |
 | Campanha atual no Unity | Abra a subpasta `EscapeFaculdadeVR/` no Unity 6000.6.7f1. Selecione a cena `Assets/_EscapeFaculdade/Scenes/Game.unity` e pressione **Play**. Na aba **Game**, use as setas para mirar ou segure o botão direito enquanto move o mouse. |
 
-**Olhe por três segundos para ativar.** Quando o anel se completa, a ação acontece uma vez. Desvie o olhar para cancelar ou para selecionar a mesma tecla de novo. No Cardboard, mire com o centro do visor.
+**Olhe até o anel fechar.** Na mira padrão, o teleporte leva 1,5 s e cada dígito leva 1,2 s. Em Opções, selecione a mira clássica para usar 3 s em tudo. Quando o anel se completa, a ação acontece uma vez. Desvie o olhar para cancelar ou para selecionar a mesma tecla de novo. No Cardboard, mire com o centro do visor.
 
-Comece em **Iniciar** e ouça o professor. Na campanha atual, quando a sala apagar, olhe para o interruptor âmbar por três segundos. Ele liga a lanterna, que acompanha sua mira. Os círculos no chão levam você de uma área a outra. Nos teclados da campanha atual, **DEL** apaga o último dígito e **OK** envia o código.
+Comece em **Iniciar** e ouça o professor. Na campanha atual, quando a sala apagar, mantenha a mira no interruptor âmbar. Ele liga a lanterna, que acompanha sua mira. Os círculos no chão levam você de uma área a outra. Nos teclados da campanha atual, **DEL** apaga o último dígito e **OK** envia o código.
 
 O professor aparece na abertura e fala pelos alto-falantes. Você pode parar nos corredores e procurar as pistas com calma, mesmo depois de recolher o primeiro cartão.
 
