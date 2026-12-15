@@ -9,7 +9,7 @@ Desenvolvido por **Gustavo Henrique da Silva Barbosa Pereira** e **Louize Vincia
 ![Unity 6000.6.7f1](https://img.shields.io/badge/Unity-6000.6.7f1-20232a)
 ![Android 8 ou superior](https://img.shields.io/badge/Android-8%2B-2e7d32)
 ![Google Cardboard](https://img.shields.io/badge/VR-Google%20Cardboard-1a5b82)
-![1.0.0-rc.1](https://img.shields.io/badge/vers%C3%A3o-1.0.0--rc.1-17695d)
+![1.0.0-rc.2](https://img.shields.io/badge/vers%C3%A3o-1.0.0--rc.2-17695d)
 
 [Manual de entrega](EscapeFaculdadeVR/README_ENTREGA.md) · [Créditos](EscapeFaculdadeVR/CREDITOS.md) · [Testes](EscapeFaculdadeVR/Docs/qa/TEST_RESULTS.md)
 
@@ -23,7 +23,7 @@ Os sete ambientes do campus são ligados por 16 pontos de teleporte. As salas gu
 
 | Laboratório | Biblioteca |
 | --- | --- |
-| ![Laboratório com computadores e quadro](EscapeFaculdadeVR/Docs/qa/evidence/VR14A_bancada.png) | ![Biblioteca com estantes e mesas](EscapeFaculdadeVR/Docs/qa/evidence/VR14A_acervo.png) |
+| ![Laboratório com computadores e quadro](EscapeFaculdadeVR/Docs/qa/evidence/VR14A_bancada.png) | ![Expositor de livros da biblioteca](EscapeFaculdadeVR/Docs/qa/evidence/VR2Final_livros.png) |
 
 ## Como jogar
 
@@ -40,9 +40,9 @@ O professor aparece na abertura e fala pelos alto-falantes. Você pode parar nos
 
 Para pausar, olhe para baixo e mantenha a mira em **Pausa** ou pressione **Esc** no Editor. O menu mostra seu objetivo e os cartões coletados. Em **Opções**, você pode ajustar o volume, a iluminação, a mira e o perfil gráfico. Se ficar preso, consulte **Dicas** na pausa. Uma segunda visita revela o próximo passo.
 
-## Candidata 1.0.0-rc.1
+## Candidata 1.0.0-rc.2
 
-O professor acha que você usou IA no trabalho. Agora quer ver o que aprendeu neste semestre. No laboratório, procure o pendrive. Na biblioteca, confira a ordem de leitura antes de escolher os livros. O notebook do refeitório dá uma pista sobre o prazo da entrega.
+O professor acha que você usou IA no trabalho. Agora quer ver o que aprendeu neste semestre. No laboratório, procure o pendrive. Na biblioteca, siga a sequência acima das capas. Na sala do professor, leia o quadro e acompanhe as instruções no monitor. O notebook do refeitório dá uma pista sobre o prazo da entrega.
 
 Ao sair, confira seu tempo, os erros e o recorde local para o perfil de mira usado na fuga. A pausa fica fora da contagem.
 

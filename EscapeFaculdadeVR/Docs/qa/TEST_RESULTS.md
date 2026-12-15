@@ -1,5 +1,18 @@
 # Resultados de teste
 
+## 1.0.0-rc.2 · 15/12/2026
+
+| Rodada | Resultado | O que foi verificado |
+|---|---|---|
+| [VR2Base](evidence/VR2Base.xml) | PASS 3/3 | RC1, campanha com erros, 50 pausas e estresse com semente 140726. A cobertura anterior não comparava as cores após perder o foco. |
+| [VR2Art](evidence/VR2Art.xml) | FAIL 1/2 | Rota passou. Ler e regravar a cor por componente alterava a precisão. A asserção exata foi mantida e o bloco passou a ser restaurado por inteiro. |
+| [VR2Focus](evidence/VR2Focus.xml) | PASS 1/1 | Quatro cores distintas após mudança de mira e pausa, livro fora de ordem, desfazer e rota completa. A inspeção revelou uma legenda de erro após o acerto. |
+| [VR2Fix](evidence/VR2Fix.xml) | PASS 2/2 | 430 seguido de 403, fim do áudio e legenda de erro, quatro falas de erro e pausa. O número da gaveta ainda precisava de ajuste visual. |
+| [VR2Handle](evidence/VR2Handle.xml) | PASS 1/1 | Dimensões do número em mundo, puxador bloqueado antes da senha, abertura e coleta de PROF. |
+| [VR2Final](evidence/VR2Final.xml) | PASS 28/28 | Play Mode em 1.063,53 s. Campanhas por olhar padrão e clássico, cancelamento, entrada, dicas, menus, opções de luz, áudio, pausa, cartões distintos, terminal, vitória, derrota simulada, reinício e recorde. |
+
+[Auditoria de Game.unity](evidence/VR2Scene.json) PASS. Uma câmera, 7.704 objetos, 389 colisores, 108 chamadas persistentes, nenhum script ausente, referência quebrada ou material inválido detectado. Os objetos de atividade criados durante a partida foram conferidos em Play Mode. OpenXR de desktop indisponível. [Limites e Android](QA_AUDIT_REPORT.md).
+
 ## [1.0.0-rc.1](../Production/CANDIDATA_1_0_RELATORIO.md) · 15/12/2026
 
 **Verificação posterior do ZIP** · A cópia de 9722105 contém 1.566 arquivos. CRC, extração limpa e SHA-256 individuais conferidos. O Unity 6000.6.7f1 importou o projeto extraído e passou no teste de campanha com erro, cartões, fuga e retorno ao menu, 1/1 em 35,43 s. VRZip.xml e VRZip.json registram o resultado. O log indica OpenXR desktop ausente e mensagens de socket UnwrapCL no encerramento. O processo terminou com código 0. SHA-256 do ZIP `4abe276d682c60292bf8f9670383df83ef817039e835bf388b0c27b79b686fca`.

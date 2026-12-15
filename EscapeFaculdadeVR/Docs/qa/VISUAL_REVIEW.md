@@ -1,5 +1,18 @@
 # Revisão visual
 
+## RC2 · 15/12/2026
+
+As três capturas do jogador mostraram objetos vazados, capas cinza e uma pista sem orientação para a próxima ação. O teste monoscópico no Unity reproduz a campanha com uma câmera auxiliar, sem a distorção do Cardboard. As imagens originais do telefone permanecem fora do pacote.
+
+| Área | Comparação no Editor |
+|---|---|
+| Biblioteca | [RC1 na entrada](evidence/VR2Base_acervo.png) e [RC2 com LAB](evidence/VR2Final_livros.png). O suporte central substitui a prancheta lateral. Páginas, lombadas, ícones em relevo e títulos separam os quatro alvos. As cores deixam de se perder depois do foco. [Um erro mantém o marcador anterior](evidence/VR2Final_ordem.png). |
+| Escritório | [Quadro antigo](evidence/VR2Base_escritorio.png) e [novo quadro e monitor](evidence/VR2Final_senha.png). A revisão reduziu a linha que excedia a margem. O retorno do rádio [ainda aparecia ao acertar](evidence/VR2Focus_professor_file.png) e foi [corrigido](evidence/VR2Final_professor_file.png). |
+| Gaveta | [Primeira tentativa com texto pequeno](evidence/VR2Fix_puxador.png), [puxador revisado](evidence/VR2Final_puxador.png) e [cartão na bandeja](evidence/VR2Final_gaveta.png). A faixa de altura conferida em mundo vai de 3 a 8,5 cm. A leitura sob as lentes ainda depende de teste em aparelho. |
+| Corredor | [Lixeira com lanterna](evidence/VR2Final_lixeira.png). A base fecha e a borda superior fica visível. |
+
+A passagem em luz neutra inspecionou sala inicial, laboratório, corredor, biblioteca, escritório, refeitório e hall. A câmera de inspeção pode mostrar legendas em posição diferente do olhar do jogador. O expositor está no lote de detalhes da biblioteca para limitar o custo de renderização.
+
 ## Beta.9 · lanterna e patrulha
 
 Capturas de Play Mode com câmera de verificação mono de 1280 × 720. O fundo do [corredor](evidence/qa9-noturno.png) escurece com a distância. O [interruptor âmbar](evidence/qa9-escuro.png) orienta a primeira ação. Com a [lanterna ligada](evidence/qa9-noite.png), o foco segue a mira. O [cartão do laboratório](evidence/qa9-cartao_lab.png) e o [teclado](evidence/qa9-anel.png) permanecem legíveis ao olhar para eles.

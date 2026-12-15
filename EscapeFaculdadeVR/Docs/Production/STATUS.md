@@ -1,5 +1,9 @@
 # Estado de produção
 
+## [1.0.0-rc.2](../qa/QA_AUDIT_REPORT.md) · 15/12/2026
+
+Candidata local para Android, código 18. As 28 verificações do Editor passaram. Falta aprovar em Cardboard a legibilidade das capas e do puxador, a orientação da lixeira, a instalação e o desempenho durante a partida.
+
 ## [1.0.0-rc.1](CANDIDATA_1_0_RELATORIO.md) · 15/12/2026
 
 **Verificação posterior do ZIP** · A cópia de 9722105 contém 1.566 arquivos. CRC, extração limpa e SHA-256 individuais conferidos. O Unity 6000.6.7f1 importou o projeto extraído e passou no teste de campanha com erro, cartões, fuga e retorno ao menu, 1/1 em 35,43 s. VRZip.xml e VRZip.json registram o resultado. O log indica OpenXR desktop ausente e mensagens de socket UnwrapCL no encerramento. O processo terminou com código 0. SHA-256 do ZIP `4abe276d682c60292bf8f9670383df83ef817039e835bf388b0c27b79b686fca`.

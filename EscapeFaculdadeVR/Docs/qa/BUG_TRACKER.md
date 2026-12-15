@@ -1,5 +1,17 @@
 # Problemas de QA
 
+## RC2 · 15/12/2026
+
+| ID | Grau | Reprodução e causa | Correção |
+|---|---|---|---|
+| QA-09 | P2 | Ao olhar para as quatro capas em sequência, a saída do foco restaurava o cinza do teclado compartilhado. | Guardar e restaurar o bloco original de propriedades de cada renderizador. |
+| QA-10 | P2 | A lixeira parecia cortada vista de cima. O exportador invertia a ordem dos vértices após uma rotação que já conservava a orientação. Havia 6.488 faces em desacordo com suas normais. | Corrigir a exportação no Blender e verificar cada triângulo, inclusive os novos, por produto escalar. |
+| QA-11 | P2 | Capas encostadas, folha lateral pequena e rótulos duplicados dificultavam associar a sequência aos alvos. | Centralizar a ordem, separar as áreas de mira e identificar a posição aceita na própria capa. |
+| QA-12 | P1 | No escritório, acertar a senha revelava uma referência a uma gaveta fora do enquadramento. Antes do acerto o monitor ficava em branco. | Mostrar o pré-requisito, a composição da senha, o lado do puxador e a ação de coleta por etapa. Ampliar a área de mira do puxador. |
+| QA-13 | P2 | Corrigir 430 para 403 imediatamente deixava a voz e a legenda de erro sobre a confirmação. | Encerrar a provocação do teclado ao acertar. O ajuste preserva as falas de história. |
+
+A [revisão visual](VISUAL_REVIEW.md) e os [testes](TEST_RESULTS.md) registram a cobertura e as limitações.
+
 ## Regressões da beta.7
 
 | ID | Prioridade | Reprodução no Editor e causa |

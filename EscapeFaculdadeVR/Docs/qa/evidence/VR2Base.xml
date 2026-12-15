@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-15 10:29:47Z" end-time="2026-12-15 10:30:59Z" duration="72,7358856">
+  <test-suite type="TestSuite" id="1037" name="EscapeFaculdadeVR" fullname="EscapeFaculdadeVR" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 10:29:47Z" end-time="2026-12-15 10:30:59Z" duration="72.735886" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1033" name="EscapeFaculdade.PlayMode.Tests.dll" fullname="$PROJECT/Library/ScriptAssemblies/EscapeFaculdade.PlayMode.Tests.dll" runstate="Runnable" testcasecount="28" result="Passed" start-time="2026-12-15 10:29:47Z" end-time="2026-12-15 10:30:59Z" duration="72.719378" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="CampaignPlayModeTests" fullname="CampaignPlayModeTests" classname="CampaignPlayModeTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-15 10:29:47Z" end-time="2026-12-15 10:30:59Z" duration="72.714019" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1012" name="CampaignRequiresDistinctCardsAndCompletesThroughGaze" fullname="CampaignPlayModeTests.CampaignRequiresDistinctCardsAndCompletesThroughGaze" methodname="CampaignRequiresDistinctCardsAndCompletesThroughGaze" classname="CampaignPlayModeTests" runstate="Runnable" seed="904479681" result="Passed" start-time="2026-12-15 10:29:47Z" end-time="2026-12-15 10:30:22Z" duration="34.933168" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[User not signed in. Please sign in if you want your tutorials progress to be tracked
+]]></output>
+        </test-case>
+        <test-case id="1016" name="PauseClearsNotificationsAndReusesInterfaceForFiftyCycles" fullname="CampaignPlayModeTests.PauseClearsNotificationsAndReusesInterfaceForFiftyCycles" methodname="PauseClearsNotificationsAndReusesInterfaceForFiftyCycles" classname="CampaignPlayModeTests" runstate="Runnable" seed="1868991287" result="Passed" start-time="2026-12-15 10:30:22Z" end-time="2026-12-15 10:30:41Z" duration="19.270816" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1006" name="SeededMenuStressPreservesFocusAndProgress" fullname="CampaignPlayModeTests.SeededMenuStressPreservesFocusAndProgress" methodname="SeededMenuStressPreservesFocusAndProgress" classname="CampaignPlayModeTests" runstate="Runnable" seed="1138903182" result="Passed" start-time="2026-12-15 10:30:41Z" end-time="2026-12-15 10:30:59Z" duration="18.482343" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[QA_STRESS seed=140726 before=[controls=30 captions=1 listeners=1 canvases=0 sources=34 events=70 persistent=108] after=[controls=30 captions=1 listeners=1 canvases=0 sources=34 events=70 persistent=108] cycles=100 ms=8,63 allocated=0 editorMemory=991788006/992045924
+Saving results to: $HOME/AppData/LocalLow/DefaultCompany/EscapeFaculdadeVR\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

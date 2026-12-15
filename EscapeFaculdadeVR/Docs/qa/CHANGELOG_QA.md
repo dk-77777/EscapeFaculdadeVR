@@ -1,5 +1,9 @@
 # Alterações de QA
 
+## RC2 · 15/12/2026
+
+[QA-09 a QA-13](BUG_TRACKER.md). Alterações em CampusActivities, CampusMenus e VRInteractable. A fonte campus13.py regenera Detalhes.blend e Campus.bytes. CampaignPlayModeTests verifica cores, pausa, dicas, mensagem do rádio e coleta. CampusNavigationTests confere o novo total de triângulos. O guia dos enigmas, o roteiro de demonstração e os arquivos de entrega acompanham a versão. Nenhuma mudança de planta, personagem ou rota.
+
 ## 1.0.0-beta.10
 
 - Removida a instância de patrulha da cena Game e os quatro eventos que a controlavam. O professor da abertura e as falas gravadas permanecem. A coleta do primeiro cartão conserva a música de suspense e a indicação da biblioteca.

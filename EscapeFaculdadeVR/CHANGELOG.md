@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.0.0-rc.2 · 15 de dezembro de 2026
+
+- A biblioteca ganhou um expositor com quatro capas ilustradas e marcadores numerados. As cores permanecem ao desviar o olhar. A ordem aparece acima dos livros.
+- O monitor do professor explica como montar a senha, aponta para a gaveta à esquerda e orienta a coleta. Acertar encerra a fala de erro.
+- A lixeira e os demais objetos de detalhe agora mostram as faces externas. A planta e os 16 pontos de teleporte continuam iguais.
+
 ## 1.0.0-rc.1 · 15 de dezembro de 2026
 
 - Beta.11 — A mira padrão reduz a espera por ação. A clássica mantém os três segundos.

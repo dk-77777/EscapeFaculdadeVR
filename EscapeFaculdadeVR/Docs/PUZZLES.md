@@ -1,4 +1,4 @@
-# Enigmas da campanha · beta.14
+# Enigmas da campanha · 1.0.0-rc.2
 
 ## Interação na campanha Game a partir da beta.11
 
@@ -28,14 +28,13 @@ Leia o quadro. Olhe para o teclado da bancada até ele subir. Pegue o pendrive e
 
 ## Puzzle 3 · Biblioteca
 
-O cartão LAB libera a atividade. No balcão, olhe para os livros na ordem da ficha, Java, Redes, Banco de Dados e IA. O suporte mostra cada posição preenchida. Um erro preserva os acertos. Desfazer remove o último livro enquanto houver uma posição livre. A sequência completa abre a gaveta de BIB.
+O cartão LAB libera a atividade. No balcão, siga a ordem acima das capas. Olhe para Java, Redes, Banco de Dados e IA. Cada seleção correta recebe um marcador numerado. Um erro preserva os acertos e indica a próxima capa. Desfazer remove o último marcador enquanto a sequência estiver incompleta. Ao concluir, pegue o cartão BIB à direita do expositor.
 
-## Puzzle 4 - Sala do professor
-O jogador encontra uma pista que leva ao computador do professor. Depois de resolver uma senha curta, um arquivo informa onde esta o Cartao 3.
+## Puzzle 4 · Sala do professor
 
-A ficha de entrega no quadro indica o dia 4 e o caderno 03. Digite 403 e consulte o monitor para descobrir a gaveta 03.
+Com o cartão BIB, use o teclado à direita do monitor. O quadro mostra o dia 4 e o caderno 03. Selecione **4**, **0**, **3** e **OK**. O zero faz parte do número do caderno. Em caso de erro, leia a dica no monitor ou abra Dicas duas vezes na pausa.
 
-Recompensa: Cartao 3.
+Quando o monitor confirmar a senha, vire para a esquerda da mesa. Mantenha a mira no puxador **03** até a bandeja abrir. Olhe para o cartão **PROF** e aguarde a confirmação de coleta. Siga para o terminal no hall.
 
 ## Refeitório e saída
 

@@ -1,12 +1,12 @@
-# EscapeFaculdadeVR · 1.0.0-rc.1
+# EscapeFaculdadeVR · 1.0.0-rc.2
 
 O APK e o ZIP do projeto são arquivos separados. Esta candidata é para teste local. O retrato do professor aparece só na abertura. Os corredores ficam livres durante toda a partida.
 
 ## Android e Cardboard
 
-Use o APK `EscapeFaculdadeVR-1.0.0-rc.1.apk`. A assinatura é de desenvolvimento. Confira o SHA-256 do relatório antes de instalar. Para atualizar a versão anterior, a assinatura instalada precisa coincidir. Com ADB autorizado, use `adb install -r EscapeFaculdadeVR-1.0.0-rc.1.apk`. Se falhar, preserve os dados da instalação atual.
+Use o APK `EscapeFaculdadeVR-1.0.0-rc.2.apk`. A assinatura é de desenvolvimento. Confira o SHA-256 do relatório antes de instalar. Para atualizar a versão anterior, a assinatura instalada precisa coincidir. Com ADB autorizado, use `adb install -r EscapeFaculdadeVR-1.0.0-rc.2.apk`. Se falhar, preserve os dados da instalação atual.
 
-O alvo é Android 8 ou superior, API mínima 26 e alvo 36, OpenGL ES 3, ARMv7 e ARM64. Pacote `com.escapefaculdadevr.prototype`, código 17. Configure o visor Cardboard e mire pelo centro até o anel fechar. Afaste a mira para cancelar. Para pausar, olhe para baixo. Use Dicas para rever seu próximo objetivo.
+O alvo é Android 8 ou superior, API mínima 26 e alvo 36, OpenGL ES 3, ARMv7 e ARM64. Pacote `com.escapefaculdadevr.prototype`, código 18. Configure o visor Cardboard e mire pelo centro até o anel fechar. Afaste a mira para cancelar. Para pausar, olhe para baixo. Use Dicas para rever seu próximo objetivo. Para consultar as soluções, veja o [guia dos enigmas](Docs/PUZZLES.md).
 
 ## Unity
 

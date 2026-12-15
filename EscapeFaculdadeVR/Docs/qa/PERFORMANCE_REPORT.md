@@ -1,5 +1,11 @@
 # Performance e áudio
 
+## RC2 · 15/12/2026
+
+[Profiler no Editor](evidence/VR2Final.xml) em Direct3D 11 e RTX 3050. A rota de 261 amostras registrou 5,03 ms em média e 5,63 ms no percentil 95. Memória alocada pelo Unity de 947 MiB. Os contadores de chamadas de desenho e triângulos retornaram zero e são inconclusivos. O lote de decoração tem 8.348 triângulos medidos diretamente, em sete malhas sem colisores. A RC1 tinha 6.488.
+
+[Atualização dos 16 pontos](evidence/VR2Nav.json) em sete séries de 400 operações, entre 5,1155 e 5,178 ms por série, com zero bytes gerenciados alocados na medição. No estresse, 100 pares de pausa e retomada levaram 11,70 ms com zero bytes alocados na janela medida. A quantidade de controles, legendas, ouvintes, fontes de áudio e eventos permaneceu estável após as 120 ações. Desempenho sustentado e aquecimento no celular seguem sem medição.
+
 ## Teste de estresse da beta.8
 
 O [benchmark de navegação](evidence/qa8-navigation.json) alternou os nós start e painel 400 vezes por amostra. Nas sete amostras, a mediana foi 5,48 ms por lote, com faixa de 5,42 a 5,76 ms e 0 bytes alocados na thread medida. Esse ensaio de Editor isola o caminho de atualização dos marcadores. Não representa FPS nem custo de renderização em VR.

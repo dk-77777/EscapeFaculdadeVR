@@ -1,5 +1,25 @@
 # Auditoria da campanha
 
+## 1.0.0-rc.2 · 15/12/2026
+
+A revisão das capturas e do jogo encontrou [cinco problemas](BUG_TRACKER.md), um P1 e quatro P2. Os cinco foram corrigidos e passaram pelas verificações do Editor. Nenhum P0 observado nos percursos testados. A aprovação em Cardboard segue pendente.
+
+| Escopo | Resultado |
+|---|---|
+| Campanha, repetição e pausa | PASS em [28 testes](TEST_RESULTS.md), incluindo os dois perfis de mira e a espera de 60 segundos após cada cartão. Sem retorno da patrulha ou duplicação de controles. |
+| Cena e arte | PASS na [auditoria](evidence/VR2Scene.json) e na [revisão visual](VISUAL_REVIEW.md). A planta continua com 16 destinos. O professor aparece na abertura e nos áudios. |
+| Desempenho no Editor | PASS no [percurso e estresse](PERFORMANCE_REPORT.md). Os contadores de desenho não produziram medidas úteis. |
+| Pacote de avaliação | PASS no [build Android](../Production/Evidence/entrega-1.0.0-rc.2-build.json), zero erros, 350 avisos, incluindo 346 linhas de aviso de shader no log, sobretudo Sentis. A [validação XR](../Production/Evidence/entrega-1.0.0-rc.2-validacao-xr.json) indica Cardboard, uma câmera e um ouvinte. Aviso sobre a amostra de mãos fora da campanha. |
+| Android físico | BLOCKED. Nenhum dispositivo listado pelo ADB. Instalação, atualização, duas lentes, leitura sob a lanterna, giroscópio, conforto, áudio e aquecimento no aparelho continuam NOT TESTED nesta candidata. |
+
+O [APK local](evidence/VR2Final-apk.json) usa o código 18 e o mesmo certificado de desenvolvimento e permissões da RC1. AAPT, assinatura v2, zipalign, CRC e SHA-256 da cópia conferidos. O APK fica separado do ZIP. Sem publicação remota.
+
+### Como reproduzir no visor
+
+1. Termine o laboratório e observe a base da lixeira ao passar pelo corredor.
+2. Olhe para cada capa, desvie e pause. Confira se as quatro cores permanecem. Acerte Java e erre a próxima posição. Teste Desfazer e conclua a sequência indicada.
+3. Recolha BIB e siga até o escritório. Digite 430 e depois 403, confirmando cada tentativa em OK. Confira a indicação à esquerda e mire em 03. Pegue PROF e siga ao leitor do hall.
+
 ## Beta.8 · 14 de dezembro de 2026
 
 A reaplicação do Prompt Master V2 encontrou cinco problemas, um P1, três P2 e um P3. Os cinco foram corrigidos no Editor. Nenhum P0 foi observado nos caminhos testados. Os [casos reproduzidos](BUG_TRACKER.md) têm [registro de alterações](CHANGELOG_QA.md).

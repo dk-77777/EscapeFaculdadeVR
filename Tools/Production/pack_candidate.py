@@ -238,8 +238,8 @@ O arquivo SHA256.txt lista os hashes dos itens extraídos, exceto ele próprio.
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
-    ap.add_argument("--version",default="1.0.0-rc.1")
-    ap.add_argument("--out",type=Path,default=Path.home()/"Downloads/EscapeFaculdadeVR-1.0.0-rc.1-projeto.zip")
+    ap.add_argument("--version",default="1.0.0-rc.2")
+    ap.add_argument("--out",type=Path,default=Path.home()/"Downloads/EscapeFaculdadeVR-1.0.0-rc.2-projeto.zip")
     ap.add_argument("--audit",action="store_true",help="Validar o inventário, sem montar o ZIP.")
     pack(ap.parse_args())
 

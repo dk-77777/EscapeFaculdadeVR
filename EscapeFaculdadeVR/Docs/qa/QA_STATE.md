@@ -1,5 +1,9 @@
 # Estado da auditoria
 
+## RC2 · 15/12/2026
+
+Reaplicação do Prompt Master V2, base local 32c0e4f. Três capturas de Cardboard motivaram as correções no corredor, na biblioteca e no escritório. Skills unity-game-testing, impeccable e caveman. Unity Test Framework e Profiler em lote, Blender 5.2.2 com bpy e conferência binária em Python. A cena continua sem perseguição. [Resultados](TEST_RESULTS.md) e [pendências](QA_AUDIT_REPORT.md).
+
 ## Reaplicação do Prompt Master V2 · 14 de dezembro de 2026
 
 Base local `339ade7`, beta.7. Escopo da campanha em `Assets/_EscapeFaculdade/Scenes/Game.unity`, única cena ativa no build Android. O Editor usa o retículo da campanha. Não há Unity MCP conectado nem Android autorizado no ADB.
